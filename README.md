@@ -128,3 +128,48 @@ chmod +x scripts/run_demo.sh
 3. **Targeted Subscriber Attack:** Attacker attempts to choke `h_victim`'s ADSL modem. Controller installs an ingress shield preventing cross-residential flooding.
 4. **Indirect DDoS (Crossfire Attack):** Bots flood decoy servers (`h_buzz_pri` & `h_decoy`). Game server `h_game` sees no direct attack, but transit link `s1 <-> s5` hits 100% capacity. Controller detects transit congestion via sFlow-RT and dynamically reroutes elephant web flows over `s2` (Lahore Core), restoring game traffic.
 5. **Multi-Table Packet Hygiene:** Table 0 inspects ICMP payloads and drops oversized ping packets (Ping of Death / ICMP Floods) before forwarding to Table 1.
+
+---
+
+## 🌐 Isolated Module Plan: Interactive NOC Web Controller & Attack Simulator
+
+### Why This Architecture?
+During high-stakes course presentations, manually switching between multiple terminal tabs to copy-paste long Mininet commands creates cognitive load and introduces human error. 
+
+To make the demonstration look commercial-grade and seamless, we created an **isolated Web-based Scenario Controller** (`web/noc_dashboard.py`). It runs directly on **VM 2 (Mininet Host)** and exposes a sleek dark-mode web console on `http://<VM2_IP>:5000`.
+
+```
+[ Web Browser (Presenter Laptop / Host) ]
+                  |
+             HTTP Port 5000
+                  v
+[ VM 2: Isolated NOC Web Server (web/noc_dashboard.py) ]
+                  |
+        Internal Process / CLI Execution
+                  v
+[ VM 2: Mininet Hosts (h_gamer1, h_rage, h_victim, h_bot1, h_game) ]
+```
+
+### Module Features & Parameter Controls
+* **Act 1 (Baseline CS 1.6 Session):** 1-click trigger to launch `h_game` UDP 27015 echo server and `h_gamer1` 64-tick client. Allows adjusting client tickrate (32, 64, 128 tick).
+* **Act 2 (Direct Rage DoS & Micro-Quarantine):** Launch high-rate UDP 27015 flood from `h_rage` and trigger the SDN Edge Micro-Quarantine.
+* **Act 3 (Targeted Subscriber Choke):** Flood victim `h_victim`'s ADSL downlink to demonstrate modem bufferbloat and trigger the Ingress Shield.
+* **Act 4 (Indirect Crossfire Attack):** Coordinate multiple bot flows against decoy servers to choke transit bottleneck $s_1 \leftrightarrow s_5$ without alerting the game server; trigger dynamic SDN flow rerouting with one click.
+* **Live Console Output:** Real-time log console streaming packet loss, latency stats, and controller responses directly into the browser.
+
+### How to Run in Isolation on VM 2
+```bash
+# On VM 2 (Mininet VM), run in a separate terminal:
+python3 web/noc_dashboard.py
+
+# Access from your browser:
+# http://localhost:5000  (or http://<VM2_IP>:5000)
+```
+
+### Team Assignment Recommendation
+* **Assigned Role:** *Interactive Web & Scenario Automation Engineer* (Member 3 or 4).
+* **Responsibilities:**
+  1. Own the `web/` directory and ensure the dashboard launches cleanly on VM 2 alongside Mininet.
+  2. Customize the UI parameters (slider for flood rate, target IP dropdowns, custom durations).
+  3. Lead the live interactive demonstration during the presentation, clicking scenario buttons in the web dashboard while another member explains the architecture slides!
+
