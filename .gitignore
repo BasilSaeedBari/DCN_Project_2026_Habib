@@ -1,0 +1,20 @@
+# Ignore Old Architecture archives per user request
+Old_Archecture/
+
+# Python & IDE cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Operating System files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Antigravity & Agent workspace cache
+.gemini/
+*.log
