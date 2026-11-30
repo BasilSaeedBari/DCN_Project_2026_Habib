@@ -58,7 +58,7 @@ def add_header(slide, title_text, category="DCN FALL 2026 — HABIB UNIVERSITY",
         nb = slide.shapes.add_textbox(Inches(12.1), Inches(0.35), Inches(0.8), Inches(0.4))
         ntf = nb.text_frame
         np = ntf.paragraphs[0]
-        np.text = f"{slide_num:02d}/15"
+        np.text = f"{slide_num:02d}/16"
         np.alignment = PP_ALIGN.RIGHT
         np.font.size = Pt(11)
         np.font.bold = True
@@ -167,10 +167,41 @@ def build_presentation():
     add_metric_box(s1, Inches(9.75), Inches(5.35), Inches(2.6), Inches(1.35), "99.6%", "Legitimate Goodput", PURPLE)
 
     # =========================================================================
-    # SLIDE 2: WHY WE MODERNIZED (2010 ADSL -> 2026 FLASHFIBER)
+    # SLIDE 2: GLOSSARY & NODE NAMING KEY (START HERE!)
+    # =========================================================================
+    s_gloss = create_slide(prs)
+    add_header(s_gloss, "Quick Glossary & Node Naming Key (How to Read Every Slide)", "START HERE — ABBREVIATIONS", 2)
+    add_card(
+        s_gloss, Inches(0.65), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Key Networking & SDN Abbreviations",
+        [
+            "FTTH / GPON: Fiber-to-the-Home / Gigabit Passive Optical Network (PTCL FlashFiber).",
+            "ONT / OLT: Home fiber router (ONT) → Neighborhood PTCL optical splitter cabinet (OLT).",
+            "BNG / PIE / GW-SUB: City Broadband Gateway (BNG) → National Optical Core (PIE) → Submarine Cable Gateway (GW-SUB).",
+            "OVS / ODL: Open vSwitch (data plane) & OpenDaylight (external SDN controller).",
+            "LFA (Crossfire): Link-Flooding Attack choking a shared optical trunk via decoy servers.",
+            "RTT / MLU / TCAM: Ping lag (ms) / Max Link Utilization / Switch rule memory.",
+            "XAI / SHAP / CFR-RL: Explainable AI (Paper 1) & RL Critical Flow Rerouting (Paper 2)."
+        ], CYAN, CYAN, font_size=11.5
+    )
+    add_card(
+        s_gloss, Inches(6.8), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Node Naming Key (100% Consistent Across Mininet, sFlow-RT & UI)",
+        [
+            "s1–s7 = OpenFlow Switches (s1 KHI-OLT, s2 LHR-OLT, s3 KHI-BNG, s4 LHR-BNG, s5 PIE-KHI, s6 PIE-LHR, s7 GW-SUB).",
+            "h_ = Host; _k = Karachi, _l = Lahore, _s = Server.",
+            "h_gamer_k & h_voip_l: Honest low-latency gamer & VoIP/video caller ('Mice' flows).",
+            "h_4k_k, h_4k_l, h_cloud_k: Honest heavy 4K streaming & cloud backup users ('Elephant' flows).",
+            "h_bot_k1, h_bot_k2, h_bot_l1: Malware-infected ('Bot' / zombie) home fiber routers launching attacks!",
+            "h_game_s / h_cdn_p,a / h_decoy: Game server, 4K CDN mirrors, & Crossfire decoy website."
+        ], GREEN, GREEN, font_size=11.5
+    )
+
+    # =========================================================================
+    # SLIDE 3: WHY WE MODERNIZED (2010 ADSL -> 2026 FLASHFIBER)
     # =========================================================================
     s2 = create_slide(prs)
-    add_header(s2, "Why Fast PTCL FlashFiber (2026) Still Fails Without SDN", "PROBLEM REFRAMING", 2)
+    add_header(s2, "Why Fast PTCL FlashFiber (2026) Still Fails Without SDN", "PROBLEM REFRAMING", 3)
     add_card(
         s2, Inches(0.65), Inches(1.45), Inches(5.8), Inches(2.6),
         "1. Shared GPON Upstream Bottleneck (1:32 / 1:64 Split)",
@@ -283,7 +314,7 @@ def build_presentation():
     # SLIDE 5: 6-STAGE PIPELINE & MULTI-TABLE OPENFLOW
     # =========================================================================
     s5 = create_slide(prs)
-    add_header(s5, "Closed-Loop 6-Stage SDN Pipeline & Multi-Table OpenFlow 1.3", "SYSTEM PIPELINE", 5)
+    add_header(s5, "Closed-Loop 6-Stage SDN Pipeline & Multi-Table OpenFlow 1.3", "SYSTEM PIPELINE", 2)
     add_card(
         s5, Inches(0.65), Inches(1.45), Inches(12.0), Inches(1.45),
         "End-to-End Expected Outcome Pipeline",
@@ -316,7 +347,7 @@ def build_presentation():
     # SLIDE 6: PAPER 1 REPLICATION (XAI-SDN)
     # =========================================================================
     s6 = create_slide(prs)
-    add_header(s6, "Paper 1 Replication: XAI-SDN (Ahmad et al., 2026)", "ACADEMIC IMPLEMENTATION #1", 6)
+    add_header(s6, "Paper 1 Replication: XAI-SDN (Ahmad et al., 3)", "ACADEMIC IMPLEMENTATION #1", 6)
     add_card(
         s6, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Provenance & Algorithm (arXiv:2609.05701)",
@@ -343,7 +374,7 @@ def build_presentation():
     # SLIDE 7: PAPER 2 REPLICATION (CFR-RL)
     # =========================================================================
     s7 = create_slide(prs)
-    add_header(s7, "Paper 2 Replication: CFR-RL (Zhang et al., 2020)", "ACADEMIC IMPLEMENTATION #2", 7)
+    add_header(s7, "Paper 2 Replication: CFR-RL (Zhang et al., 4)", "ACADEMIC IMPLEMENTATION #2", 7)
     add_card(
         s7, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Provenance & Algorithm (arXiv:2004.11986 / IEEE JSAC)",
@@ -370,7 +401,7 @@ def build_presentation():
     # SLIDE 8: 4-ACT SIMULATION METHODOLOGY
     # =========================================================================
     s8 = create_slide(prs)
-    add_header(s8, "60-Second 4-Act FlashFiber Evaluation Methodology", "EXPERIMENTAL DESIGN", 8)
+    add_header(s8, "60-Second 4-Act FlashFiber Evaluation Methodology", "EXPERIMENTAL DESIGN", 5)
     add_card(s8, Inches(0.65), Inches(1.5), Inches(2.8), Inches(4.8), "Act 0 (t=0–14s)\nNormal Peak", [
         "Gaming mice (1.8 Mbps), VoIP (1.2 Mbps), 4K streaming (38 Mbps), Cloud backup (34 Mbps).",
         "Clean optical RTT ~14–20 ms, 0% loss."
@@ -543,7 +574,7 @@ def build_presentation():
     # SLIDE 10: EXPLAINABLE AI (XAI) & TELEMETRY ANALYTICS
     # =========================================================================
     s10 = create_slide(prs)
-    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 13)
+    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 6)
     add_card(
         s10, Inches(0.65), Inches(1.45), Inches(6.2), Inches(5.4),
         "Sample Live XAI-SDN Attribution Audit Output",
@@ -569,7 +600,7 @@ def build_presentation():
     # SLIDE 11: SOFTWARE ENGINEERING & PROJECT MANAGEMENT
     # =========================================================================
     s11 = create_slide(prs)
-    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 14)
+    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 7)
     add_card(
         s11, Inches(0.65), Inches(1.45), Inches(5.8), Inches(5.4),
         "Formal SE Documentation (docs/)",
@@ -597,7 +628,7 @@ def build_presentation():
     # SLIDE 12: PORTAINER DEPLOYMENT & LIVE DEMO
     # =========================================================================
     s12 = create_slide(prs)
-    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 15)
+    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 8)
     add_card(
         s12, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Docker Compose / Portainer Stack (dcnp.basilsaeedbari.com)",
@@ -621,7 +652,7 @@ def build_presentation():
 
     out_path = Path("PTCL_FlashFiber_SDN_Architecture_Presentation.pptx")
     prs.save(str(out_path))
-    print(f"Saved updated 12-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
+    print(f"Saved updated 8-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

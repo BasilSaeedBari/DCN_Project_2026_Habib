@@ -6,6 +6,48 @@
 
 ---
 
+## Chapter 0: Plain-English Glossary & Node Naming Key (Read This First!)
+
+Before diving in, here is what **every single abbreviation and node name** in our slides, website, Mininet CLI, and sFlow-RT means:
+
+### A. Node Naming Key (How to Read Every Name on the Topology)
+- **Prefix `s` (`s1`–`s7`)** = **Switch** (network traffic router/switch controlled by SDN):
+  - `s1` (**KHI-OLT**): Karachi neighborhood fiber splitter (GPON OLT)
+  - `s2` (**LHR-OLT**): Lahore neighborhood fiber splitter (GPON OLT)
+  - `s3` (**KHI-BNG**): Karachi city-level Broadband Network Gateway
+  - `s4` (**LHR-BNG**): Lahore city-level Broadband Network Gateway
+  - `s5` (**PIE-KHI**): Karachi optical core router (Pakistan Internet Exchange)
+  - `s6` (**PIE-LHR**): Lahore optical core router (backup optical path)
+  - `s7` (**GW-SUB**): Submarine Cable & Data Center Gateway (`SEA-ME-WE / PEACE / TW1`)
+- **Prefix `h_`** = **Host** (a home user, hacked router, or server); suffix **`_k`** = Karachi, **`_l`** = Lahore, **`_s`** = Server:
+  - `h_gamer_k` (`10.10.0.10`): Honest Karachi **gamer** (needs ultra-low lag)
+  - `h_4k_k` (`10.10.0.11`) & `h_4k_l` (`10.20.0.11`): Honest **4K video streamers** (heavy traffic)
+  - `h_cloud_k` (`10.10.0.12`): Honest Karachi **cloud backup** user (heavy upload/download)
+  - `h_voip_l` (`10.20.0.10`): Honest Lahore **VoIP / Zoom / telehealth** caller
+  - `h_bot_k1` (`10.10.0.91`), `h_bot_k2` (`10.10.0.92`), `h_bot_l1` (`10.20.0.91`): **Malware-infected ("Bot" / zombie) home fiber routers** hijacked by an attacker to launch floods!
+  - `h_game_s` (`10.30.0.10`): The **Game Server** everyone plays on (UDP port `27015`)
+  - `h_cdn_p` (`10.30.0.20`) & `h_cdn_a` (`10.30.0.21`): **Primary & Alternate CDN** (Content Delivery Network) 4K video servers
+  - `h_decoy` (`10.30.0.30`): An innocent **decoy website** flooded during a Crossfire attack to clog the shared optical highway
+
+### B. Technical Abbreviations Decoded
+| Abbreviation | Stands For | Plain-English Meaning |
+| :--- | :--- | :--- |
+| **SDN** | Software-Defined Networking | Controlling all network switches from one central software "brain" |
+| **FTTH / GPON** | Fiber-to-the-Home / Gigabit Passive Optical Network | The fiber technology behind PTCL FlashFiber (shares 1.244 Gbps upstream across 32–64 homes) |
+| **ONT / OLT** | Optical Network Terminal / Optical Line Terminal | **ONT** = the white PTCL fiber box in your house; **OLT** = PTCL's street/exchange cabinet |
+| **BNG** | Broadband Network Gateway | City-level ISP router that connects thousands of homes to the core backbone |
+| **PIE** | Pakistan Internet Exchange | PTCL's national inter-city optical backbone (Karachi ↔ Lahore) |
+| **OVS / ODL** | Open vSwitch / OpenDaylight | **OVS** = software OpenFlow switch inside Mininet; **ODL** = external SDN controller |
+| **LFA** | Link-Flooding Attack (Crossfire) | Attacking decoy servers to clog a shared optical trunk instead of hitting the victim directly |
+| **RTT / p95** | Round-Trip Time / 95th Percentile | Ping/lag in milliseconds (`p95` = the worst 5% lag spikes) |
+| **MLU** | Maximum Link Utilization | Load ÷ Capacity of the single busiest link (`>1.0` = congested & dropping packets) |
+| **TCAM** | Ternary Content-Addressable Memory | Expensive, limited fast memory inside switches that stores OpenFlow rules |
+| **XAI / SHAP** | Explainable AI / SHapley Additive exPlanations | AI that prints *why* it blocked someone instead of acting like a mystery black box |
+| **CFR-RL** | Critical Flow Rerouting with Reinforcement Learning | Paper 2: AI that reroutes only the few giant "elephant" flows onto backup links |
+| **STP** | Spanning Tree Protocol | Automatically prevents infinite packet loops in rings like `s5–s6–s7` |
+
+---
+
 ## Chapter 1: What Is This Project Even About? (The 2-Minute Big Picture)
 
 Imagine **Karachi's road network** during rush hour.
