@@ -454,7 +454,7 @@ def build_presentation():
         "Deep Analytical Visibility Added",
         [
             "Per-second link utilization across GPON OLT, PIE Primary, and PIE Backup trunks.",
-            "Live 8-metric Shannon entropy telemetry vectors.",
+            "Steady ~24% baseline residential load + ~14 KB/s sFlow v5 & STP overhead at idle (>140 KB in ~10s); SDN triggers only when entropy collapses or MLU > 70%.",
             "CFR-RL online REINFORCE policy weight convergence & reward history.",
             "Exportable JSON/CSV datasets + dark-mode SVG charts in evaluation/."
         ], CYAN, CYAN
