@@ -129,6 +129,28 @@ HTML_PAGE = """<!DOCTYPE html>
       <h2>Explainable AI (XAI-SDN) Live SHAP Feature Attributions</h2>
       <pre id="xaiLog">Click "Run Live Closed-Loop Simulation" or loading cached results...</pre>
     </div>
+    <div class="card">
+      <h2>📚 Academic Provenance &amp; Extension Disclosure (2 Replicated Papers)</h2>
+      <p style="font-size:13px;color:var(--dim);margin-bottom:12px;">Both modules below were <b>implemented from scratch in pure Python</b> directly from the algorithms and methodologies published in the cited papers (not copy-pasted from an external repository), and then <b>extended</b> for modern PTCL FlashFiber (2026) OpenFlow 1.3 SDN control.</p>
+      <div class="grid">
+        <div style="background:#070d1f;border:1px solid var(--amber);border-radius:10px;padding:14px;">
+          <h3 style="color:var(--amber);font-size:14px;margin-bottom:6px;">Paper 1: XAI-SDN (2026) — <code>paper1_xai_sdn.py</code></h3>
+          <p style="font-size:12px;color:var(--dim);margin-bottom:8px;"><b>Source:</b> Adeel Ahmad, Ali Akarma, Ahmad Ali, Hammad Muneer, Toqeer Ali Syed (2026), <i>"XAI-SDN: An Explainable Entropy-Guided Machine Learning Framework for Real-Time DDoS Detection in Software Defined Networks"</i> · <a href="https://arxiv.org/abs/2609.05701" target="_blank" style="color:var(--cyan);">arXiv:2609.05701 ↗</a></p>
+          <p style="font-size:12px;color:var(--text);line-height:1.5;"><b>How We Extended It for PTCL FlashFiber:</b><br>
+          • Built an O(1) incremental 8-metric Shannon entropy engine + pure-Python Random Forest with root-to-leaf tree-path feature attributions (SHAP-style).<br>
+          • Extended classification beyond generic SYN floods to detect <b>GPON Upstream Floods</b> (1.244G shared OLT) and <b>Crossfire LFA</b>.<br>
+          • Wired confidence-gated outputs directly into <b>OpenFlow 1.3 Table 1</b> (<code>DROP</code> / <code>METER</code>) via OpenDaylight RESTCONF &amp; OVS with live NOC audit logs.</p>
+        </div>
+        <div style="background:#070d1f;border:1px solid var(--cyan);border-radius:10px;padding:14px;">
+          <h3 style="color:var(--cyan);font-size:14px;margin-bottom:6px;">Paper 2: CFR-RL (2020) — <code>paper2_cfr_rl.py</code></h3>
+          <p style="font-size:12px;color:var(--dim);margin-bottom:8px;"><b>Source:</b> Junjie Zhang, Minghao Ye, Zehua Guo, Chen-Yu Yen, H. Jonathan Chao (2020), <i>"CFR-RL: Traffic Engineering with Reinforcement Learning in SDN"</i> (IEEE JSAC) · <a href="https://arxiv.org/abs/2004.11986" target="_blank" style="color:var(--cyan);">arXiv:2004.11986 ↗</a></p>
+          <p style="font-size:12px;color:var(--text);line-height:1.5;"><b>How We Extended It for PTCL FlashFiber:</b><br>
+          • Implemented online REINFORCE policy-gradient critical-flow selection (bounded to Top-K ≤ 25% of flows) + Min-Max Link Utilization (MLU) multipath allocation.<br>
+          • Added an explicit <b>Mice-Flow Guard Penalty</b> so latency-sensitive gaming/VoIP flows stay on the 4 ms primary Karachi–Submarine optical path while 4K/8K elephants steer onto the Lahore backup trunk.<br>
+          • Coupled downstream of Paper 1 (XAI-SDN) on <b>OpenFlow 1.3 Table 2</b> so malicious traffic is dropped before traffic engineering runs.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 3: MININET LIVE ACTS -->
