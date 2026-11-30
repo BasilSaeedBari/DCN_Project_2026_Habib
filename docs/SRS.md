@@ -7,9 +7,9 @@
 
 ---
 
-## 1. Purpose & Problem Reframing (2010 ADSL → 2026 PTCL FlashFiber)
+## 1. Purpose & Problem Statement (PTCL FlashFiber 2026 FTTH/GPON)
 
-Legacy PTCL 2010 ADSL modeling (2 Mbps symmetric bottlenecks) no longer reflects Pakistan's modern residential broadband landscape, where **PTCL FlashFiber (FTTH / GPON / XGS-PON)** delivers 50 Mbps, 100 Mbps, 250 Mbps, and 1 Gbps plans. However, **faster residential fiber does not eliminate network failures — it shifts and amplifies them**:
+Modern Pakistani residential broadband is defined by **PTCL FlashFiber (FTTH / GPON / XGS-PON)** delivering 50 Mbps, 100 Mbps, 250 Mbps, and 1 Gbps plans. However, **faster residential fiber does not eliminate network failures — it shifts and amplifies them**:
 
 | Modern FlashFiber Bottleneck / Threat Point | Physical / Architectural Root Cause (2026) | Impact on Subscribers & ISP |
 | :--- | :--- | :--- |

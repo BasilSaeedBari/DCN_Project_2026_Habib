@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Corpus Statistics
 
-To ground the modernization of our PTCL SDN architecture (transitioning from legacy 2010 ADSL to **2026 PTCL FlashFiber FTTH/GPON**), we systematically acquired, parsed, and analyzed **61 research papers** published between **2020 and 2026** across nine SDN domains.
+To ground the design of our **PTCL FlashFiber (2026 FTTH/GPON)** SDN architecture, we systematically acquired, parsed, and analyzed **61 research papers** published between **2020 and 2026** across nine SDN domains.
 
 ### Distribution by Year
 | Year | Papers | Share |

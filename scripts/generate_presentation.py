@@ -2,7 +2,7 @@
 """
 Generates the updated 12-slide presentation:
 'PTCL FlashFiber (2026) — Modern SDN-Enabled Architecture, 61-Paper Research & Academic Replication'
-Saves directly to PTCL_2010_SDN_Architecture_Presentation.pptx.
+Saves directly to PTCL_FlashFiber_SDN_Architecture_Presentation.pptx.
 Course: Data Communication and Networking (DCN) - Fall 2026 | Habib University
 """
 
@@ -154,7 +154,7 @@ def build_presentation():
 
     p3 = tf.add_paragraph()
     p3.text = (
-        "Evolved from Legacy PTCL 2010 ADSL  |  Paper 1: XAI-SDN (arXiv:2609.05701)  |  "
+        "Modern FTTH/GPON SDN Architecture  |  Paper 1: XAI-SDN (arXiv:2609.05701)  |  "
         "Paper 2: CFR-RL (arXiv:2004.11986)\n"
         "Live NOC Portal & Deployment: https://dcnp.basilsaeedbari.com"
     )
@@ -515,7 +515,7 @@ def build_presentation():
         ], GREEN, GREEN
     )
 
-    out_path = Path("PTCL_2010_SDN_Architecture_Presentation.pptx")
+    out_path = Path("PTCL_FlashFiber_SDN_Architecture_Presentation.pptx")
     prs.save(str(out_path))
     print(f"Saved updated 12-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
 

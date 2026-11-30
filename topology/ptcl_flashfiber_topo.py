@@ -3,7 +3,7 @@
 PTCL FlashFiber (2026) Modern FTTH/GPON + PIE Optical Core SDN Mininet Topology
 Course: Data Communication and Networking (DCN) - Fall 2026, Habib University
 
-Re-architects the legacy PTCL 2010 ADSL network into modern PTCL FlashFiber (FTTH/GPON):
+Models modern PTCL FlashFiber (FTTH/GPON) with OpenFlow 1.3 SDN control:
 - Residential FlashFiber ONTs (100 Mbps - 1 Gbps tiers, 1:10 scaled for Mininet HTB fidelity)
 - Shared GPON OLT Ports (s1: KHI-OLT, s2: LHR-OLT) modeling the 1.244 Gbps shared upstream bottleneck
 - Metro BNG / PE Switches (s3: KHI-BNG, s4: LHR-BNG) with multi-table OpenFlow 1.3 pipelines

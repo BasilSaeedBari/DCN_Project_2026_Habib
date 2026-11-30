@@ -3,7 +3,7 @@
 > **Purpose:** Persistent state tracker for multi-session / multi-agent continuity. Any agent resuming this project should read this file first to see completed phases, artifacts, git commits, and exact next steps.
 
 ## Project Goal
-Modernize the Habib University DCN (Fall 2026) SDN project from legacy PTCL 2010 ADSL to **PTCL FlashFiber (2026 FTTH/GPON)**, grounded in a **50+ paper literature review (2020–2026)**, connected via **graphify**, documented with **Software Engineering notations (UML, SRS, ADRs)**, and validated by replicating **2 academic paper implementations** in the SDN pipeline:
+Design, implement, and validate a modern **PTCL FlashFiber (2026 FTTH/GPON)** SDN-enabled network architecture for the Habib University DCN (Fall 2026) course project, grounded in a **61-paper literature review (2020–2026)**, connected via **graphify**, documented with **Software Engineering notations (UML, SRS, ADRs)**, and validated by replicating **2 academic paper implementations** in the SDN pipeline:
 
 `Mininet Topology -> OpenFlow Switches -> External SDN Controller -> SDN Application / Monitoring Logic -> Network Control Action -> Performance Evaluation`
 

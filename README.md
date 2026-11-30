@@ -7,10 +7,9 @@
 
 ---
 
-## 1. Project Scope & 2026 Modernization (ADSL 2010 → PTCL FlashFiber 2026)
+## 1. Project Scope: PTCL FlashFiber (2026) SDN-Enabled Broadband Architecture
 
-### Why We Re-Architected
-Our initial prototype reconstructed PTCL's legacy **2010 2 Mbps ADSL PIE backbone**. Following instructor feedback that restricting the problem to 2 Mbps ADSL is outdated in an era of gigabit residential fiber, we re-architected the entire system around **PTCL FlashFiber (2026 FTTH / GPON / XGS-PON)** (50 Mbps, 100 Mbps, 250 Mbps, and 1 Gbps subscriber plans).
+Modern residential broadband in Pakistan is defined by **PTCL FlashFiber (FTTH / GPON / XGS-PON)** delivering 50 Mbps, 100 Mbps, 250 Mbps, and 1 Gbps subscriber plans. Rather than modeling outdated legacy ADSL links, this project designs and validates an **SDN-enabled control and telemetry architecture for modern high-speed PTCL FlashFiber**.
 
 ### Why Network Failures Still Happen on Modern PTCL FlashFiber
 Faster access links do **not** eliminate congestion or DDoS—they **shift and amplify** failure points:
@@ -18,7 +17,7 @@ Faster access links do **not** eliminate congestion or DDoS—they **shift and a
 | Failure / Attack Point on Modern FlashFiber | Physical & Architectural Root Cause (2026) | Impact Without SDN |
 | :--- | :--- | :--- |
 | **1. Shared GPON Upstream Bottleneck** | GPON OLT PON ports share **1.244 Gbps upstream** across 32–64 residential ONTs (1:32 / 1:64 optical split). A single compromised 250 Mbps–1 Gbps ONT flooding upstream saturates the entire splitter. | Neighboring gamers, VoIP, and telehealth users suffer severe jitter (>400 ms) and >50% packet loss. |
-| **2. Amplified Crossfire / Carpet-Bombing LFA** | Compromised 100–250 Mbps fiber ONTs have 50×–100× the botnet amplification of 2010 ADSL modems, easily saturating **PIE inter-city optical trunks** or **Submarine Cable Gateways (SEA-ME-WE / PEACE / TW1)** via decoy flows. | Nationwide degradation of international gaming and cloud apps while target servers see no direct attack. |
+| **2. Amplified Crossfire / Carpet-Bombing LFA** | Compromised 100–250 Mbps fiber ONTs act as high-amplification botnets capable of saturating **PIE inter-city optical trunks** or **Submarine Cable Gateways (SEA-ME-WE / PEACE / TW1)** via decoy flows. | Nationwide degradation of international gaming and cloud apps while target servers see no direct attack. |
 | **3. BNG & Peering Microbursts / Bufferbloat** | 1 Gbps fiber elephant flows (4K/8K streaming, cloud backups, game patches) converging onto shared Metro BNG and peering queues cause deep tail-latency spikes. | Interactive mice flows lose SLA (<35 ms) despite high average link capacity. |
 | **4. East-West Lateral & Compromised CPE Threats** | Lack of zero-trust micro-segmentation at the OLT/BNG edge lets compromised residential routers flood peer subscribers or trigger control-plane packet-in storms. | Targeted subscriber choking and controller saturation. |
 
@@ -118,7 +117,7 @@ Evaluated via [`evaluation/flashfiber_simulator.py`](evaluation/flashfiber_simul
 
 ### SE Documentation & Formal Notations
 - **Zero-to-Hero Beginner & Presenter Guide (Real-Life Metaphors + Viva Q&A):** [`docs/COMPLETE_BEGINNER_GUIDE.md`](docs/COMPLETE_BEGINNER_GUIDE.md) — Read this cover-to-cover to understand every concept from scratch.
-- **Executive Presentation Deck (12 Slides, Updated for FlashFiber 2026):** [`PTCL_2010_SDN_Architecture_Presentation.pptx`](PTCL_2010_SDN_Architecture_Presentation.pptx) (reproducible via [`scripts/generate_presentation.py`](scripts/generate_presentation.py)).
+- **Executive Presentation Deck (12 Slides, PTCL FlashFiber 2026):** [`PTCL_FlashFiber_SDN_Architecture_Presentation.pptx`](PTCL_FlashFiber_SDN_Architecture_Presentation.pptx) (reproducible via [`scripts/generate_presentation.py`](scripts/generate_presentation.py)).
 - **Software Requirements Specification (IEEE 830 / ISO 29148):** [`docs/SRS.md`](docs/SRS.md) — Functional (`FR-01`–`FR-07`) & Non-Functional (`NFR-01`–`NFR-05`) requirements mapped to the 6-stage pipeline.
 - **UML 2.5 System Architecture:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Mermaid **Component**, **Deployment**, **Class**, **Sequence**, and **OpenFlow 1.3 Multi-Table State Machine** diagrams.
 - **Architecture Decision Records:** [`docs/ADRs.md`](docs/ADRs.md) — `ADR-001` (FlashFiber Pivot), `ADR-002` (XAI-SDN Replication), `ADR-003` (CFR-RL Replication), `ADR-004` (Dual-Mode Linux VM + Local Harness Verification).
@@ -145,18 +144,15 @@ Tracked in [`HANDOFF.md`](HANDOFF.md) so any team member or agent can inspect st
 │   ├── ARCHITECTURE.md                    # UML Component, Deployment, Class, Sequence, State diagrams
 │   └── ADRs.md                            # Architecture Decision Records (ADR-001..004)
 ├── topology/
-│   ├── ptcl_flashfiber_topo.py            # Modern 2026 PTCL FlashFiber Mininet topology (s1..s7)
-│   ├── ptcl_pie_topo.py                   # Legacy 2010 PTCL PIE baseline topology
+│   ├── ptcl_flashfiber_topo.py            # PTCL FlashFiber (2026) Mininet OpenFlow 1.3 topology (s1..s7)
 │   └── dcnproject.pkt                     # Companion Cisco Packet Tracer topology reference
 ├── controller/
 │   ├── ptcl_flashfiber_orchestrator.py    # Unified FlashFiber SDN Orchestrator (ODL + OVS + sFlow)
-│   ├── ptcl_sdn_orchestrator.py           # Legacy 2010 SDN orchestrator
 │   └── papers/
 │       ├── paper1_xai_sdn.py              # Replicated Paper 1: XAI-SDN (arXiv:2609.05701)
 │       └── paper2_cfr_rl.py               # Replicated Paper 2: CFR-RL (arXiv:2004.11986)
 ├── traffic/
-│   ├── flashfiber_traffic.py              # Modern fiber gaming, 4K, GPON flood & Crossfire profiles
-│   └── traffic_generator.py               # Legacy 2010 traffic profiles
+│   └── flashfiber_traffic.py              # Modern fiber gaming, 4K, GPON flood & Crossfire profiles
 ├── evaluation/
 │   ├── flashfiber_simulator.py            # Reproducible closed-loop Before vs. After harness
 │   ├── EVALUATION_REPORT.md               # Quantitative comparison & XAI-SDN attribution logs

@@ -59,7 +59,7 @@ def build_reports_md(data: dict) -> str:
         "",
         "## 1. Executive Summary & Corpus Statistics",
         "",
-        f"To ground the modernization of our PTCL SDN architecture (transitioning from legacy 2010 ADSL to **2026 PTCL FlashFiber FTTH/GPON**), we systematically acquired, parsed, and analyzed **{len(papers)} research papers** published between **{min(year_counts)} and {max(year_counts)}** across nine SDN domains.",
+        f"To ground the design of our **PTCL FlashFiber (2026 FTTH/GPON)** SDN architecture, we systematically acquired, parsed, and analyzed **{len(papers)} research papers** published between **{min(year_counts)} and {max(year_counts)}** across nine SDN domains.",
         "",
         "### Distribution by Year",
         "| Year | Papers | Share |",
@@ -251,7 +251,7 @@ def build_connected_graph(data: dict):
     # Core report & FlashFiber hub nodes
     add_node("reports_literature_review", "SDN Literature Review (61 Papers, 2020-2026)", "document", "reports.md", "L1-L120")
     add_node("ptcl_flashfiber_2026_arch", "PTCL FlashFiber 2026 SDN Architecture", "concept", "reports.md", "L80-L120",
-             rationale="Modernizes legacy PTCL 2010 ADSL to GPON/XGS-PON FlashFiber with XAI-SDN and CFR-RL.")
+             rationale="PTCL FlashFiber (2026) GPON/XGS-PON SDN architecture integrating XAI-SDN and CFR-RL.")
 
     add_edge("reports_literature_review", "ptcl_flashfiber_2026_arch", "rationale_for", "EXTRACTED", 1.0)
 
