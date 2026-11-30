@@ -1,0 +1,5 @@
+config,mean_gaming_rtt_ms,p95_gaming_rtt_ms,mean_packet_loss_pct,peak_mlu,benign_goodput_pct,detection_f1,false_positives,avg_tcam_rules
+1. Unprotected FlashFiber,444.88,620.82,51.57,2.201,48.43,0.0,0,0.0
+2. Paper 1: XAI-SDN Only,63.88,105.14,0.39,0.928,99.61,1.0,0,2.0
+3. Paper 2: CFR-RL Only,302.44,525.21,40.82,2.201,59.18,0.0,0,1.91
+4. Combined XAI-SDN+CFR-RL,55.94,92.06,0.39,0.928,99.61,1.0,0,2.42

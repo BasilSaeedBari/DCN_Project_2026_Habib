@@ -1,8 +1,20 @@
-# Modern SDN Reconstruction of Legacy PTCL 2010 PIE Architecture
+# PTCL FlashFiber (2026) SDN-Enabled Network Architecture
 ### Data Communication & Networking (DCN) — Course Project (Fall 2026)
 **Habib University**
 
+> **2026 Modernization:** Re-architected from legacy PTCL 2010 ADSL to **PTCL FlashFiber (FTTH / GPON / XGS-PON)**, grounded in a **61-paper SDN literature review (2020–2026)** and **2 replicated academic paper implementations**:
+> - **Literature Review (61 Papers, 2020–2026):** [`reports.md`](reports.md) · [`scripts/fetch_papers.py`](scripts/fetch_papers.py)
+> - **Software Engineering Documentation:** [`docs/SRS.md`](docs/SRS.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (UML Component/Deployment/Class/Sequence/State diagrams) · [`docs/ADRs.md`](docs/ADRs.md) · [`HANDOFF.md`](HANDOFF.md)
+> - **Modern PTCL FlashFiber Topology & Orchestrator:** [`topology/ptcl_flashfiber_topo.py`](topology/ptcl_flashfiber_topo.py) · [`topology/dcnproject.pkt`](topology/dcnproject.pkt) · [`controller/ptcl_flashfiber_orchestrator.py`](controller/ptcl_flashfiber_orchestrator.py)
+> - **Replicated Academic Papers:**
+>   1. **XAI-SDN (Ahmad et al., 2026, arXiv:2609.05701):** [`controller/papers/paper1_xai_sdn.py`](controller/papers/paper1_xai_sdn.py) — O(1) rolling 8-metric Shannon entropy + Random Forest + explainable feature attribution.
+>   2. **CFR-RL (Zhang et al., 2020, arXiv:2004.11986):** [`controller/papers/paper2_cfr_rl.py`](controller/papers/paper2_cfr_rl.py) — RL critical elephant-flow selection + Min-Max Link Utilization (MLU) rerouting.
+> - **Before vs. After Quantitative Evaluation:** [`evaluation/EVALUATION_REPORT.md`](evaluation/EVALUATION_REPORT.md) (**87.4%** latency reduction, **99.2%** packet loss reduction, **99.6%** benign goodput, **2.42** avg TCAM rules)
+> - **Interactive Knowledge Graph (`graphify`):** [`graphify-out/graph.html`](graphify-out/graph.html) · [`graphify-out/GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md)
+
 ---
+
+## Historical Baseline: Legacy PTCL 2010 PIE Architecture
 
 ## 📌 Executive Summary & Motivation
 In ~2010, Pakistan's broadband landscape was defined by **PTCL's 2 Mbps ADSL Student Packages**, the internal **PTCL Buzz Media Portal**, and popular community game servers (**Counter-Strike 1.6, Team Fortress 2, and Minecraft**). Despite being beloved cultural staples, this ecosystem suffered from chronic networking failures:

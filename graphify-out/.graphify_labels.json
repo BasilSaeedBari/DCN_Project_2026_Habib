@@ -1,13 +1,16 @@
 {
   "0": "Research Cluster: Bandwidth Management",
   "1": "Traffic & Attack Simulator",
-  "2": "Research Acquisition & Analysis",
-  "3": "Research Cluster: Access Control & Securit",
-  "4": "SDN Orchestrator & Mitigations",
-  "5": "Intent-Based Networking",
-  "6": "Presentation Generator",
-  "7": "NOC Dashboard Handler",
+  "2": "SDN Research & Code Cluster 2",
+  "3": "Research Acquisition & Analysis",
+  "4": "Research Cluster: Access Control & Securit",
+  "5": "SDN Orchestrator & Mitigations",
+  "6": "Research Cluster: Anomaly Detection",
+  "7": "Presentation Generator",
   "8": "SDN Research & Code Cluster 8",
-  "9": "SDN Research & Code Cluster 9",
-  "10": "SDN Research & Code Cluster 10"
+  "9": "NOC Dashboard Handler",
+  "10": "SDN Research & Code Cluster 10",
+  "11": "SDN Research & Code Cluster 11",
+  "12": "SDN Research & Code Cluster 12",
+  "13": "SDN Research & Code Cluster 13"
 }

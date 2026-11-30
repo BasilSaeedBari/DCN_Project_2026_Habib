@@ -16,8 +16,8 @@ Modernize the Habib University DCN (Fall 2026) SDN project from legacy PTCL 2010
 | **Phase 1** | Handoff framework & 50+ paper acquisition (2020–2026) | `DONE` | `HANDOFF.md`, `scripts/fetch_papers.py`, 61 PDFs in `research/papers/`, `research/papers_metadata.json` |
 | **Phase 2** | Paper analysis, `reports.md`, & `graphify` knowledge graph | `DONE` | `scripts/analyze_papers.py`, `scripts/generate_reports_and_graph.py`, `reports.md` (61 papers), `research/papers_extracted.json`, `graphify-out/` (214 nodes, 428 edges) |
 | **Phase 3** | Modern PTCL FlashFiber re-architecture & SE documentation | `DONE` | `docs/SRS.md`, `docs/ARCHITECTURE.md` (UML diagrams), `docs/ADRs.md`, `topology/dcnproject.pkt` reference |
-| **Phase 4** | FlashFiber Mininet topology, traffic profiles & baseline simulation | `IN_PROGRESS` | `topology/ptcl_flashfiber_topo.py`, `traffic/flashfiber_traffic.py`, `evaluation/flashfiber_simulator.py`, baseline metrics |
-| **Phase 5** | Replicate 2 academic papers, integrate, simulate Before vs. After, final graphify & docs | `PENDING` | `controller/papers/paper1_*.py`, `controller/papers/paper2_*.py`, `controller/ptcl_flashfiber_orchestrator.py`, `evaluation/EVALUATION_REPORT.md`, charts, updated `README.md`, `graphify-out/` |
+| **Phase 4** | FlashFiber Mininet topology, traffic profiles & baseline simulation | `DONE` | `topology/ptcl_flashfiber_topo.py`, `traffic/flashfiber_traffic.py`, `evaluation/flashfiber_simulator.py` |
+| **Phase 5** | Replicate 2 academic papers, integrate, simulate Before vs. After, final graphify & docs | `DONE` | `controller/papers/paper1_xai_sdn.py`, `controller/papers/paper2_cfr_rl.py`, `controller/ptcl_flashfiber_orchestrator.py`, `evaluation/EVALUATION_REPORT.md`, SVG charts, updated `README.md` & `graphify-out/` |
 
 ---
 
