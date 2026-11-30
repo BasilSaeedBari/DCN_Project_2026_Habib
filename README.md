@@ -117,6 +117,8 @@ Evaluated via [`evaluation/flashfiber_simulator.py`](evaluation/flashfiber_simul
 ## 6. Software Engineering & Project Management (SE / PM)
 
 ### SE Documentation & Formal Notations
+- **Zero-to-Hero Beginner & Presenter Guide (Real-Life Metaphors + Viva Q&A):** [`docs/COMPLETE_BEGINNER_GUIDE.md`](docs/COMPLETE_BEGINNER_GUIDE.md) — Read this cover-to-cover to understand every concept from scratch.
+- **Executive Presentation Deck (12 Slides, Updated for FlashFiber 2026):** [`PTCL_2010_SDN_Architecture_Presentation.pptx`](PTCL_2010_SDN_Architecture_Presentation.pptx) (reproducible via [`scripts/generate_presentation.py`](scripts/generate_presentation.py)).
 - **Software Requirements Specification (IEEE 830 / ISO 29148):** [`docs/SRS.md`](docs/SRS.md) — Functional (`FR-01`–`FR-07`) & Non-Functional (`NFR-01`–`NFR-05`) requirements mapped to the 6-stage pipeline.
 - **UML 2.5 System Architecture:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Mermaid **Component**, **Deployment**, **Class**, **Sequence**, and **OpenFlow 1.3 Multi-Table State Machine** diagrams.
 - **Architecture Decision Records:** [`docs/ADRs.md`](docs/ADRs.md) — `ADR-001` (FlashFiber Pivot), `ADR-002` (XAI-SDN Replication), `ADR-003` (CFR-RL Replication), `ADR-004` (Dual-Mode Linux VM + Local Harness Verification).

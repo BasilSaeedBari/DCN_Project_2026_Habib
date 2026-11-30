@@ -1,490 +1,524 @@
 #!/usr/bin/env python3
 """
-Generates the comprehensive presentation:
-'PTCL 2010 PIE Network - SDN Reconstruction & Threat Mitigation'
+Generates the updated 12-slide presentation:
+'PTCL FlashFiber (2026) — Modern SDN-Enabled Architecture, 61-Paper Research & Academic Replication'
+Saves directly to PTCL_2010_SDN_Architecture_Presentation.pptx.
 Course: Data Communication and Networking (DCN) - Fall 2026 | Habib University
 """
 
-import os
-import pptx
+from pathlib import Path
 from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.enum.shapes import MSO_SHAPE
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
 
-# Colors
-BG_DARK = RGBColor(11, 19, 43)        # #0B132B Dark Navy
-CARD_BG = RGBColor(28, 37, 65)        # #1C2541 Slate Blue Card
-CARD_BORDER = RGBColor(58, 80, 107)   # #3A506B
-CYAN = RGBColor(0, 235, 199)          # #00EBC7 Vibrant Cyan
-GREEN = RGBColor(16, 185, 129)        # #10B981 PTCL Green
-RED = RGBColor(239, 68, 68)           # #EF4444 Alert Red
-AMBER = RGBColor(245, 158, 11)        # #F59E0B Warning Gold
-WHITE = RGBColor(255, 255, 255)
+# Dark-Mode Executive Palette
+BG_DARK = RGBColor(7, 13, 31)          # #070D1F Deep Navy
+CARD_BG = RGBColor(17, 26, 51)         # #111A33 Slate Card
+CARD_BORDER = RGBColor(38, 53, 86)     # #263556
+CYAN = RGBColor(56, 189, 248)          # #38BDF8 Sky Cyan
+GREEN = RGBColor(16, 185, 129)         # #10B981 PTCL Emerald
+RED = RGBColor(239, 68, 68)            # #EF4444 Alert Red
+AMBER = RGBColor(245, 158, 11)         # #F59E0B Warning Gold
+PURPLE = RGBColor(168, 85, 247)        # #A855F7 Telemetry Purple
+WHITE = RGBColor(248, 250, 252)
 LIGHT_GRAY = RGBColor(203, 213, 225)
-BLUE_ROUTER = RGBColor(14, 116, 144)   # #0E7490 Cisco Core Blue
-PURPLE_ROUTER = RGBColor(126, 34, 206) # #7E22CE Cisco PE Purple
+DIM_GRAY = RGBColor(148, 163, 184)
+
 
 def create_slide(prs):
-    """Creates a slide with custom dark background."""
-    slide = prs.slides.add_slide(prs.slide_layouts[6]) # blank layout
-    # Add background rect
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height)
     bg.fill.solid()
     bg.fill.fore_color.rgb = BG_DARK
     bg.line.fill.background()
     return slide
 
-def add_header(slide, title_text, category="DCN COURSE PROJECT — HABIB UNIVERSITY"):
-    """Adds a standard modern header."""
-    tb = slide.shapes.add_textbox(Inches(0.8), Inches(0.4), Inches(11.7), Inches(1.1))
+
+def add_header(slide, title_text, category="DCN FALL 2026 — HABIB UNIVERSITY", slide_num=None):
+    tb = slide.shapes.add_textbox(Inches(0.65), Inches(0.32), Inches(11.6), Inches(1.0))
     tf = tb.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_top = tf.margin_right = tf.margin_bottom = 0
-    
+
     p0 = tf.paragraphs[0]
     p0.text = category.upper()
-    p0.font.size = Pt(11)
+    p0.font.size = Pt(10.5)
     p0.font.bold = True
     p0.font.color.rgb = CYAN
-    
+
     p1 = tf.add_paragraph()
     p1.text = title_text
-    p1.font.size = Pt(24)
+    p1.font.size = Pt(23)
     p1.font.bold = True
     p1.font.color.rgb = WHITE
 
-def add_card(slide, left, top, width, height, title, body_bullets, border_color=CYAN, title_color=CYAN):
-    """Adds a structured information card."""
+    if slide_num is not None:
+        nb = slide.shapes.add_textbox(Inches(12.1), Inches(0.35), Inches(0.8), Inches(0.4))
+        ntf = nb.text_frame
+        np = ntf.paragraphs[0]
+        np.text = f"{slide_num:02d}/12"
+        np.alignment = PP_ALIGN.RIGHT
+        np.font.size = Pt(11)
+        np.font.bold = True
+        np.font.color.rgb = DIM_GRAY
+
+
+def add_card(slide, left, top, width, height, title, bullets, border_color=CYAN, title_color=CYAN, font_size=12):
     shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
     shape.fill.solid()
     shape.fill.fore_color.rgb = CARD_BG
     shape.line.color.rgb = border_color
     shape.line.width = Pt(1.5)
-    
+
     tf = shape.text_frame
     tf.word_wrap = True
     tf.vertical_anchor = MSO_ANCHOR.TOP
-    tf.margin_left = Inches(0.25)
-    tf.margin_top = Inches(0.2)
-    tf.margin_right = Inches(0.25)
-    tf.margin_bottom = Inches(0.2)
-    
+    tf.margin_left = Inches(0.22)
+    tf.margin_top = Inches(0.16)
+    tf.margin_right = Inches(0.22)
+    tf.margin_bottom = Inches(0.16)
+
     p0 = tf.paragraphs[0]
     p0.text = title
-    p0.font.size = Pt(16)
+    p0.font.size = Pt(15)
     p0.font.bold = True
     p0.font.color.rgb = title_color
-    
-    for b in body_bullets:
+    p0.space_after = Pt(6)
+
+    for b in bullets:
         p = tf.add_paragraph()
         p.text = f"• {b}"
-        p.font.size = Pt(12)
+        p.font.size = Pt(font_size)
         p.font.color.rgb = LIGHT_GRAY
         p.space_after = Pt(4)
+
+
+def add_metric_box(slide, left, top, width, height, big_num, label, color=GREEN):
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height)
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = CARD_BG
+    shape.line.color.rgb = color
+    shape.line.width = Pt(1.6)
+    tf = shape.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+    p0 = tf.paragraphs[0]
+    p0.text = big_num
+    p0.alignment = PP_ALIGN.CENTER
+    p0.font.size = Pt(28)
+    p0.font.bold = True
+    p0.font.color.rgb = color
+
+    p1 = tf.add_paragraph()
+    p1.text = label
+    p1.alignment = PP_ALIGN.CENTER
+    p1.font.size = Pt(11.5)
+    p1.font.color.rgb = LIGHT_GRAY
+
 
 def build_presentation():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
-    
+
     # =========================================================================
-    # SLIDE 1: TITLE SLIDE
+    # SLIDE 1: TITLE
     # =========================================================================
     s1 = create_slide(prs)
-    
-    # Title box
-    tb = s1.shapes.add_textbox(Inches(1.0), Inches(1.8), Inches(11.3), Inches(3.5))
+    tb = s1.shapes.add_textbox(Inches(0.9), Inches(1.4), Inches(11.5), Inches(3.8))
     tf = tb.text_frame
     tf.word_wrap = True
-    
+
     p0 = tf.paragraphs[0]
-    p0.text = "DATA COMMUNICATION & NETWORKING (DCN) — FALL 2026"
+    p0.text = "DATA COMMUNICATION & NETWORKING (DCN) — FALL 2026 · HABIB UNIVERSITY"
     p0.font.size = Pt(13)
     p0.font.bold = True
     p0.font.color.rgb = CYAN
-    p0.space_after = Pt(10)
-    
+    p0.space_after = Pt(12)
+
     p1 = tf.add_paragraph()
-    p1.text = "Next-Generation PTCL 2010 PIE Network"
-    p1.font.size = Pt(36)
+    p1.text = "PTCL FlashFiber (2026) SDN-Enabled Network"
+    p1.font.size = Pt(38)
     p1.font.bold = True
     p1.font.color.rgb = WHITE
-    
+
     p2 = tf.add_paragraph()
-    p2.text = "SDN-Driven Reconstruction, Telemetry & Multi-Vector Defense"
-    p2.font.size = Pt(22)
+    p2.text = "Modern FTTH/GPON Re-Architecture, 61-Paper Research & Academic Replication"
+    p2.font.size = Pt(21)
     p2.font.bold = True
     p2.font.color.rgb = GREEN
-    p2.space_after = Pt(20)
-    
+    p2.space_after = Pt(18)
+
     p3 = tf.add_paragraph()
-    p3.text = "Featuring: Link-Flooding (Crossfire) Defense | Edge Micro-Quarantine | Multi-Table Ingress Hygiene"
-    p3.font.size = Pt(13)
+    p3.text = (
+        "Evolved from Legacy PTCL 2010 ADSL  |  Paper 1: XAI-SDN (arXiv:2609.05701)  |  "
+        "Paper 2: CFR-RL (arXiv:2004.11986)\n"
+        "Live NOC Portal & Deployment: https://dcnp.basilsaeedbari.com"
+    )
+    p3.font.size = Pt(13.5)
     p3.font.color.rgb = LIGHT_GRAY
-    
-    # Metadata Badge
-    badge = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.0), Inches(5.6), Inches(11.3), Inches(1.1))
-    badge.fill.solid()
-    badge.fill.fore_color.rgb = CARD_BG
-    badge.line.color.rgb = CARD_BORDER
-    btf = badge.text_frame
-    btf.margin_left = Inches(0.3)
-    bp0 = btf.paragraphs[0]
-    bp0.text = "HABIB UNIVERSITY | COMPUTER SCIENCE DEPARTMENT"
-    bp0.font.size = Pt(11)
-    bp0.font.bold = True
-    bp0.font.color.rgb = CYAN
-    bp1 = btf.add_paragraph()
-    bp1.text = "Tech Stack: Mininet 2.3 | Open vSwitch | OpenDaylight (RESTCONF) | sFlow-RT Telemetry | Python 3"
-    bp1.font.size = Pt(12)
-    bp1.font.color.rgb = WHITE
+
+    add_metric_box(s1, Inches(0.9), Inches(5.35), Inches(2.6), Inches(1.35), "61 Papers", "2020–2026 SDN Review", CYAN)
+    add_metric_box(s1, Inches(3.85), Inches(5.35), Inches(2.6), Inches(1.35), "-87.4%", "Gaming RTT Reduction", GREEN)
+    add_metric_box(s1, Inches(6.8), Inches(5.35), Inches(2.6), Inches(1.35), "-99.2%", "Packet Loss Reduction", AMBER)
+    add_metric_box(s1, Inches(9.75), Inches(5.35), Inches(2.6), Inches(1.35), "99.6%", "Legitimate Goodput", PURPLE)
 
     # =========================================================================
-    # SLIDE 2: HISTORICAL CONTEXT (2010 BROADBAND ERA)
+    # SLIDE 2: WHY WE MODERNIZED (2010 ADSL -> 2026 FLASHFIBER)
     # =========================================================================
     s2 = create_slide(prs)
-    add_header(s2, "Historical Context: The 2010 PTCL Broadband Ecosystem", "1. PROJECT MOTIVATION")
-    
-    add_card(s2, Inches(0.8), Inches(1.6), Inches(3.6), Inches(5.2),
-             "The 2 Mbps ADSL Era",
-             [
-                 "2010 Boom: PTCL launched affordable 1 Mbps and 2 Mbps 'Student Packages'.",
-                 "Massive Adoption: Millions of homes connected via copper telephone lines (PSTN/ADSL2+).",
-                 "Severe Asymmetry: 2 Mbps downlink, but only 256–512 Kbps uplink.",
-                 "Hardware Limits: Cheap Huawei/ZTE modems with tiny packet buffers suffered chronic bufferbloat."
-             ], CYAN, CYAN)
-             
-    add_card(s2, Inches(4.8), Inches(1.6), Inches(3.6), Inches(5.2),
-             "Local Hosted Services",
-             [
-                 "Costly International Transit: High ping to overseas servers forced local hosting.",
-                 "IPT Game Servers: PTCL hosted CS 1.6, TF2, and Minecraft directly on the PIE backbone (20–30 ms ping).",
-                 "PTCL Buzz Media Portal: Internal high-speed movie and TV streaming portal.",
-                 "Walled Garden: Fast local content, but tightly constrained by internal link capacities."
-             ], GREEN, GREEN)
-             
-    add_card(s2, Inches(8.8), Inches(1.6), Inches(3.7), Inches(5.2),
-             "Legacy Architectural Flaws",
-             [
-                 "Static Routing (OSPF): All traffic (CS 1.6 packets and 500MB movie chunks) shared the same shortest path.",
-                 "Zero Telemetry: Traditional routers could not detect sub-second microbursts or elephant flows.",
-                 "Binary Responses: Mitigation meant null-routing an entire IP—shutting off clean users completely.",
-                 "Vulnerable Backbones: Easily overwhelmed by transit-link bottlenecks."
-             ], AMBER, AMBER)
+    add_header(s2, "Why Fast PTCL FlashFiber (2026) Still Fails Without SDN", "PROBLEM REFRAMING", 2)
+    add_card(
+        s2, Inches(0.65), Inches(1.45), Inches(5.8), Inches(2.6),
+        "1. Shared GPON Upstream Bottleneck (1:32 / 1:64 Split)",
+        [
+            "FlashFiber offers 50M–1 Gbps per home, but GPON shares only 1.244 Gbps upstream across 32–64 ONTs.",
+            "Just 1–2 compromised 1 Gbps ONTs flooding upstream immediately saturate the OLT splitter.",
+            "Neighbors on the same fiber PON suffer >400 ms latency and >50% packet loss."
+        ], RED, RED
+    )
+    add_card(
+        s2, Inches(6.85), Inches(1.45), Inches(5.8), Inches(2.6),
+        "2. Amplified Crossfire / Carpet-Bombing LFA",
+        [
+            "In 2010, a 2 Mbps ADSL bot barely dented a core link. In 2026, fiber bots are 100× stronger.",
+            "Coordinated ONTs flood decoy servers to choke PIE optical trunks & Submarine Gateways (SEA-ME-WE/PEACE).",
+            "Game/cloud servers see no direct attack while users nationwide disconnect."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s2, Inches(0.65), Inches(4.3), Inches(5.8), Inches(2.6),
+        "3. BNG & Peering Microbursts (Bufferbloat)",
+        [
+            "1 Gbps residential elephant flows (4K/8K streaming, cloud backups) converge on shared Metro BNG queues.",
+            "Unmanaged FIFO queues induce severe tail-latency spikes on interactive gaming/VoIP mice flows.",
+            "Nominal speed rises, yet real-time SLA (<35 ms) collapses during peak bursts."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s2, Inches(6.85), Inches(4.3), Inches(5.8), Inches(2.6),
+        "4. Compromised ONT / East-West Lateral Threats",
+        [
+            "Without zero-trust ingress filtering at the OLT/BNG edge, compromised CPEs flood peer subscribers.",
+            "Static OSPF/ECMP routing cannot distinguish malicious floods from legitimate 4K streams.",
+            "Conclusion: Faster fiber makes intelligent, explainable SDN MORE critical than in 2010."
+        ], PURPLE, PURPLE
+    )
 
     # =========================================================================
-    # SLIDE 3: THE 4 CORE NETWORKING PROBLEMS WE SOLVED
+    # SLIDE 3: 61-PAPER LITERATURE REVIEW & GRAPHIFY
     # =========================================================================
     s3 = create_slide(prs)
-    add_header(s3, "Four Real-World Network Failures & Our Modern SDN Solutions", "2. PROBLEM FORMULATION")
-    
-    add_card(s3, Inches(0.8), Inches(1.6), Inches(5.6), Inches(2.5),
-             "Problem 1: Rage-DoSing Game Servers",
-             [
-                 "2010 Reality: Salty players flooded UDP 27015 with high-rate garbage, choking server NICs.",
-                 "SDN Fix: Edge Micro-Quarantine. OpenDaylight installs a flow rule at the attacker's ingress switch dropping only UDP 27015, leaving web browsing fully online."
-             ], RED, RED)
-
-    add_card(s3, Inches(6.8), Inches(1.6), Inches(5.7), Inches(2.5),
-             "Problem 2: Targeted Subscriber ADSL Choking",
-             [
-                 "2010 Reality: Players leaked IPs via Skype/CS 1.6 P2P. A 2 Mbps UDP flood caused modem bufferbloat and dropped connections.",
-                 "SDN Fix: Dynamic Subscriber Ingress Shield. Blocks inter-residential UDP floods at the access switch before crossing the backbone."
-             ], AMBER, AMBER)
-
-    add_card(s3, Inches(0.8), Inches(4.3), Inches(5.6), Inches(2.6),
-             "Problem 3: PTCL Buzz Overload & Jitter",
-             [
-                 "2010 Reality: Evening movie downloads saturated the core path, spiking game ping from 25ms to 400ms+.",
-                 "SDN Fix: Application-Aware Traffic Engineering + Anycast VIP. Web traffic is steered to secondary links; movie loads are balanced across servers."
-             ], CYAN, CYAN)
-
-    add_card(s3, Inches(6.8), Inches(4.3), Inches(5.7), Inches(2.6),
-             "Problem 4: Indirect DDoS (Crossfire Attack)",
-             [
-                 "2010 Reality: Attackers flood decoy servers behind a shared transit link. The target server sees no attack, but its transit link is choked!",
-                 "SDN Fix: sFlow-RT link telemetry detects bottleneck saturation; SDN dynamically reroutes elephant flows over alternate paths."
-             ], GREEN, GREEN)
+    add_header(s3, "61-Paper SDN Literature Review (2020–2026) & Knowledge Graph", "RESEARCH FOUNDATION", 3)
+    add_card(
+        s3, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
+        "Systematic Corpus Across 9 SDN Domains (reports.md)",
+        [
+            "Downloaded & analyzed 61 open-access 2020–2026 arXiv papers via reproducible scripts/fetch_papers.py.",
+            "9 Domains: DDoS Protection (7), Traffic Engineering (7), QoS (7), Load Balancing (6), Monitoring/Telemetry (7), Anomaly Detection (7), Bandwidth Management (7), Access Control (6), Intent-Based Networking (7).",
+            "Dominant Controllers: OpenDaylight, ONOS, Ryu, POX, Floodlight; Data Plane: Mininet + OVS + OpenFlow 1.3.",
+            "Finding #1: Static rate thresholds fail on high-speed SDN; rolling entropy + explainable ML (XAI) is state of the art.",
+            "Finding #2: Rerouting all flows exhausts TCAM; RL selective elephant rerouting (10–21% traffic) minimizes MLU."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s3, Inches(6.95), Inches(1.45), Inches(5.7), Inches(2.5),
+        "Graphify Knowledge Graph (graphify-out/graph.html)",
+        [
+            "286 Nodes · 595 Edges · 14 Communities linking all 61 papers, 9 domains, controllers, techniques & codebase AST.",
+            "Enables structural querying across research findings and Python implementation modules."
+        ], PURPLE, PURPLE
+    )
+    add_card(
+        s3, Inches(6.95), Inches(4.2), Inches(5.7), Inches(2.65),
+        "Two Papers Selected for Direct Replication",
+        [
+            "Paper 1 (Security): XAI-SDN (Ahmad et al., 2026, arXiv:2609.05701) — O(1) 8-Metric Shannon Entropy + RF + SHAP.",
+            "Paper 2 (Traffic Engineering): CFR-RL (Zhang et al., 2020, arXiv:2004.11986) — RL Critical Flow Rerouting for Min-MLU.",
+            "Together they cover both edge security and optical core congestion."
+        ], GREEN, GREEN
+    )
 
     # =========================================================================
-    # SLIDE 4: VISUAL TOPOLOGY DIAGRAM (THE SHOWPIECE!)
+    # SLIDE 4: FLASHFIBER TOPOLOGY (7-SWITCH OPENFLOW 1.3)
     # =========================================================================
     s4 = create_slide(prs)
-    add_header(s4, "PTCL PIE Network Topology: 3-Layer SDN Architecture", "3. TOPOLOGY & PHYSICAL DESIGN")
-    
-    # Subnet 1 Box (Karachi Access)
-    box1 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.6), Inches(3.6), Inches(4.2))
-    box1.fill.solid()
-    box1.fill.fore_color.rgb = CARD_BG
-    box1.line.color.rgb = CYAN
-    box1.line.width = Pt(1.5)
-    t1 = box1.text_frame
-    t1.paragraphs[0].text = "Karachi Residential Exchange (10.1.0.0/24)"
-    t1.paragraphs[0].font.size = Pt(11)
-    t1.paragraphs[0].font.bold = True
-    t1.paragraphs[0].font.color.rgb = CYAN
-    
-    # Karachi PE Switch
-    sw3 = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.1), Inches(2.2), Inches(3.0), Inches(0.7))
-    sw3.fill.solid()
-    sw3.fill.fore_color.rgb = PURPLE_ROUTER
-    sw3.text_frame.text = "s3: Karachi PE Edge (Cisco 7206)\nDPID: ...0003"
-    sw3.text_frame.paragraphs[0].font.size = Pt(10)
-    sw3.text_frame.paragraphs[0].font.bold = True
-
-    # Karachi Hosts
-    h_g = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.1), Inches(3.2), Inches(3.0), Inches(0.6))
-    h_g.fill.solid()
-    h_g.fill.fore_color.rgb = CARD_BG
-    h_g.line.color.rgb = GREEN
-    h_g.text_frame.text = "h_gamer1 (10.1.0.10) [2 Mbps ADSL, 15ms]"
-    h_g.text_frame.paragraphs[0].font.size = Pt(9)
-
-    h_s = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.1), Inches(4.0), Inches(3.0), Inches(0.6))
-    h_s.fill.solid()
-    h_s.fill.fore_color.rgb = CARD_BG
-    h_s.line.color.rgb = CYAN
-    h_s.text_frame.text = "h_stream1 (10.1.0.11) [Buzz Downloader]"
-    h_s.text_frame.paragraphs[0].font.size = Pt(9)
-
-    h_r = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.1), Inches(4.8), Inches(3.0), Inches(0.6))
-    h_r.fill.solid()
-    h_r.fill.fore_color.rgb = CARD_BG
-    h_r.line.color.rgb = RED
-    h_r.text_frame.text = "h_rage (10.1.0.99) [Attacker / Crossfire Bot]"
-    h_r.text_frame.paragraphs[0].font.size = Pt(9)
-
-    # Core Backbone Box (Center)
-    core = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(4.8), Inches(1.6), Inches(3.7), Inches(4.2))
-    core.fill.solid()
-    core.fill.fore_color.rgb = CARD_BG
-    core.line.color.rgb = BLUE_ROUTER
-    core.line.width = Pt(1.5)
-    tc = core.text_frame
-    tc.paragraphs[0].text = "PTCL PIE Core Backbone Mesh"
-    tc.paragraphs[0].font.size = Pt(11)
-    tc.paragraphs[0].font.bold = True
-    tc.paragraphs[0].font.color.rgb = CYAN
-
-    # Core P-Routers
-    sw1 = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.1), Inches(2.2), Inches(3.1), Inches(0.8))
-    sw1.fill.solid()
-    sw1.fill.fore_color.rgb = BLUE_ROUTER
-    sw1.text_frame.text = "s1: Karachi Core (P-Router)\nCisco 7609 | DPID: ...0001"
-    sw1.text_frame.paragraphs[0].font.size = Pt(10)
-    sw1.text_frame.paragraphs[0].font.bold = True
-
-    # Backbone Link label
-    lbl = s4.shapes.add_textbox(Inches(5.1), Inches(3.1), Inches(3.1), Inches(0.5))
-    lbl.text_frame.text = "↕ Inter-City STM: 10 Mbps, 25ms ↕"
-    lbl.text_frame.paragraphs[0].font.size = Pt(9)
-    lbl.text_frame.paragraphs[0].font.color.rgb = AMBER
-    lbl.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
-
-    sw2 = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.1), Inches(3.7), Inches(3.1), Inches(0.8))
-    sw2.fill.solid()
-    sw2.fill.fore_color.rgb = BLUE_ROUTER
-    sw2.text_frame.text = "s2: Lahore Core (P-Router)\nCisco 7609 | DPID: ...0002"
-    sw2.text_frame.paragraphs[0].font.size = Pt(10)
-    sw2.text_frame.paragraphs[0].font.bold = True
-
-    sw4 = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.1), Inches(4.8), Inches(3.1), Inches(0.7))
-    sw4.fill.solid()
-    sw4.fill.fore_color.rgb = PURPLE_ROUTER
-    sw4.text_frame.text = "s4: Lahore PE Edge (Cisco 7206)\nDPID: ...0004 [To Lahore Subnet]"
-    sw4.text_frame.paragraphs[0].font.size = Pt(9)
-
-    # Subnet 3 Box (Data Center)
-    box3 = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.9), Inches(1.6), Inches(3.6), Inches(4.2))
-    box3.fill.solid()
-    box3.fill.fore_color.rgb = CARD_BG
-    box3.line.color.rgb = GREEN
-    box3.line.width = Pt(1.5)
-    t3 = box3.text_frame
-    t3.paragraphs[0].text = "PTCL Central Data Center (10.3.0.0/24)"
-    t3.paragraphs[0].font.size = Pt(11)
-    t3.paragraphs[0].font.bold = True
-    t3.paragraphs[0].font.color.rgb = GREEN
-
-    # DC PE Switch
-    sw5 = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(9.2), Inches(2.2), Inches(3.0), Inches(0.7))
-    sw5.fill.solid()
-    sw5.fill.fore_color.rgb = PURPLE_ROUTER
-    sw5.text_frame.text = "s5: DC Gateway PE (Cisco 7206)\nDPID: ...0005"
-    sw5.text_frame.paragraphs[0].font.size = Pt(10)
-    sw5.text_frame.paragraphs[0].font.bold = True
-
-    # DC Servers
-    h_gm = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.2), Inches(3.1), Inches(3.0), Inches(0.6))
-    h_gm.fill.solid()
-    h_gm.fill.fore_color.rgb = CARD_BG
-    h_gm.line.color.rgb = GREEN
-    h_gm.text_frame.text = "h_game (10.3.0.10) [CS 1.6 / TF2 UDP 27015]"
-    h_gm.text_frame.paragraphs[0].font.size = Pt(9)
-
-    h_bp = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.2), Inches(3.8), Inches(3.0), Inches(0.6))
-    h_bp.fill.solid()
-    h_bp.fill.fore_color.rgb = CARD_BG
-    h_bp.line.color.rgb = CYAN
-    h_bp.text_frame.text = "h_buzz_pri (10.3.0.20) & alt (.21) [VIP: .100]"
-    h_bp.text_frame.paragraphs[0].font.size = Pt(9)
-
-    h_dec = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.2), Inches(4.6), Inches(3.0), Inches(0.6))
-    h_dec.fill.solid()
-    h_dec.fill.fore_color.rgb = CARD_BG
-    h_dec.line.color.rgb = AMBER
-    h_dec.text_frame.text = "h_decoy (10.3.0.30) [Crossfire Decoy Target]"
-    h_dec.text_frame.paragraphs[0].font.size = Pt(9)
-
-    # Bottleneck Banner
-    bn = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(6.0), Inches(11.7), Inches(0.9))
-    bn.fill.solid()
-    bn.fill.fore_color.rgb = CARD_BG
-    bn.line.color.rgb = RED
-    bnf = bn.text_frame
-    bp0 = bnf.paragraphs[0]
-    bp0.text = "CRITICAL BOTTLENECK & REROUTE TOPOLOGY:"
-    bp0.font.size = Pt(11)
-    bp0.font.bold = True
-    bp0.font.color.rgb = RED
-    bp1 = bnf.add_paragraph()
-    bp1.text = "Primary Transit (s1 ↔ s5): 10 Mbps, 5ms [Target of Indirect DDoS] | Secondary Transit (s2 ↔ s5): 10 Mbps, 30ms [Reroute Path]"
-    bp1.font.size = Pt(10)
-    bp1.font.color.rgb = WHITE
+    add_header(s4, "Modern PTCL FlashFiber (2026) 7-Switch OpenFlow 1.3 Topology", "DATA PLANE ARCHITECTURE", 4)
+    add_card(
+        s4, Inches(0.65), Inches(1.45), Inches(3.8), Inches(5.4),
+        "Access & GPON OLT Layer",
+        [
+            "Karachi ONTs (10.10.0.0/24): h_gamer_k, h_4k_k, h_cloud_k, h_bot_k1 (1G), h_bot_k2.",
+            "Lahore ONTs (10.20.0.0/24): h_voip_l, h_4k_l, h_bot_l1.",
+            "s1 (KHI-OLT) & s2 (LHR-OLT): Model 1.244 Gbps shared GPON upstream (125M scaled 1:10).",
+            "Paper 1 (XAI-SDN) enforces surgical Table 1 DROP/METER right at the OLT edge."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s4, Inches(4.75), Inches(1.45), Inches(3.8), Inches(5.4),
+        "Metro BNG & PIE Optical Core",
+        [
+            "s3 (KHI-BNG) & s4 (LHR-BNG): Metro PE aggregation with OpenFlow 1.3 Tables 0–3.",
+            "s5 (PIE-KHI) & s6 (PIE-LHR): Inter-city 30G optical trunk (14 ms).",
+            "Primary Trunk (s5 → s7): 20G, 4 ms — Critical Crossfire LFA target.",
+            "Backup Trunk (s6 → s7): 20G, 16 ms — Paper 2 (CFR-RL) elephant reroute path."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s4, Inches(8.85), Inches(1.45), Inches(3.8), Inches(5.4),
+        "Submarine & CDN Gateway",
+        [
+            "s7 (GW-SUB, 10.30.0.0/24): Models SEA-ME-WE / PEACE / TW1 international & local CDN gateway.",
+            "h_game_s (.10): Competitive UDP 27015 game server.",
+            "h_cdn_p (.20) & h_cdn_a (.21): 4K/8K streaming & cloud mirrors.",
+            "h_decoy (.30): Crossfire LFA decoy subnet.",
+            "Companion Packet Tracer file: topology/dcnproject.pkt."
+        ], PURPLE, PURPLE
+    )
 
     # =========================================================================
-    # SLIDE 5: MULTI-TABLE OPENFLOW PIPELINE
+    # SLIDE 5: 6-STAGE PIPELINE & MULTI-TABLE OPENFLOW
     # =========================================================================
     s5 = create_slide(prs)
-    add_header(s5, "OpenFlow 1.3 Multi-Table Processing Pipeline", "4. SDN CONTROL PLANE")
-    
-    add_card(s5, Inches(0.8), Inches(1.6), Inches(2.7), Inches(5.2),
-             "Table 0: Ingress Hygiene",
-             [
-                 "Port & Protocol ACLs.",
-                 "ICMP Packet Inspection: Drops ping packets > 100 bytes (Ping-of-Death / ICMP floods).",
-                 "Anti-Spoofing (BCP 38): Drops packets with forged residential IPs.",
-                 "Action: goto_table: 1"
-             ], CYAN, CYAN)
-
-    add_card(s5, Inches(3.8), Inches(1.6), Inches(2.7), Inches(5.2),
-             "Table 1: Dynamic Mitigation",
-             [
-                 "Orchestrator Flow Hub.",
-                 "Edge Micro-Quarantine: Drops attacker's UDP 27015 while keeping Port 80 online.",
-                 "Targeted ADSL Shield: Drops direct inter-subscriber floods.",
-                 "Action: goto_table: 2"
-             ], RED, RED)
-
-    add_card(s5, Inches(6.8), Inches(1.6), Inches(2.7), Inches(5.2),
-             "Table 2: QoS & DSCP",
-             [
-                 "Game Prioritization: UDP 27015 tagged with DSCP 46 (Expedited Forwarding).",
-                 "Media Tagging: Movie streaming TCP 80 set to DSCP 0 (Best Effort).",
-                 "Queue Mapping: Maps high-priority packets to Queue 1.",
-                 "Action: goto_table: 3"
-             ], GREEN, GREEN)
-
-    add_card(s5, Inches(9.8), Inches(1.6), Inches(2.7), Inches(5.2),
-             "Table 3: Forwarding & VIP",
-             [
-                 "L2/L3 Core Routing.",
-                 "Virtual IP (VIP) Translation: Rewrites 10.3.0.100 to .20 or .21.",
-                 "Dynamic Rerouting: Steers elephant bulk flows out Port 2 during transit congestion.",
-                 "Action: OUTPUT to port"
-             ], AMBER, AMBER)
+    add_header(s5, "Closed-Loop 6-Stage SDN Pipeline & Multi-Table OpenFlow 1.3", "SYSTEM PIPELINE", 5)
+    add_card(
+        s5, Inches(0.65), Inches(1.45), Inches(12.0), Inches(1.45),
+        "End-to-End Expected Outcome Pipeline",
+        [
+            "Mininet Topology (ptcl_flashfiber_topo.py)  →  OpenFlow 1.3 Switches (OVS s1–s7)  →  External SDN Controller (OpenDaylight RESTCONF)",
+            "→  SDN Application / Monitoring Logic (sFlow-RT + XAI-SDN + CFR-RL)  →  Network Control Action (DROP / METER / REROUTE)  →  Performance Evaluation"
+        ], GREEN, GREEN, font_size=12.5
+    )
+    add_card(s5, Inches(0.65), Inches(3.2), Inches(2.8), Inches(3.6), "Table 0: Hygiene", [
+        "Ingress packet validation.",
+        "Drops oversized ICMP (Ping of Death) & bogons.",
+        "Passes clean traffic via goto_table:1."
+    ], CYAN, CYAN)
+    add_card(s5, Inches(3.72), Inches(3.2), Inches(2.8), Inches(3.6), "Table 1: XAI-SDN", [
+        "Enforces Paper 1 security decisions.",
+        "DROP high-confidence GPON/DDoS floods.",
+        "METER suspicious bursts; clean → goto_table:2."
+    ], RED, RED)
+    add_card(s5, Inches(6.79), Inches(3.2), Inches(2.8), Inches(3.6), "Table 2: CFR-RL", [
+        "Enforces Paper 2 traffic engineering.",
+        "Steers top-K critical elephant flows to backup PIE trunk.",
+        "Mice flows bypass → goto_table:3."
+    ], AMBER, AMBER)
+    add_card(s5, Inches(9.86), Inches(3.2), Inches(2.8), Inches(3.6), "Table 3: ECMP/QoS", [
+        "Default shortest-path forwarding.",
+        "Preserves lowest-latency primary optical path for gaming & VoIP mice flows."
+    ], GREEN, GREEN)
 
     # =========================================================================
-    # SLIDE 6: THE INDIRECT DDOS (CROSSFIRE) DEFENSE
+    # SLIDE 6: PAPER 1 REPLICATION (XAI-SDN)
     # =========================================================================
     s6 = create_slide(prs)
-    add_header(s6, "Solving the Indirect DDoS Attack (Link-Flooding / Crossfire)", "5. ADVANCED SECURITY INNOVATION")
-    
-    add_card(s6, Inches(0.8), Inches(1.6), Inches(5.6), Inches(5.2),
-             "The Attack Mechanism (Why Legacy IDSs Fail)",
-             [
-                 "Attack Target: The core transit link (s1 ↔ s5), NOT the game server.",
-                 "Decoy Flow Flooding: Bots send low-rate HTTP traffic (4 Mbps each) to decoy servers (h_buzz_pri, h_decoy).",
-                 "Server Invisibility: Target game server (10.3.0.10) sees only ~150 Kbps. Server CPU is healthy; server IDS never alerts!",
-                 "Transit Choke: The shared 10 Mbps bottleneck link hits 98% saturation.",
-                 "Collateral Damage: Legitimate CS 1.6 packets suffer 56% packet loss and 480ms ping due to massive queue bufferbloat."
-             ], RED, RED)
-
-    add_card(s6, Inches(6.8), Inches(1.6), Inches(5.7), Inches(5.2),
-             "The SDN Solution: Telemetry + Dynamic Reroute",
-             [
-                 "1. Real-Time Telemetry: sFlow-RT samples packets at 1:64 and detects s1 ↔ s5 exceeding 85% capacity.",
-                 "2. Correlation Logic: Python Orchestrator checks server endpoints. Confirms h_game is receiving normal traffic while transit is choked.",
-                 "3. Identification: Flags an active Indirect Link-Flooding Attack.",
-                 "4. Dynamic Flow Steering: OpenDaylight pushes an OpenFlow rule on s1 (Karachi Core) to steer bulk TCP 80 flows over s2 (Lahore Core) ↔ s5.",
-                 "5. Recovery: Bottleneck link drops to 1.8 Mbps; CS 1.6 ping instantly recovers to 25ms flat!"
-             ], GREEN, GREEN)
+    add_header(s6, "Paper 1 Replication: XAI-SDN (Ahmad et al., 2026)", "ACADEMIC IMPLEMENTATION #1", 6)
+    add_card(
+        s6, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
+        "Provenance & Algorithm (arXiv:2609.05701)",
+        [
+            "Source: Adeel Ahmad et al. (2026), 'XAI-SDN: An Explainable Entropy-Guided ML Framework for Real-Time DDoS Detection in SDN'.",
+            "Module: controller/papers/paper1_xai_sdn.py.",
+            "O(1) Rolling 8-Metric Shannon Entropy: tracks src_ip, dst_ip, src_port, dst_port, protocol, pkt_size, iat_bucket, flow_flags incrementally per packet window.",
+            "Explainable Random Forest Classifier: classifies BENIGN, GPON_UPSTREAM_FLOOD, or CROSSFIRE_LFA with sub-ms inference.",
+            "SHAP-Style Tree Path Attribution: outputs exact per-feature contributions explaining every DROP/METER action."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s6, Inches(6.95), Inches(1.45), Inches(5.7), Inches(5.4),
+        "How It Protects PTCL FlashFiber",
+        [
+            "Distinguishes legitimate 1 Gbps 4K streaming (high port/size diversity) from compromised ONT floods (collapsed entropy + high UDP pps).",
+            "Quarantines malicious ONTs right at GPON OLT s1/s2 before they can saturate the shared 1.244 Gbps upstream.",
+            "Zero collateral damage: 0 false positives across the 60s stress test (F1 = 1.0000).",
+            "NOC operators see transparent logs: e.g., 'DROP 10.10.0.91 driven by H_dst_port=-0.38, pps=+0.34'."
+        ], GREEN, GREEN
+    )
 
     # =========================================================================
-    # SLIDE 7: RESULTS & PERFORMANCE EVALUATION
+    # SLIDE 7: PAPER 2 REPLICATION (CFR-RL)
     # =========================================================================
     s7 = create_slide(prs)
-    add_header(s7, "Quantitative Results & Performance Evaluation", "6. EXPERIMENTAL RESULTS")
-    
-    # Table of Results
-    rows, cols = 5, 5
-    table_shape = s7.shapes.add_table(rows, cols, Inches(0.8), Inches(1.6), Inches(11.7), Inches(3.6))
-    table = table_shape.table
-    
-    # Set column widths
-    table.columns[0].width = Inches(2.7)
-    table.columns[1].width = Inches(2.2)
-    table.columns[2].width = Inches(2.0)
-    table.columns[3].width = Inches(2.5)
-    table.columns[4].width = Inches(2.3)
-    
-    headers = ["Scenario", "Game Ping (RTT)", "Packet Loss", "Core Link (s1-s5)", "Attacker Web Access"]
-    for i, h in enumerate(headers):
-        cell = table.cell(0, i)
-        cell.text = h
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = BLUE_ROUTER
-        cell.text_frame.paragraphs[0].font.size = Pt(11)
-        cell.text_frame.paragraphs[0].font.bold = True
-        cell.text_frame.paragraphs[0].font.color.rgb = WHITE
-        
-    data = [
-        ["1. Baseline Clean Network", "24.8 ms", "0.0%", "1.1 Mbps (11%)", "Normal (Online)"],
-        ["2. Direct Rage DoS (No SDN)", "382.4 ms", "32.5%", "4.2 Mbps (42%)", "Normal (Online)"],
-        ["3. Direct Rage DoS (SDN Active)", "25.2 ms", "0.0%", "1.1 Mbps (11%)", "Normal (Micro-Quarantined)"],
-        ["4. Crossfire Flood (No SDN)", "485.6 ms", "56.0%", "9.8 Mbps (98% - Saturated)", "Normal (Online)"],
+    add_header(s7, "Paper 2 Replication: CFR-RL (Zhang et al., 2020)", "ACADEMIC IMPLEMENTATION #2", 7)
+    add_card(
+        s7, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
+        "Provenance & Algorithm (arXiv:2004.11986 / IEEE JSAC)",
+        [
+            "Source: Junjie Zhang, Minghao Ye, Zehua Guo et al. (2020), 'CFR-RL: Traffic Engineering with Reinforcement Learning in SDN'.",
+            "Module: controller/papers/paper2_cfr_rl.py.",
+            "Selective Critical Flow Rerouting: leaves 75–90% of flows on default ECMP and reroutes only Top-K Critical Elephant Flows.",
+            "Online REINFORCE Policy Gradient: scores flows by [bitrate, congestion_exposure, is_elephant, mice_guard] and updates weights to minimize MLU.",
+            "Min-Max Link Utilization (MLU) Optimizer: balances PIE-KHI primary (20G) and PIE-LHR backup (20G) trunks."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s7, Inches(6.95), Inches(1.45), Inches(5.7), Inches(5.4),
+        "How It Optimizes PTCL FlashFiber",
+        [
+            "Prevents OpenFlow TCAM table exhaustion: averages only 2.42 active rules per telemetry window.",
+            "Eliminates TCP packet reordering for interactive flows by never rerouting gaming/VoIP mice.",
+            "Defeats peak-hour 4K/8K elephant microbursts and residual Crossfire link load on the Karachi Submarine trunk.",
+            "Cuts combined mean gaming RTT down to 55.94 ms (vs 63.88 ms with XAI-SDN alone, and 444.88 ms unprotected)."
+        ], GREEN, GREEN
+    )
+
+    # =========================================================================
+    # SLIDE 8: 4-ACT SIMULATION METHODOLOGY
+    # =========================================================================
+    s8 = create_slide(prs)
+    add_header(s8, "60-Second 4-Act FlashFiber Evaluation Methodology", "EXPERIMENTAL DESIGN", 8)
+    add_card(s8, Inches(0.65), Inches(1.5), Inches(2.8), Inches(4.8), "Act 0 (t=0–14s)\nNormal Peak", [
+        "Gaming mice (1.8 Mbps), VoIP (1.2 Mbps), 4K streaming (38 Mbps), Cloud backup (34 Mbps).",
+        "Clean optical RTT ~14–20 ms, 0% loss."
+    ], GREEN, GREEN)
+    add_card(s8, Inches(3.72), Inches(1.5), Inches(2.8), Inches(4.8), "Act 1 (t=15–29s)\nGPON Flood", [
+        "Compromised 1G ONT (10.10.0.91) floods UDP 27015 at 96 Mbps (960M real).",
+        "Overloads 125M (1.244G) shared OLT uplink."
+    ], RED, RED)
+    add_card(s8, Inches(6.79), Inches(1.5), Inches(2.8), Inches(4.8), "Act 2 (t=30–44s)\nCrossfire + 8K", [
+        "Multi-ONT Crossfire bots target decoy 10.30.0.30 + 44 Mbps 8K elephant burst.",
+        "Saturates primary PIE-KHI ↔ GW-SUB trunk."
+    ], AMBER, AMBER)
+    add_card(s8, Inches(9.86), Inches(1.5), Inches(2.8), Inches(4.8), "Act 3 (t=45–59s)\nCompound Stress", [
+        "Simultaneous GPON Flood + Crossfire LFA + Peak 4K/8K elephants.",
+        "Tests combined XAI-SDN + CFR-RL resilience."
+    ], PURPLE, PURPLE)
+
+    # =========================================================================
+    # SLIDE 9: BEFORE VS AFTER QUANTITATIVE RESULTS
+    # =========================================================================
+    s9 = create_slide(prs)
+    add_header(s9, "Quantitative Before vs. After Results (Attack & Congestion Acts)", "PERFORMANCE EVALUATION", 9)
+
+    # Native PowerPoint Table
+    rows, cols = 5, 7
+    tbl_shape = s9.shapes.add_table(rows, cols, Inches(0.65), Inches(1.45), Inches(12.0), Inches(3.3))
+    tbl = tbl_shape.table
+    headers = ["Configuration", "Mean RTT", "p95 RTT", "Pkt Loss", "Peak MLU", "Goodput", "F1 / Rules"]
+    data_rows = [
+        ["1. Unprotected FlashFiber (Baseline)", "444.88 ms", "620.82 ms", "51.57%", "2.20", "48.4%", "0.00 / 0.0"],
+        ["2. Paper 1 Only (XAI-SDN)", "63.88 ms", "105.14 ms", "0.39%", "0.93", "99.6%", "1.00 / 2.0"],
+        ["3. Paper 2 Only (CFR-RL)", "302.44 ms", "525.21 ms", "40.82%", "2.20", "59.2%", "0.00 / 1.9"],
+        ["4. Combined XAI-SDN + CFR-RL", "55.94 ms", "92.06 ms", "0.39%", "0.93", "99.6%", "1.00 / 2.4"],
     ]
-    
-    for row_idx, row_data in enumerate(data, start=1):
-        for col_idx, cell_value in enumerate(row_data):
-            cell = table.cell(row_idx, col_idx)
-            cell.text = cell_value
+    for c, h in enumerate(headers):
+        cell = tbl.cell(0, c)
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = RGBColor(23, 37, 84)
+        p = cell.text_frame.paragraphs[0]
+        p.text = h
+        p.font.bold = True
+        p.font.size = Pt(12.5)
+        p.font.color.rgb = CYAN
+    for r_idx, row in enumerate(data_rows, 1):
+        for c_idx, val in enumerate(row):
+            cell = tbl.cell(r_idx, c_idx)
             cell.fill.solid()
-            cell.fill.fore_color.rgb = CARD_BG
+            cell.fill.fore_color.rgb = RGBColor(16, 42, 42) if r_idx == 4 else CARD_BG
             p = cell.text_frame.paragraphs[0]
-            p.font.size = Pt(11)
-            p.font.color.rgb = WHITE
-            if "25.2 ms" in cell_value or "0.0%" in cell_value:
-                p.font.color.rgb = GREEN
-                p.font.bold = True
-            elif "485.6 ms" in cell_value or "56.0%" in cell_value or "Saturated" in cell_value:
-                p.font.color.rgb = RED
-                p.font.bold = True
+            p.text = val
+            p.font.size = Pt(12)
+            p.font.bold = (r_idx == 4)
+            p.font.color.rgb = GREEN if r_idx == 4 else (RED if r_idx == 1 and c_idx in (1, 3, 4) else LIGHT_GRAY)
 
-    # Takeaway card
-    add_card(s7, Inches(0.8), Inches(5.4), Inches(11.7), Inches(1.5),
-             "Key Experimental Conclusion",
-             [
-                 "SDN Edge Micro-Quarantine protects game server latency without severing the attacker's line completely.",
-                 "Dynamic Traffic Steering solves the Indirect DDoS attack, maintaining sub-30ms gaming latency even under severe transit link starvation."
-             ], CYAN, CYAN)
+    add_card(
+        s9, Inches(0.65), Inches(5.05), Inches(12.0), Inches(1.9),
+        "Key Evaluation Takeaways (evaluation/EVALUATION_REPORT.md)",
+        [
+            "Combined XAI-SDN + CFR-RL cuts Mean Gaming RTT by 87.4%, p95 tail latency by 85.2%, Packet Loss by 99.2%, and Peak MLU by 57.7%.",
+            "Neither paper alone is sufficient: XAI-SDN stops malicious floods; CFR-RL steers legitimate 4K/8K elephants off congested optical trunks."
+        ], GREEN, GREEN
+    )
 
-    # Save
-    out_path = "PTCL_2010_SDN_Architecture_Presentation.pptx"
-    prs.save(out_path)
-    print(f"[SUCCESS] Presentation generated: {out_path}")
+    # =========================================================================
+    # SLIDE 10: EXPLAINABLE AI (XAI) & TELEMETRY ANALYTICS
+    # =========================================================================
+    s10 = create_slide(prs)
+    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 10)
+    add_card(
+        s10, Inches(0.65), Inches(1.45), Inches(6.2), Inches(5.4),
+        "Sample Live XAI-SDN Attribution Audit Output",
+        [
+            "Timestamp t=15s | Source: 10.10.0.91 (Compromised 1G ONT) | Action: Table 1 DROP",
+            "Predicted Class: GPON_UPSTREAM_FLOOD (Confidence: 1.00)",
+            "Top SHAP Feature Attributions: pps (+0.34), H_dst_port (-0.28), bitrate_mbps (+0.22), H_pkt_size (-0.16).",
+            "Why This Matters: Operators never trust black-box auto-blocking on live residential fiber — XAI-SDN provides full auditability."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s10, Inches(7.15), Inches(1.45), Inches(5.5), Inches(5.4),
+        "Deep Analytical Visibility Added",
+        [
+            "Per-second link utilization across GPON OLT, PIE Primary, and PIE Backup trunks.",
+            "Live 8-metric Shannon entropy telemetry vectors.",
+            "CFR-RL online REINFORCE policy weight convergence & reward history.",
+            "Exportable JSON/CSV datasets + dark-mode SVG charts in evaluation/."
+        ], CYAN, CYAN
+    )
 
-if __name__ == '__main__':
+    # =========================================================================
+    # SLIDE 11: SOFTWARE ENGINEERING & PROJECT MANAGEMENT
+    # =========================================================================
+    s11 = create_slide(prs)
+    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 11)
+    add_card(
+        s11, Inches(0.65), Inches(1.45), Inches(5.8), Inches(5.4),
+        "Formal SE Documentation (docs/)",
+        [
+            "docs/SRS.md: IEEE 830 / ISO 29148 Functional (FR-01..07) & Non-Functional (NFR-01..05) requirements.",
+            "docs/ARCHITECTURE.md: UML 2.5 Component, Deployment, Class, Sequence & OpenFlow State Machine diagrams.",
+            "docs/ADRs.md: 4 Architecture Decision Records documenting FlashFiber pivot & paper choices.",
+            "docs/COMPLETE_BEGINNER_GUIDE.md: Zero-prerequisite guide with real-life metaphors for any presenter."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s11, Inches(6.85), Inches(1.45), Inches(5.8), Inches(5.4),
+        "Phased Handoff & Version Control (HANDOFF.md)",
+        [
+            "Phase 1: Handoff tracker + 61 papers downloaded (9bdfb69).",
+            "Phase 2: PDF analysis + reports.md + graphify (17c3d3d).",
+            "Phase 3: FlashFiber re-architecture & UML/SRS/ADRs (61e383f).",
+            "Phase 4: FlashFiber Mininet topology & traffic (f469b18).",
+            "Phase 5: XAI-SDN & CFR-RL replication + evaluation (c74164f).",
+            "Phase 6: Topology SVG + Portainer Docker Compose (d05e0ab)."
+        ], GREEN, GREEN
+    )
+
+    # =========================================================================
+    # SLIDE 12: PORTAINER DEPLOYMENT & LIVE DEMO
+    # =========================================================================
+    s12 = create_slide(prs)
+    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 12)
+    add_card(
+        s12, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
+        "Docker Compose / Portainer Stack (dcnp.basilsaeedbari.com)",
+        [
+            "Deploy directly from GitHub via Portainer Stacks using docker-compose.yml.",
+            "Caddy Docker Proxy on proxy-net serves https://dcnp.basilsaeedbari.com automatically.",
+            "4 Containers: ptcl_noc_portal (:5000), ptcl_vm1_controller (XAI-SDN + CFR-RL), ptcl_vm1_sflow_rt, ptcl_vm2_mininet (privileged OVS/Mininet).",
+            "Optional --profile odl spins up full OpenDaylight Karaf."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s12, Inches(6.95), Inches(1.45), Inches(5.7), Inches(5.4),
+        "Live Presentation Walkthrough & Dual Compatibility",
+        [
+            "Tab 1: Interactive PTCL FlashFiber Topology Diagram.",
+            "Tab 2: 1-Click Live Before-vs-After Simulation + SHAP Audit Logs.",
+            "Tab 3: Live Mininet Act 1–4 Controls.",
+            "Tab 4 & 5: Interactive Graphify Explorer (/graph) & 61-Paper Report (/reports).",
+            "100% backward compatible with manual 2-VM Ubuntu lab setup."
+        ], GREEN, GREEN
+    )
+
+    out_path = Path("PTCL_2010_SDN_Architecture_Presentation.pptx")
+    prs.save(str(out_path))
+    print(f"Saved updated 12-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
+
+
+if __name__ == "__main__":
     build_presentation()
