@@ -228,7 +228,7 @@ def build_presentation():
         s3, Inches(6.95), Inches(1.45), Inches(5.7), Inches(2.5),
         "Graphify Knowledge Graph (graphify-out/graph.html)",
         [
-            "286 Nodes · 595 Edges · 14 Communities linking all 61 papers, 9 domains, controllers, techniques & codebase AST.",
+            "333 Nodes · 646 Edges · 21 Communities linking all 61 papers, 9 domains, controllers, techniques & codebase AST.",
             "Enables structural querying across research findings and Python implementation modules."
         ], PURPLE, PURPLE
     )
@@ -507,11 +507,10 @@ def build_presentation():
         s12, Inches(6.95), Inches(1.45), Inches(5.7), Inches(5.4),
         "Live Presentation Walkthrough & Dual Compatibility",
         [
-            "Tab 1: Interactive PTCL FlashFiber Topology Diagram.",
-            "Tab 2: 1-Click Live Before-vs-After Simulation + SHAP Audit Logs.",
-            "Tab 3: Live Mininet Act 1–4 Controls.",
-            "Tab 4 & 5: Interactive Graphify Explorer (/graph) & 61-Paper Report (/reports).",
-            "100% backward compatible with manual 2-VM Ubuntu lab setup."
+            "Tab 1 (Live Command Center): Animated glowing topology, live 1s charts, 1-click Unprotected & Protected 4-Act sequencers, and embedded real Mininet PTY CLI (pingall, dump-flows).",
+            "Tab 2 (60s Evaluation): Before/After table, SHAP attribution logs & from-scratch Academic Provenance Disclosure.",
+            "Tab 3 (sFlow-RT Telemetry): Live 19-node/19-link mininet-dashboard topology, Top Flows & Top Ports.",
+            "Top Links: Interactive 333-node Graphify Explorer (/graph) & 61-Paper Report (/reports). 100% compatible with manual 2-VM setup."
         ], GREEN, GREEN
     )
 

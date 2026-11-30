@@ -202,15 +202,14 @@ Professional engineering isn't just code—it's documentation so any team member
 - **Caddy (`proxy-net`):** The **front-desk receptionist** that automatically gives our portal HTTPS encryption at **`https://dcnp.basilsaeedbari.com`**!
 
 ### What to Click During the Live Presentation at `https://dcnp.basilsaeedbari.com`
-1. **Top Status Pills:** Point out the 4 live health indicators (`NOC Portal :5000`, `VM1 Controller`, `sFlow-RT`, and `VM2 Mininet: LIVE PTY`) showing all Docker containers are genuinely alive and talking to each other.
-2. **Tab 1 (FlashFiber Topology):** Show the professor the 7-switch GPON/BNG/PIE/Submarine architecture SVG and explain the two red bottlenecks.
-3. **Tab 2 (Live XAI-SDN + CFR-RL Evaluation):** Click **"▶ Run Live Closed-Loop Simulation"** live in front of the class! Show the Before-vs-After table, the Latency & MLU charts, and scroll down to the **XAI-SDN SHAP Attribution JSON**.
-4. **Tab 3 (Mininet Live Acts & Interactive CLI):**
-   - Click **`nodes`**, **`net`**, **`pingall`**, and **`dump-flows s1`** — the dark terminal streams **real live output from `mininet>` inside the `ptcl_vm2_mininet` container**.
-   - Invite the professor to name *any* Mininet or `ovs-ofctl` command, type it into the `mininet>` input box, and press Enter!
-   - Click **Act 2 (Launch Flood)** and then **Trigger XAI-SDN Quarantine** to show the real `flashfiber_traffic.py` and `ovs-ofctl add-flow s1 ... actions=drop` commands executing live in the terminal.
-5. **Tab 4 (sFlow-RT Live Telemetry):** Show the embedded live **sFlow-RT** interface (proxied from `sflow-rt:8008`) with **7 sFlow Agents (`s1`–`s7`)**, **3 pre-installed Apps** (`browse-flows`, `browse-metrics`, `mininet-dashboard`), and live moving byte/packet gauges that react when you trigger Acts in Tab 3!
-6. **Tab 5 & 6 (Knowledge Graph `/graph` & 61-Paper Report `/reports`):** Open the interactive 301-node `graphify` web graph and the 61-paper literature catalog.
+1. **Top Status Pills:** Point out all 4 live container health indicators (`NOC Portal :5000`, `VM1 Controller`, `sFlow-RT`, and `VM2 Mininet: LIVE PTY`) showing the full Docker stack is genuinely running.
+2. **Tab 1 — 🎬 Live Command Center (All-in-One Presentation View):**
+   - **1-Click Unprotected 4-Act Auto-Demo (`▶ Run All 4 Acts (UNPROTECTED)`):** Automatically steps through Act 1 (Baseline) → Act 2 (GPON Flood) → Act 3 (Targeted Choke) → Act 4 (Crossfire LFA). Watch the **animated topology links glow bright red**, the **live 1-second Latency & Load chart spike**, real commands stream into the **embedded Mininet PTY CLI**, and `sFlow-RT` link counters surge!
+   - **1-Click Protected 4-Act Auto-Demo (`🛡️ Re-Run All 4 Acts (WITH XAI-SDN + CFR-RL)`):** Replays the exact same 4 Acts with protection enabled — links glow calm **emerald green**, the Lahore backup optical trunk (`s5 → s6 → s7`) lights up under CFR-RL rerouting, latency stays low (`<60 ms`), and live XAI-SDN alerts appear.
+   - **Individual Act Buttons + Live Mininet CLI Proof:** Click **`nodes`**, **`net`**, **`pingall`**, **`ping h_game_s`**, or **`dump-flows s1`** — or let the professor type *any* custom command into the `mininet>` input box (all 12 hosts share a `/8` L2 SDN fabric with STP on `s5–s6–s7`, so `pingall` and `h_gamer_k ping 10.30.0.10` return real live RTT with 0% loss!).
+3. **Tab 2 — 📊 60s Evaluation & Academic Provenance Disclosure:** Click **"▶ Run Fresh 60s Closed-Loop Evaluation"** to show the 4-configuration quantitative table, Latency/MLU SVG charts, live XAI-SDN SHAP JSON logs, and the transparent disclosure confirming **both Paper 1 (`XAI-SDN`) and Paper 2 (`CFR-RL`) were implemented from scratch in pure Python** from the published papers and extended for PTCL FlashFiber.
+4. **Tab 3 — 📡 sFlow-RT Live Telemetry (and `🌐 sFlow Topology ↗`):** Shows the live **19-node, 19-link** `mininet-dashboard#topology` graph (all 7 switches `s1–s7` + all 12 hosts using identical names as Mininet and Tab 1!), plus **Top Flows**, **Top Ports**, `browse-flows`, and `browse-metrics`.
+5. **Top Bar Links (`🕸️ Knowledge Graph ↗` & `📚 61-Paper Report ↗`):** Opens the interactive **333-node, 646-edge** `graphify` web graph (`/graph`) and the 61-paper literature review (`/reports`).
 
 ### 100% Honest Engineering Breakdown: What Is Actually Emulated vs. What Is Simulated?
 If a professor asks *"Is this real or are you faking the UI?"*, use this exact transparent breakdown (real-life metaphor: **a flight simulator vs. an actual wind tunnel**):
