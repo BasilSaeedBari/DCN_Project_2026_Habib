@@ -58,7 +58,7 @@ def add_header(slide, title_text, category="DCN FALL 2026 — HABIB UNIVERSITY",
         nb = slide.shapes.add_textbox(Inches(12.1), Inches(0.35), Inches(0.8), Inches(0.4))
         ntf = nb.text_frame
         np = ntf.paragraphs[0]
-        np.text = f"{slide_num:02d}/12"
+        np.text = f"{slide_num:02d}/15"
         np.alignment = PP_ALIGN.RIGHT
         np.font.size = Pt(11)
         np.font.bold = True
@@ -389,10 +389,115 @@ def build_presentation():
     ], PURPLE, PURPLE)
 
     # =========================================================================
-    # SLIDE 9: BEFORE VS AFTER QUANTITATIVE RESULTS
+    # SLIDE 9: WHAT WE ARE REALLY MEASURING (METRICS & WHY THEY MATTER)
+    # =========================================================================
+    s9m = create_slide(prs)
+    add_header(s9m, "What Are We Really Measuring? (Evaluation Metrics Explained)", "MEASUREMENT FRAMEWORK", 9)
+    add_card(
+        s9m, Inches(0.65), Inches(1.45), Inches(3.8), Inches(2.55),
+        "1. Gaming / VoIP RTT (Mean & p95)",
+        [
+            "Round-Trip Time (ms) for latency-sensitive mice flows (h_gamer_k → h_game_s).",
+            "Healthy FlashFiber SLA: <35 ms. Above 150 ms = lag; >400 ms = unplayable.",
+            "p95 captures tail-latency bufferbloat spikes."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s9m, Inches(4.75), Inches(1.45), Inches(3.8), Inches(2.55),
+        "2. Packet Loss (%) & Goodput (%)",
+        [
+            "Packet Loss: % of frames dropped when GPON/PIE queues overflow.",
+            "Benign Goodput: % of HONEST subscriber traffic successfully delivered.",
+            "Proves protection doesn't drop innocent 4K/gaming users."
+        ], GREEN, GREEN
+    )
+    add_card(
+        s9m, Inches(8.85), Inches(1.45), Inches(3.8), Inches(2.55),
+        "3. Maximum Link Utilization (MLU)",
+        [
+            "MLU = Load / Capacity of the single busiest link in the network.",
+            "MLU < 0.70 = healthy; MLU > 1.00 = severe queue saturation.",
+            "Primary optimization target of Paper 2 (CFR-RL)."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s9m, Inches(0.65), Inches(4.3), Inches(5.85), Inches(2.55),
+        "4. Detection Accuracy (F1 Score & False Positives)",
+        [
+            "Measures whether Paper 1 (XAI-SDN) accurately flags GPON Flood & Crossfire bots without misclassifying legitimate 1 Gbps 4K streams.",
+            "Target: F1 = 1.0000 with 0 False Positives + human-readable SHAP attributions."
+        ], PURPLE, PURPLE
+    )
+    add_card(
+        s9m, Inches(6.8), Inches(4.3), Inches(5.85), Inches(2.55),
+        "5. OpenFlow TCAM Rule Count (Control-Plane Overhead)",
+        [
+            "Hardware switches have limited TCAM rule memory.",
+            "Paper 2 (CFR-RL) reroutes ONLY Top-K critical elephant flows (~2.42 active rules/window) instead of flooding switches with hundreds of rules."
+        ], RED, RED
+    )
+
+    # =========================================================================
+    # SLIDE 10: LIVE DEMO VISUAL GUIDE — ACT 1 & ACT 2 (WHAT LIGHTS UP)
+    # =========================================================================
+    s10v = create_slide(prs)
+    add_header(s10v, "Live Demo Visual Guide: Act 1 & Act 2 (Where to Look)", "TOPOLOGY WALKTHROUGH", 10)
+    add_card(
+        s10v, Inches(0.65), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Act 1: Normal FlashFiber Baseline",
+        [
+            "Source: h_gamer_k (10.10.0.10) + h_4k_k (10.10.0.11) + h_cloud_k (10.10.0.12).",
+            "Destination: h_game_s (10.30.0.10:27015) & h_cdn_p (10.30.0.20:443).",
+            "Path to Watch: KHI ONTs → s1 (KHI-OLT) → s3 (KHI-BNG) → s5 (PIE-KHI) → s7 (GW-SUB).",
+            "What Lights Up: Calm BLUE/CYAN links (~25% load). RTT ~18 ms, Loss 0.0%.",
+            "In Mininet CLI: `h_gamer_k ping -c 4 10.30.0.10` returns live ~12–16 ms replies."
+        ], CYAN, CYAN
+    )
+    add_card(
+        s10v, Inches(6.8), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Act 2: Compromised 1G ONT GPON Upstream Flood",
+        [
+            "Attack Source: h_bot_k1 (10.10.0.91) blasting 95 Mbps UDP 27015.",
+            "Attack Destination: h_game_s (10.30.0.10:27015).",
+            "Bottleneck Link to Watch: s1 (KHI-OLT) → s3 (KHI-BNG) (1.244G shared GPON up).",
+            "UNPROTECTED (Lights Up RED): s1→s3 glows BRIGHT RED (98%), RTT jumps to ~385 ms, Loss 42.5%, sFlow-RT Top Ports spikes!",
+            "PROTECTED (XAI-SDN): Drops 10.10.0.91 at s1 Table 1 → links turn EMERALD GREEN (38%), RTT recovers to ~46 ms, SHAP prints pps & H_dst_port."
+        ], RED, RED
+    )
+
+    # =========================================================================
+    # SLIDE 11: LIVE DEMO VISUAL GUIDE — ACT 3 & ACT 4 (WHAT LIGHTS UP)
+    # =========================================================================
+    s11v = create_slide(prs)
+    add_header(s11v, "Live Demo Visual Guide: Act 3 & Act 4 (Where to Look)", "TOPOLOGY WALKTHROUGH", 11)
+    add_card(
+        s11v, Inches(0.65), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Act 3: Targeted East-West Subscriber Choke",
+        [
+            "Attack Source: h_bot_k1 (10.10.0.91, Karachi ONT).",
+            "Victim Destination: h_voip_l (10.20.0.10, Lahore VoIP/Telehealth ONT).",
+            "Path to Watch: s1 → s3 (KHI-BNG) → s5 (PIE-KHI) ↔ s6 (PIE-LHR) → s4 → s2.",
+            "UNPROTECTED (Lights Up RED): s1→s3→s5→s6 glow BRIGHT RED (95%), choking Lahore victim's VoIP session (RTT ~340 ms, Loss 36%).",
+            "PROTECTED (XAI-SDN Ingress Shield): Table 1 DROP on Metro BNG s3 blocks lateral flood at source → links return to EMERALD GREEN (~42 ms)."
+        ], AMBER, AMBER
+    )
+    add_card(
+        s11v, Inches(6.8), Inches(1.45), Inches(5.85), Inches(5.4),
+        "Act 4: Indirect Crossfire LFA & CFR-RL Rerouting",
+        [
+            "Attack Sources: h_bot_k2 (10.10.0.92) + h_bot_l1 (10.20.0.91).",
+            "Decoy Destination: h_decoy (10.30.0.30:8080) — NOT the game server!",
+            "Bottleneck to Watch: s5 (PIE-KHI) → s7 (GW-SUB) (Primary 20G Submarine Trunk).",
+            "UNPROTECTED (Lights Up RED): s5→s7 glows BRIGHT RED (99%), Gaming RTT hits 445 ms, Loss 51.6% even though h_game_s sees zero attack.",
+            "PROTECTED (CFR-RL): Reroutes Top-K 4K elephants (h_4k_k) onto s5 → s6 (PIE-LHR) → s7 (lights up EMERALD GREEN 58%), freeing primary trunk for gaming (~56 ms)!"
+        ], GREEN, GREEN
+    )
+
+    # =========================================================================
+    # SLIDE 12: BEFORE VS AFTER QUANTITATIVE RESULTS
     # =========================================================================
     s9 = create_slide(prs)
-    add_header(s9, "Quantitative Before vs. After Results (Attack & Congestion Acts)", "PERFORMANCE EVALUATION", 9)
+    add_header(s9, "Quantitative Before vs. After Results (Attack & Congestion Acts)", "PERFORMANCE EVALUATION", 12)
 
     # Native PowerPoint Table
     rows, cols = 5, 7
@@ -438,7 +543,7 @@ def build_presentation():
     # SLIDE 10: EXPLAINABLE AI (XAI) & TELEMETRY ANALYTICS
     # =========================================================================
     s10 = create_slide(prs)
-    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 10)
+    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 13)
     add_card(
         s10, Inches(0.65), Inches(1.45), Inches(6.2), Inches(5.4),
         "Sample Live XAI-SDN Attribution Audit Output",
@@ -464,7 +569,7 @@ def build_presentation():
     # SLIDE 11: SOFTWARE ENGINEERING & PROJECT MANAGEMENT
     # =========================================================================
     s11 = create_slide(prs)
-    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 11)
+    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 14)
     add_card(
         s11, Inches(0.65), Inches(1.45), Inches(5.8), Inches(5.4),
         "Formal SE Documentation (docs/)",
@@ -492,7 +597,7 @@ def build_presentation():
     # SLIDE 12: PORTAINER DEPLOYMENT & LIVE DEMO
     # =========================================================================
     s12 = create_slide(prs)
-    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 12)
+    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 15)
     add_card(
         s12, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Docker Compose / Portainer Stack (dcnp.basilsaeedbari.com)",
