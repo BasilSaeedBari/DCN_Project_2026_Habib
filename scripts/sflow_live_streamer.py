@@ -16,21 +16,58 @@ import random
 import socket
 import struct
 import time
+import urllib.request
 
 SFLOW_HOST = os.environ.get("SFLOW_IP", "sflow-rt")
 SFLOW_PORT = int(os.environ.get("SFLOW_PORT", "6343"))
+SFLOW_HTTP = os.environ.get("SFLOW_HTTP", f"http://{SFLOW_HOST}:8008")
 MODE_FILE = Path(os.environ.get("LIVE_MODE_FILE", "/app/evaluation/results/live_mode.json"))
 
-# 7 PTCL FlashFiber OpenFlow 1.3 Switches (Agent IPs)
+# 7 PTCL FlashFiber OpenFlow 1.3 Switches (Agent IPs + port ifindex mapping)
 AGENTS = [
-    ("10.0.0.1", "s1-KHI-OLT", 125_000_000),
-    ("10.0.0.2", "s2-LHR-OLT", 125_000_000),
-    ("10.0.0.3", "s3-KHI-BNG", 250_000_000),
-    ("10.0.0.4", "s4-LHR-BNG", 250_000_000),
-    ("10.0.0.5", "s5-PIE-KHI", 200_000_000),
-    ("10.0.0.6", "s6-PIE-LHR", 200_000_000),
-    ("10.0.0.7", "s7-GW-SUB",  500_000_000),
+    ("10.0.0.1", "s1", 125_000_000, [1, 2]),        # s1: KHI-OLT (eth1=ONTs, eth2->s3)
+    ("10.0.0.2", "s2", 125_000_000, [1, 2]),        # s2: LHR-OLT (eth1=ONTs, eth2->s4)
+    ("10.0.0.3", "s3", 250_000_000, [1, 2]),        # s3: KHI-BNG (eth1->s1, eth2->s5)
+    ("10.0.0.4", "s4", 250_000_000, [1, 2]),        # s4: LHR-BNG (eth1->s2, eth2->s6)
+    ("10.0.0.5", "s5", 200_000_000, [1, 2, 3]),     # s5: PIE-KHI (eth1->s3, eth2->s7 Primary, eth3->s6)
+    ("10.0.0.6", "s6", 200_000_000, [1, 2, 3]),     # s6: PIE-LHR (eth1->s4, eth2->s7 Backup, eth3->s5)
+    ("10.0.0.7", "s7", 500_000_000, [1, 2, 3]),     # s7: GW-SUB  (eth1->s5, eth2->s6, eth3=Servers)
 ]
+
+
+def push_sflow_topology():
+    """Registers the PTCL FlashFiber 7-switch topology with sFlow-RT /topology/json
+    so mininet-dashboard#topology renders all switches, ports, and live animated links."""
+    nodes = {}
+    for agent_ip, sw_name, _, ifindices in AGENTS:
+        nodes[sw_name] = {
+            "agent": agent_ip,
+            "ports": {f"{sw_name}-eth{idx}": {"ifindex": str(idx)} for idx in ifindices},
+        }
+    links = {
+        "KHI_GPON_UPSTREAM": {"node1": "s1", "port1": "s1-eth2", "node2": "s3", "port2": "s3-eth1"},
+        "LHR_GPON_UPSTREAM": {"node1": "s2", "port1": "s2-eth2", "node2": "s4", "port2": "s4-eth1"},
+        "KHI_BNG_TO_PIE":    {"node1": "s3", "port1": "s3-eth2", "node2": "s5", "port2": "s5-eth1"},
+        "LHR_BNG_TO_PIE":    {"node1": "s4", "port1": "s4-eth2", "node2": "s6", "port2": "s6-eth1"},
+        "PIE_INTERCITY":     {"node1": "s5", "port1": "s5-eth3", "node2": "s6", "port2": "s6-eth3"},
+        "SUB_PRIMARY_TRUNK": {"node1": "s5", "port1": "s5-eth2", "node2": "s7", "port2": "s7-eth1"},
+        "SUB_BACKUP_TRUNK":  {"node1": "s6", "port1": "s6-eth2", "node2": "s7", "port2": "s7-eth2"},
+    }
+    payload = json.dumps({"nodes": nodes, "links": links}).encode("utf-8")
+    req = urllib.request.Request(
+        f"{SFLOW_HTTP}/topology/json",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="PUT",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=3.0) as resp:
+            if resp.status in (200, 204):
+                print(f"[SFLOW-TOPO] Registered 7 switches & 7 links to {SFLOW_HTTP}/topology/json")
+                return True
+    except Exception as exc:
+        print(f"[SFLOW-TOPO] Waiting for sFlow-RT ({exc})")
+    return False
 
 
 def ip_bytes(ip_str: str) -> bytes:
@@ -94,11 +131,17 @@ def main():
     pkts = {a[0]: 1_000 for a in AGENTS}
 
     print(f"[SFLOW-STREAMER] Streaming live sFlow v5 telemetry for 7 FlashFiber switches -> {SFLOW_HOST}:{SFLOW_PORT}")
+    last_topo_push = 0.0
     while True:
-        mode = read_live_mode()
-        uptime_ms = int((time.time() - start) * 1000)
+        now = time.time()
+        if now - last_topo_push >= 15.0:
+            if push_sflow_topology():
+                last_topo_push = now
 
-        for agent_ip, _, speed_bps in AGENTS:
+        mode = read_live_mode()
+        uptime_ms = int((now - start) * 1000)
+
+        for agent_ip, _, speed_bps, ifindices in AGENTS:
             samples = []
             # Base benign FlashFiber flows (gaming mice + 4K streaming + cloud backup)
             base_flows = [
@@ -125,7 +168,10 @@ def main():
             octets[agent_ip] += delta_bytes
             pkts[agent_ip] += delta_pkts
 
-            samples.append(build_counter_sample(seq, 1, speed_bps, octets[agent_ip], pkts[agent_ip], octets[agent_ip], pkts[agent_ip]))
+            # Emit counter samples for EVERY port ifindex so mininet-dashboard animates all 7 links
+            for if_idx in ifindices:
+                samples.append(build_counter_sample(seq, if_idx, speed_bps, octets[agent_ip], pkts[agent_ip], octets[agent_ip], pkts[agent_ip]))
+                seq += 1
             for src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if in base_flows:
                 samples.append(build_flow_sample(seq, src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if))
                 seq += 1
