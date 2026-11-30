@@ -26,6 +26,7 @@ PORT = int(os.environ.get("PORT", "5000"))
 BASE_URL = os.environ.get("BASE_URL", f"http://localhost:{PORT}")
 CONTROLLER_API = os.environ.get("CONTROLLER_API", "http://127.0.0.1:8182")
 SFLOW_URL = os.environ.get("SFLOW_URL", "http://127.0.0.1:8008")
+MININET_API = os.environ.get("MININET_API", "http://127.0.0.1:5001")
 
 running_processes = {}
 
@@ -84,6 +85,7 @@ HTML_PAGE = """<!DOCTYPE html>
       <span class="pill ok">NOC Portal :5000</span>
       <span class="pill warn" id="pillCtrl">VM1 Controller: Checking...</span>
       <span class="pill warn" id="pillSflow">sFlow-RT: Checking...</span>
+      <span class="pill warn" id="pillMn">VM2 Mininet: Checking...</span>
     </div>
   </div>
 
@@ -158,7 +160,25 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
     </div>
     <div class="card">
-      <h2>Live Execution Console</h2>
+      <h2>🖥️ Live Interactive Mininet CLI (Real PTY Stream from VM 2 / <code>ptcl_vm2_mininet</code>)</h2>
+      <p style="font-size:13px;color:var(--dim);margin-bottom:10px;">Every button above sends the real command directly into the live <code>mininet&gt;</code> prompt. You can also type any custom Mininet or OVS command below to prove live execution.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <button class="btn btn-dark" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('nodes')">nodes</button>
+        <button class="btn btn-dark" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('net')">net</button>
+        <button class="btn btn-dark" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('links')">links</button>
+        <button class="btn btn-green" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('pingall')">pingall</button>
+        <button class="btn btn-cyan" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('h_gamer_k ping -c 4 10.30.0.10')">h_gamer_k ping h_game_s</button>
+        <button class="btn btn-amber" style="width:auto;padding:6px 12px;margin:0;" onclick="sendMnCmd('sh ovs-ofctl -O OpenFlow13 dump-flows s1')">dump-flows s1</button>
+        <button class="btn btn-red" style="width:auto;padding:6px 12px;margin:0;" onclick="restartMininet()">↻ Restart Mininet</button>
+      </div>
+      <pre id="mnTerminal" style="height:320px;max-height:360px;background:#020617;color:#4ade80;">Connecting to live Mininet PTY on VM 2...</pre>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <input type="text" id="mnInput" placeholder="mininet> type any live command (e.g. pingall, net, sh ovs-vsctl show) and press Enter..." onkeydown="if(event.key==='Enter') sendMnInput()" style="margin:0;flex:1;font-family:Consolas,monospace;">
+        <button class="btn btn-cyan" style="width:auto;padding:8px 18px;margin:0;" onclick="sendMnInput()">Send ↵</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>NOC Action Audit Log</h2>
       <pre id="console">[NOC-READY] Connected to PTCL FlashFiber SDN Portal.</pre>
     </div>
   </div>
@@ -204,6 +224,9 @@ HTML_PAGE = """<!DOCTYPE html>
         const s = document.getElementById('pillSflow');
         s.textContent = 'sFlow-RT: ' + (res.sflow_online ? 'ONLINE :8008' : 'Local Mode');
         s.className = 'pill ' + (res.sflow_online ? 'ok' : 'warn');
+        const m = document.getElementById('pillMn');
+        m.textContent = 'VM2 Mininet: ' + (res.mininet_online ? 'LIVE PTY' : 'Offline');
+        m.className = 'pill ' + (res.mininet_online ? 'ok' : 'warn');
       } catch (e) {}
     }
     function renderSimResults(data) {
@@ -235,6 +258,36 @@ HTML_PAGE = """<!DOCTYPE html>
       const res = await fetch('/api/action?cmd=' + encodeURIComponent(action)).then(r => r.json());
       log(res.message || JSON.stringify(res));
     }
+    async function sendMnCmd(cmd) {
+      if (!cmd) return;
+      log('mininet> ' + cmd);
+      await fetch('/api/mininet/exec', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({cmd})
+      });
+      setTimeout(refreshMininetLogs, 350);
+    }
+    function sendMnInput() {
+      const inp = document.getElementById('mnInput');
+      const cmd = inp.value.trim();
+      inp.value = '';
+      sendMnCmd(cmd);
+    }
+    async function restartMininet() {
+      log('Restarting Mininet PTY on VM 2...');
+      await fetch('/api/mininet/restart', {method: 'POST'});
+      setTimeout(refreshMininetLogs, 1000);
+    }
+    async function refreshMininetLogs() {
+      try {
+        const res = await fetch('/api/mininet/logs').then(r => r.json());
+        const term = document.getElementById('mnTerminal');
+        const atBottom = (term.scrollTop + term.clientHeight >= term.scrollHeight - 25);
+        term.textContent = res.text || '[Waiting for Mininet CLI output...]';
+        if (atBottom) term.scrollTop = term.scrollHeight;
+      } catch (e) {}
+    }
     async function refreshSflowLive() {
       try {
         const res = await fetch('/api/sflow-live').then(r => r.json());
@@ -246,8 +299,10 @@ HTML_PAGE = """<!DOCTYPE html>
     refreshStatus();
     loadCachedSim();
     refreshSflowLive();
+    refreshMininetLogs();
     setInterval(refreshStatus, 10000);
     setInterval(refreshSflowLive, 3000);
+    setInterval(refreshMininetLogs, 1200);
   </script>
 </body>
 </html>
@@ -297,8 +352,15 @@ class NOCRequestHandler(BaseHTTPRequestHandler):
                 "base_url": BASE_URL,
                 "controller_online": _probe_url(CONTROLLER_API),
                 "sflow_online": _probe_url(f"{SFLOW_URL}/version"),
+                "mininet_online": _probe_url(f"{MININET_API}/status"),
             }
             self._send_bytes(json.dumps(payload).encode("utf-8"), "application/json")
+        elif path == "/api/mininet/logs":
+            try:
+                with urllib.request.urlopen(f"{MININET_API}/logs", timeout=2.0) as r:
+                    self._send_bytes(r.read(), "application/json")
+            except Exception as exc:
+                self._send_bytes(json.dumps({"mininet_alive": False, "text": f"[VM2-MININET unreachable at {MININET_API}: {exc}]"}).encode("utf-8"), "application/json")
         elif path == "/api/results":
             res_p = ROOT / "evaluation" / "results" / "simulation_results.json"
             data = res_p.read_bytes() if res_p.exists() else b"[]"
@@ -346,25 +408,92 @@ class NOCRequestHandler(BaseHTTPRequestHandler):
         else:
             self._send_bytes(b"Not Found", "text/plain", 404)
 
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        if parsed.path in ("/api/mininet/exec", "/api/mininet/restart"):
+            ep = "/exec" if parsed.path.endswith("/exec") else "/restart"
+            try:
+                req = urllib.request.Request(
+                    f"{MININET_API}{ep}",
+                    data=raw,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=5.0) as r:
+                    self._send_bytes(r.read(), "application/json")
+            except Exception as exc:
+                self._send_bytes(json.dumps({"status": "error", "error": str(exc)}).encode("utf-8"), "application/json", 502)
+        else:
+            self._send_bytes(b"Not Found", "text/plain", 404)
+
+    def _send_to_mininet(self, mn_cmd: str):
+        if not mn_cmd:
+            return
+        try:
+            req = urllib.request.Request(
+                f"{MININET_API}/exec",
+                data=json.dumps({"cmd": mn_cmd}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            urllib.request.urlopen(req, timeout=2.0).read()
+        except Exception:
+            pass
+
     def execute_scenario(self, cmd: str) -> dict:
         actions = {
-            "start_game": ("normal", "Started 64-tick gaming mice baseline session (UDP 27015). Live sFlow-RT set to NORMAL."),
-            "rage_dos": ("rage_dos", "Launched GPON Upstream / Rage DoS UDP flood from compromised ONT. Watch sFlow-RT bytes & flows spike!"),
-            "rage_defense": ("normal", "Triggered Paper 1 (XAI-SDN) Table 1 surgical DROP rule at ingress OLT. Flood eliminated on sFlow-RT!"),
-            "victim_flood": ("rage_dos", "Launched targeted subscriber flood. Watch sFlow-RT spike!"),
-            "victim_shield": ("normal", "Triggered Ingress Shield rule at Metro BNG. Traffic normalized on sFlow-RT!"),
-            "crossfire_attack": ("crossfire_attack", "Launched multi-ONT Crossfire LFA targeting PIE-KHI <-> GW-SUB. Watch sFlow-RT flows surge!"),
-            "crossfire_reroute": ("crossfire_reroute", "Triggered Paper 2 (CFR-RL) critical elephant reroute over PIE-LHR backup trunk on sFlow-RT!"),
-            "stop_all": ("normal", "Stopped all attack scenarios; restored clean FlashFiber baseline on sFlow-RT."),
+            "start_game": (
+                "normal",
+                "h_gamer_k ping -c 4 10.30.0.10",
+                "Started gaming mice baseline & sent `h_gamer_k ping -c 4 10.30.0.10` to live Mininet CLI.",
+            ),
+            "rage_dos": (
+                "rage_dos",
+                "h_bot_k1 python3 traffic/flashfiber_traffic.py --mode gpon_flood --target 10.30.0.10 --mbps 95 --duration 15 &",
+                "Launched GPON Upstream flood in live Mininet CLI & spiked sFlow-RT telemetry.",
+            ),
+            "rage_defense": (
+                "normal",
+                "sh ovs-ofctl -O OpenFlow13 add-flow s1 table=1,priority=500,udp,nw_src=10.10.0.91,tp_dst=27015,actions=drop",
+                "Installed Paper 1 (XAI-SDN) Table 1 DROP rule on OVS s1 via live Mininet CLI.",
+            ),
+            "victim_flood": (
+                "rage_dos",
+                "h_bot_k1 python3 traffic/flashfiber_traffic.py --mode gpon_flood --target 10.20.0.10 --mbps 90 --duration 15 &",
+                "Launched targeted subscriber flood in live Mininet CLI.",
+            ),
+            "victim_shield": (
+                "normal",
+                "sh ovs-ofctl -O OpenFlow13 add-flow s3 table=1,priority=500,udp,nw_src=10.10.0.91,nw_dst=10.20.0.10,actions=drop",
+                "Installed Ingress Shield rule on Metro BNG s3 via live Mininet CLI.",
+            ),
+            "crossfire_attack": (
+                "crossfire_attack",
+                "h_bot_k2 python3 traffic/flashfiber_traffic.py --mode crossfire --target 10.30.0.30 --mbps 80 --duration 15 &",
+                "Launched Crossfire LFA in live Mininet CLI & surged sFlow-RT flows.",
+            ),
+            "crossfire_reroute": (
+                "crossfire_reroute",
+                "sh ovs-ofctl -O OpenFlow13 add-flow s5 table=2,priority=300,tcp,nw_src=10.10.0.11,tp_dst=443,actions=output:2",
+                "Installed Paper 2 (CFR-RL) elephant reroute rule on PIE-KHI s5 via live Mininet CLI.",
+            ),
+            "stop_all": (
+                "normal",
+                "sh pkill -f flashfiber_traffic.py; sh ovs-ofctl -O OpenFlow13 del-flows s1 table=1",
+                "Stopped traffic generators & reset Table 1 rules in live Mininet CLI.",
+            ),
         }
-        mode, msg = actions.get(cmd, ("normal", f"Unknown command: {cmd}"))
+        mode, mn_cmd, msg = actions.get(cmd, ("normal", "", f"Unknown command: {cmd}"))
+        self._send_to_mininet(mn_cmd)
         try:
             mode_file = ROOT / "evaluation" / "results" / "live_mode.json"
             mode_file.parent.mkdir(parents=True, exist_ok=True)
             mode_file.write_text(json.dumps({"mode": mode, "updated_at": time.time()}), encoding="utf-8")
         except Exception:
             pass
-        return {"status": "ok", "cmd": cmd, "live_mode": mode, "message": msg}
+        return {"status": "ok", "cmd": cmd, "live_mode": mode, "mininet_cmd": mn_cmd, "message": msg}
 
     def log_message(self, format, *args):
         return

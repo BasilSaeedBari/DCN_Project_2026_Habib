@@ -24,6 +24,7 @@ services:
       - BASE_URL=https://dcnp.basilsaeedbari.com
       - CONTROLLER_API=http://sdn-controller:8182
       - SFLOW_URL=http://sflow-rt:8008
+      - MININET_API=http://mininet-dataplane:5001
     volumes:
       - dcnp_results:/app/evaluation/results
     networks:
