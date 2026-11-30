@@ -91,8 +91,10 @@ HTML_PAGE = """<!DOCTYPE html>
     <button class="active" onclick="showTab('tab-topo', this)">1. FlashFiber Topology</button>
     <button onclick="showTab('tab-sim', this)">2. Live XAI-SDN + CFR-RL Evaluation</button>
     <button onclick="showTab('tab-acts', this)">3. Mininet Live Acts (VM 2)</button>
-    <a href="/graph" target="_blank">4. Knowledge Graph (61 Papers + Code) ↗</a>
-    <a href="/reports" target="_blank">5. 61-Paper Research Report ↗</a>
+    <button onclick="showTab('tab-sflow', this)">4. sFlow-RT Live Telemetry</button>
+    <a href="/sflow/html/index.html" target="_blank">📡 Open sFlow-RT UI ↗</a>
+    <a href="/graph" target="_blank">5. Knowledge Graph (61 Papers + Code) ↗</a>
+    <a href="/reports" target="_blank">6. 61-Paper Research Report ↗</a>
   </div>
 
   <!-- TAB 1: TOPOLOGY -->
@@ -161,6 +163,25 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
+  <!-- TAB 4: SFLOW-RT LIVE TELEMETRY -->
+  <div id="tab-sflow" class="section">
+    <div class="card">
+      <h2>📡 sFlow-RT Real-Time Telemetry &amp; Flow Explorer</h2>
+      <p style="font-size:13px;color:var(--dim);margin-bottom:12px;">Proxied directly from the internal <code>sflow-rt:8008</code> container so you can show live interface counters, active flows, and real-time changes during the presentation.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <a href="/sflow/html/index.html" target="_blank" class="btn btn-cyan" style="width:auto;padding:8px 16px;text-decoration:none;">Open Full sFlow-RT UI ↗</a>
+        <a href="/sflow/app/browse-metrics/html/index.html" target="_blank" class="btn btn-green" style="width:auto;padding:8px 16px;text-decoration:none;">Browse Metrics ↗</a>
+        <a href="/sflow/app/browse-flows/html/index.html" target="_blank" class="btn btn-amber" style="width:auto;padding:8px 16px;text-decoration:none;">Browse Flows ↗</a>
+        <button class="btn btn-dark" style="width:auto;padding:8px 16px;" onclick="refreshSflowLive()">🔄 Refresh Live Snapshot</button>
+      </div>
+      <iframe src="/sflow/html/index.html" style="width:100%;height:460px;border:1px solid var(--border);border-radius:10px;background:#ffffff;"></iframe>
+    </div>
+    <div class="card">
+      <h2>Live sFlow-RT API Snapshot (Auto-refreshes every 3s)</h2>
+      <pre id="sflowLiveJson">Waiting for sFlow-RT telemetry...</pre>
+    </div>
+  </div>
+
   <script>
     function showTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -213,9 +234,19 @@ HTML_PAGE = """<!DOCTYPE html>
       const res = await fetch('/api/action?cmd=' + encodeURIComponent(action)).then(r => r.json());
       log(res.message || JSON.stringify(res));
     }
+    async function refreshSflowLive() {
+      try {
+        const res = await fetch('/api/sflow-live').then(r => r.json());
+        document.getElementById('sflowLiveJson').textContent = JSON.stringify(res, null, 2);
+      } catch (e) {
+        document.getElementById('sflowLiveJson').textContent = 'sFlow-RT unreachable: ' + e;
+      }
+    }
     refreshStatus();
     loadCachedSim();
+    refreshSflowLive();
     setInterval(refreshStatus, 10000);
+    setInterval(refreshSflowLive, 3000);
   </script>
 </body>
 </html>
@@ -281,6 +312,36 @@ class NOCRequestHandler(BaseHTTPRequestHandler):
             cmd = qs.get("cmd", [""])[0]
             resp = self.execute_scenario(cmd)
             self._send_bytes(json.dumps(resp).encode("utf-8"), "application/json")
+        elif path == "/api/sflow-live":
+            snap = {"sflow_url": SFLOW_URL, "timestamp": time.strftime("%H:%M:%S")}
+            for key, ep in (("version", "/version"), ("agents", "/agents/json"), ("metrics", "/metric/ALL/json"), ("activeflows", "/activeflows/ALL/json")):
+                try:
+                    with urllib.request.urlopen(f"{SFLOW_URL}{ep}", timeout=2.0) as r:
+                        raw = r.read().decode("utf-8", errors="replace")
+                        snap[key] = json.loads(raw) if raw.strip().startswith(("{", "[")) else raw.strip()
+                except Exception as exc:
+                    snap[key] = f"unavailable ({exc})"
+            self._send_bytes(json.dumps(snap).encode("utf-8"), "application/json")
+        elif path == "/sflow" or path.startswith("/sflow/"):
+            sub = path[len("/sflow"):] or "/html/index.html"
+            if parsed.query:
+                sub += f"?{parsed.query}"
+            target_url = f"{SFLOW_URL}{sub}"
+            try:
+                req = urllib.request.Request(target_url, headers={"Accept": self.headers.get("Accept", "*/*")})
+                with urllib.request.urlopen(req, timeout=5.0) as resp:
+                    body = resp.read()
+                    ctype = resp.headers.get("Content-Type", "application/octet-stream")
+                    # Rewrite root-relative links inside sFlow-RT HTML/JS so proxied assets load cleanly
+                    if "text/html" in ctype or "javascript" in ctype or "text/css" in ctype:
+                        text = body.decode("utf-8", errors="replace")
+                        for prefix in ('href="/', 'src="/', "url('/", 'url("/'):
+                            text = text.replace(prefix, prefix[:-1] + "/sflow/")
+                        body = text.encode("utf-8")
+                    self._send_bytes(body, ctype, resp.status)
+            except Exception as exc:
+                msg = f"<h3>sFlow-RT Proxy Unavailable</h3><p>Could not reach <code>{target_url}</code>: {exc}</p><p>Ensure the <code>sflow-rt</code> container or VM 1 sFlow-RT service is running.</p>"
+                self._send_bytes(msg.encode("utf-8"), "text/html; charset=utf-8", 502)
         else:
             self._send_bytes(b"Not Found", "text/plain", 404)
 
