@@ -681,6 +681,29 @@ class NOCRequestHandler(BaseHTTPRequestHandler):
                         text = body.decode("utf-8", errors="replace")
                         for prefix in ('href="/', 'src="/', "url('/", 'url("/'):
                             text = text.replace(prefix, prefix[:-1] + "/sflow/")
+                        if "text/html" in ctype and "</body>" in text:
+                            label_script = """<script>
+(function(){
+  const MAP = {
+    "10.0.0.1":"s1: KHI-OLT","10.0.0.2":"s2: LHR-OLT","10.0.0.3":"s3: KHI-BNG",
+    "10.0.0.4":"s4: LHR-BNG","10.0.0.5":"s5: PIE-KHI","10.0.0.6":"s6: PIE-LHR","10.0.0.7":"s7: GW-SUB",
+    "10.10.0.10":"h_gamer_k","10.10.0.11":"h_4k_k","10.10.0.12":"h_cloud_k",
+    "10.10.0.91":"h_bot_k1 [Flooder]","10.10.0.92":"h_bot_k2 [Crossfire]",
+    "10.20.0.10":"h_voip_l","10.20.0.11":"h_4k_l","10.20.0.91":"h_bot_l1 [Crossfire]",
+    "10.30.0.10":"h_game_s","10.30.0.20":"h_cdn_p","10.30.0.21":"h_cdn_a","10.30.0.30":"h_decoy"
+  };
+  function annotate(){
+    document.querySelectorAll("option, td").forEach(el => {
+      if (el.children.length) return;
+      const t = (el.textContent || "").trim();
+      if (MAP[t]) el.textContent = t + " (" + MAP[t] + ")";
+      else if (/^172\\.\\d+\\.\\d+\\.\\d+$/.test(t)) el.textContent = t + " (VM2 OVS Bridge)";
+    });
+  }
+  setInterval(annotate, 700);
+})();
+</script></body>"""
+                            text = text.replace("</body>", label_script, 1)
                         body = text.encode("utf-8")
                     self._send_bytes(body, ctype, resp.status)
             except Exception as exc:
