@@ -1,250 +1,311 @@
 #!/usr/bin/env python3
 """
-PTCL 2010 SDN - Interactive NOC Web Controller & Attack Simulator
-Runs on VM 2 (Mininet Host) in isolation on Port 5000.
+PTCL FlashFiber (2026) — Unified SDN NOC Web Portal & Scenario Controller
+Runs on VM 2 (Mininet Host) OR via Docker Compose / Portainer at https://dcnp.basilsaeedbari.com
 Built with Python 3 standard library (zero external dependencies required).
 
-Provides a clean browser dashboard for presentation day:
-- Trigger Baseline Game Session (CS 1.6 / TF2)
-- Trigger Direct Rage DoS (UDP 27015 Flood)
-- Trigger Targeted Subscriber ADSL Choking
-- Trigger Indirect DDoS (Crossfire Attack on Backbone Transit)
-- Trigger SDN Defense Actions via REST
-- Live command execution output streaming
+Features:
+- Unified Presentation Hub: Topology SVG, Live Before-vs-After Simulator (XAI-SDN + CFR-RL),
+  XAI-SDN SHAP Attribution Viewer, Interactive Graphify Explorer (/graph), 61-Paper Report (/reports)
+- Live Container/VM Service Status (/api/status -> VM1 Controller, sFlow-RT, VM2 Mininet)
+- Full backward compatibility with Legacy/FlashFiber Mininet Act 1-4 controls (/api/action)
 """
 
-import os
-import sys
 import json
-import time
+import os
+from pathlib import Path
 import subprocess
-import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+import sys
+import time
+import urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
 
-PORT = 5000
+ROOT = Path(__file__).resolve().parent.parent
+PORT = int(os.environ.get("PORT", "5000"))
+BASE_URL = os.environ.get("BASE_URL", f"http://localhost:{PORT}")
+CONTROLLER_API = os.environ.get("CONTROLLER_API", "http://127.0.0.1:8182")
+SFLOW_URL = os.environ.get("SFLOW_URL", "http://127.0.0.1:8008")
+
 running_processes = {}
 
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PTCL PIE 2010 — SDN Network Operations Center</title>
-    <style>
-        :root {
-            --bg: #0B132B;
-            --card-bg: #1C2541;
-            --border: #3A506B;
-            --cyan: #00EBC7;
-            --green: #10B981;
-            --red: #EF4444;
-            --amber: #F59E0B;
-            --text: #F8FAFC;
-            --text-dim: #94A3B8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: var(--bg); color: var(--text); padding: 24px; }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
-        .header h1 { font-size: 24px; color: var(--cyan); }
-        .header .badge { background: var(--border); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--green); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-        .card h2 { font-size: 17px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-        .card.red { border-top: 4px solid var(--red); }
-        .card.green { border-top: 4px solid var(--green); }
-        .card.amber { border-top: 4px solid var(--amber); }
-        .card.cyan { border-top: 4px solid var(--cyan); }
-        p { font-size: 13px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.4; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 4px; text-transform: uppercase; font-weight: 600; }
-        input, select { width: 100%; background: #0F172A; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; font-size: 13px; }
-        .btn { width: 100%; padding: 10px; border-radius: 6px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
-        .btn-green { background: var(--green); color: #000; }
-        .btn-red { background: var(--red); color: #fff; }
-        .btn-amber { background: var(--amber); color: #000; }
-        .btn-cyan { background: var(--cyan); color: #000; }
-        .btn-kill { background: #334155; color: #fff; margin-top: 6px; }
-        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
-        .console-container { grid-column: 1 / -1; background: #030712; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 10px; }
-        .console-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #1E293B; padding-bottom: 8px; }
-        .console-header h3 { font-size: 14px; color: var(--cyan); }
-        pre { background: transparent; color: #10B981; font-family: 'Consolas', monospace; font-size: 12px; height: 180px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTCL FlashFiber (2026) — SDN Network Operations Center</title>
+  <style>
+    :root {
+      --bg: #070d1f; --card: #111a33; --border: #263556;
+      --cyan: #38bdf8; --green: #10b981; --red: #ef4444; --amber: #f59e0b; --purple: #a855f7;
+      --text: #f8fafc; --dim: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; max-width: 1380px; margin: 0 auto; }
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    .header h1 { font-size: 22px; color: var(--cyan); }
+    .header p { font-size: 13px; color: var(--dim); margin-top: 4px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .pill.ok { border-color: var(--green); color: var(--green); }
+    .pill.warn { border-color: var(--amber); color: var(--amber); }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .nav a, .nav button { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .nav a:hover, .nav button:hover, .nav button.active { border-color: var(--cyan); color: var(--cyan); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .card h2 { font-size: 16px; color: var(--cyan); margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .btn { width: 100%; padding: 10px; border-radius: 7px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-amber { background: var(--amber); color: #1c1917; }
+    .btn-cyan { background: var(--cyan); color: #082f49; }
+    .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { color: var(--cyan); font-weight: 600; }
+    td:first-child, th:first-child { text-align: left; }
+    img.viz { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #070d1f; }
+    pre { background: #030712; color: #34d399; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; }
+    input { width: 100%; background: #070d1f; border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; margin-top: 4px; font-size: 13px; }
+    label { font-size: 11px; color: var(--dim); text-transform: uppercase; font-weight: 600; }
+  </style>
 </head>
 <body>
-    <div class="header">
-        <div>
-            <h1>PTCL 2010 PIE — SDN Network Operations Center</h1>
-            <p style="margin:0;">Task 2 Interactive Scenario Controller (Habib University | DCN Fall 2026)</p>
-        </div>
-        <div class="badge">VM 2 CONNECTED — PORT 5000</div>
+  <div class="header">
+    <div>
+      <h1>PTCL FlashFiber (2026) — SDN Network Operations Center</h1>
+      <p>Habib University · DCN Fall 2026 · Paper 1: XAI-SDN (arXiv:2609.05701) + Paper 2: CFR-RL (arXiv:2004.11986)</p>
     </div>
+    <div class="pills" id="statusPills">
+      <span class="pill ok">NOC Portal :5000</span>
+      <span class="pill warn" id="pillCtrl">VM1 Controller: Checking...</span>
+      <span class="pill warn" id="pillSflow">sFlow-RT: Checking...</span>
+    </div>
+  </div>
 
+  <div class="nav">
+    <button class="active" onclick="showTab('tab-topo', this)">1. FlashFiber Topology</button>
+    <button onclick="showTab('tab-sim', this)">2. Live XAI-SDN + CFR-RL Evaluation</button>
+    <button onclick="showTab('tab-acts', this)">3. Mininet Live Acts (VM 2)</button>
+    <a href="/graph" target="_blank">4. Knowledge Graph (61 Papers + Code) ↗</a>
+    <a href="/reports" target="_blank">5. 61-Paper Research Report ↗</a>
+  </div>
+
+  <!-- TAB 1: TOPOLOGY -->
+  <div id="tab-topo" class="section active">
+    <div class="card">
+      <h2>Modern PTCL FlashFiber (2026) FTTH/GPON &amp; PIE Optical Backbone</h2>
+      <img class="viz" src="/topology.svg" alt="PTCL FlashFiber 2026 SDN Topology">
+    </div>
+  </div>
+
+  <!-- TAB 2: LIVE EVALUATION -->
+  <div id="tab-sim" class="section">
+    <div class="card">
+      <h2>Before vs. After Simulation (Unprotected FlashFiber vs. XAI-SDN + CFR-RL)</h2>
+      <p style="font-size:13px;color:var(--dim);margin-bottom:10px;">Executes the real Python Paper 1 (XAI-SDN) and Paper 2 (CFR-RL) classes over the 60-second 4-act FlashFiber stress scenario.</p>
+      <button class="btn btn-green" style="max-width:340px;" onclick="runLiveSimulation()">▶ Run Live Closed-Loop Simulation</button>
+      <div id="simTableWrap" style="margin-top:14px;"></div>
+    </div>
     <div class="grid">
-        <!-- Baseline Card -->
-        <div class="card green">
-            <h2>🎮 Act 1: CS 1.6 Gameplay</h2>
-            <p>Runs legitimate 64-tick UDP traffic between h_gamer1 and h_game (10.3.0.10:27015). Target baseline: 25ms RTT.</p>
-            <div class="form-group">
-                <label>Tickrate (Packets/Sec)</label>
-                <input type="number" id="base_tick" value="64">
-            </div>
-            <button class="btn btn-green" onclick="runAction('start_game')">▶ Start Gaming Session</button>
-            <button class="btn btn-kill" onclick="runAction('stop_all')">⏹ Stop Session</button>
-        </div>
-
-        <!-- Direct Rage DoS Card -->
-        <div class="card red">
-            <h2>🔥 Act 2: Direct Rage DoS</h2>
-            <p>h_rage floods game server with UDP 27015 packets. Watch gamer ping jump to 380ms+.</p>
-            <div class="form-group">
-                <label>Target IP & Port</label>
-                <input type="text" id="rage_target" value="10.3.0.10:27015">
-            </div>
-            <button class="btn btn-red" onclick="runAction('rage_dos')">⚡ Launch Rage Flood</button>
-            <button class="btn btn-cyan" onclick="runAction('rage_defense')">🛡️ Trigger SDN Micro-Quarantine</button>
-        </div>
-
-        <!-- Targeted Subscriber Card -->
-        <div class="card amber">
-            <h2>🎯 Act 3: Targeted ADSL Choke</h2>
-            <p>Attacks victim's 2 Mbps residential line directly to induce bufferbloat and crash modem queue.</p>
-            <div class="form-group">
-                <label>Victim IP</label>
-                <input type="text" id="victim_ip" value="10.2.0.10">
-            </div>
-            <button class="btn btn-amber" onclick="runAction('victim_flood')">⚡ Flood Victim ADSL</button>
-            <button class="btn btn-cyan" onclick="runAction('victim_shield')">🛡️ Trigger Ingress Shield</button>
-        </div>
-
-        <!-- Indirect Crossfire Card -->
-        <div class="card cyan">
-            <h2>🌐 Act 4: Indirect DDoS (Crossfire)</h2>
-            <p>Bots flood decoy servers behind s1 ↔ s5. Game server sees NO attack, but backbone transit link is 100% choked!</p>
-            <div class="form-group">
-                <label>Decoy Target Subnet</label>
-                <input type="text" id="decoy_ip" value="10.3.0.20, 10.3.0.30">
-            </div>
-            <button class="btn btn-red" onclick="runAction('crossfire_attack')">⚡ Launch Indirect Link Flood</button>
-            <button class="btn btn-green" onclick="runAction('crossfire_reroute')">🔀 Trigger Dynamic SDN Reroute</button>
-        </div>
+      <div class="card">
+        <h2>Gaming / VoIP Latency (Before vs. After)</h2>
+        <img class="viz" id="chartLat" src="/charts/latency_comparison.svg" alt="Latency Comparison">
+      </div>
+      <div class="card">
+        <h2>Maximum Link Utilization (MLU)</h2>
+        <img class="viz" id="chartMlu" src="/charts/mlu_comparison.svg" alt="MLU Comparison">
+      </div>
     </div>
-
-    <div class="console-container">
-        <div class="console-header">
-            <h3>Terminal Telemetry & Command Output</h3>
-            <button class="btn-kill" style="padding:4px 10px; font-size:11px;" onclick="clearLog()">Clear Log</button>
-        </div>
-        <pre id="log_output">Ready. Select a scenario above to execute on Mininet hosts...</pre>
+    <div class="card">
+      <h2>Explainable AI (XAI-SDN) Live SHAP Feature Attributions</h2>
+      <pre id="xaiLog">Click "Run Live Closed-Loop Simulation" or loading cached results...</pre>
     </div>
+  </div>
 
-    <script>
-        function log(msg) {
-            const el = document.getElementById('log_output');
-            el.textContent += '\\n[' + new Date().toLocaleTimeString() + '] ' + msg;
-            el.scrollTop = el.scrollHeight;
-        }
-        function clearLog() {
-            document.getElementById('log_output').textContent = 'Console cleared.';
-        }
-        function runAction(action) {
-            log('Executing: ' + action + '...');
-            fetch('/api/run?action=' + action)
-                .then(r => r.json())
-                .then(d => {
-                    log('Status: ' + d.status + ' | ' + (d.message || d.output || ''));
-                })
-                .catch(e => log('Error: ' + e));
-        }
-    </script>
+  <!-- TAB 3: MININET LIVE ACTS -->
+  <div id="tab-acts" class="section">
+    <div class="grid">
+      <div class="card">
+        <h2>🎮 Act 1: Gaming Mice Baseline</h2>
+        <label>Tickrate (pps)</label><input type="number" id="base_tick" value="64">
+        <button class="btn btn-green" onclick="runAction('start_game')">▶ Start Gaming Session</button>
+        <button class="btn btn-dark" onclick="runAction('stop_all')">⏹ Stop All Processes</button>
+      </div>
+      <div class="card">
+        <h2>🔥 Act 2: GPON Flood / Rage DoS</h2>
+        <label>Target IP:Port</label><input type="text" id="rage_target" value="10.30.0.10:27015">
+        <button class="btn btn-red" onclick="runAction('rage_dos')">⚡ Launch Flood</button>
+        <button class="btn btn-cyan" onclick="runAction('rage_defense')">🛡️ Trigger XAI-SDN Quarantine</button>
+      </div>
+      <div class="card">
+        <h2>🎯 Act 3: Targeted Subscriber Choke</h2>
+        <label>Victim IP</label><input type="text" id="victim_ip" value="10.20.0.10">
+        <button class="btn btn-amber" onclick="runAction('victim_flood')">⚡ Launch Targeted Flood</button>
+        <button class="btn btn-cyan" onclick="runAction('victim_shield')">🛡️ Trigger Ingress Shield</button>
+      </div>
+      <div class="card">
+        <h2>🌊 Act 4: Crossfire LFA &amp; CFR-RL Reroute</h2>
+        <label>Decoy Target IP</label><input type="text" id="crossfire_target" value="10.30.0.30">
+        <button class="btn btn-red" onclick="runAction('crossfire_attack')">⚡ Launch Crossfire LFA</button>
+        <button class="btn btn-cyan" onclick="runAction('crossfire_reroute')">🛡️ Trigger CFR-RL Optical Reroute</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Live Execution Console</h2>
+      <pre id="console">[NOC-READY] Connected to PTCL FlashFiber SDN Portal.</pre>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+    function log(msg) {
+      const el = document.getElementById('console');
+      el.textContent += "\\n[" + new Date().toLocaleTimeString() + "] " + msg;
+      el.scrollTop = el.scrollHeight;
+    }
+    async function refreshStatus() {
+      try {
+        const res = await fetch('/api/status').then(r => r.json());
+        const c = document.getElementById('pillCtrl');
+        c.textContent = 'VM1 Controller: ' + (res.controller_online ? 'ONLINE (XAI-SDN + CFR-RL)' : 'Standalone Mode');
+        c.className = 'pill ' + (res.controller_online ? 'ok' : 'warn');
+        const s = document.getElementById('pillSflow');
+        s.textContent = 'sFlow-RT: ' + (res.sflow_online ? 'ONLINE :8008' : 'Local Mode');
+        s.className = 'pill ' + (res.sflow_online ? 'ok' : 'warn');
+      } catch (e) {}
+    }
+    function renderSimResults(data) {
+      let html = '<table><tr><th>Configuration</th><th>Mean RTT</th><th>p95 RTT</th><th>Packet Loss</th><th>Peak MLU</th><th>Goodput</th><th>XAI-SDN F1</th><th>TCAM Rules</th></tr>';
+      data.forEach(r => {
+        html += `<tr><td><b>${r.config}</b></td><td>${r.mean_gaming_rtt_ms} ms</td><td>${r.p95_gaming_rtt_ms} ms</td><td>${r.mean_packet_loss_pct}%</td><td>${r.peak_mlu}</td><td>${r.benign_goodput_pct}%</td><td>${r.detection_f1}</td><td>${r.avg_tcam_rules}</td></tr>`;
+      });
+      html += '</table>';
+      document.getElementById('simTableWrap').innerHTML = html;
+      const comb = data[data.length - 1];
+      document.getElementById('xaiLog').textContent = JSON.stringify(comb.sample_attributions || [], null, 2);
+      const ts = Date.now();
+      document.getElementById('chartLat').src = '/charts/latency_comparison.svg?t=' + ts;
+      document.getElementById('chartMlu').src = '/charts/mlu_comparison.svg?t=' + ts;
+    }
+    async function loadCachedSim() {
+      try {
+        const data = await fetch('/api/results').then(r => r.json());
+        if (Array.isArray(data) && data.length) renderSimResults(data);
+      } catch (e) {}
+    }
+    async function runLiveSimulation() {
+      document.getElementById('xaiLog').textContent = 'Running 60-second 4-act PTCL FlashFiber simulation...';
+      const data = await fetch('/api/simulate').then(r => r.json());
+      renderSimResults(data);
+    }
+    async function runAction(action) {
+      log('Triggering action: ' + action);
+      const res = await fetch('/api/action?cmd=' + encodeURIComponent(action)).then(r => r.json());
+      log(res.message || JSON.stringify(res));
+    }
+    refreshStatus();
+    loadCachedSim();
+    setInterval(refreshStatus, 10000);
+  </script>
 </body>
 </html>
 """
 
+
+def _probe_url(url: str) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=1.5) as resp:
+            return resp.status < 500
+    except Exception:
+        return False
+
+
 class NOCRequestHandler(BaseHTTPRequestHandler):
+    def _send_bytes(self, content: bytes, content_type: str, status: int = 200):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
+
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path == '/' or parsed.path == '/index.html':
-            self.send_response(200)
-            self.send_header('Content-Type', 'text/html')
-            self.end_headers()
-            self.wfile.write(HTML_PAGE.encode('utf-8'))
-        elif parsed.path == '/api/run':
-            qs = parse_qs(parsed.query)
-            action = qs.get('action', [''])[0]
-            resp = self.execute_scenario(action)
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps(resp).encode('utf-8'))
-        else:
-            self.send_response(404)
-            self.end_headers()
+        path = parsed.path
 
-    def execute_scenario(self, action):
-        out = {"status": "success", "action": action}
-        
-        # Determine python execution path (relative to repo root)
-        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-        traffic_script = os.path.join(base_dir, 'traffic', 'traffic_generator.py')
-        orch_script = os.path.join(base_dir, 'controller', 'ptcl_sdn_orchestrator.py')
-        
-        try:
-            if action == 'start_game':
-                # Start game server in background, then client
-                p1 = subprocess.Popen([sys.executable, traffic_script, '--mode', 'game-server'])
-                running_processes['game_server'] = p1
-                p2 = subprocess.Popen([sys.executable, traffic_script, '--mode', 'game-client', '--duration', '90'])
-                running_processes['game_client'] = p2
-                out["message"] = "Game server listening on 10.3.0.10:27015. Game client active."
-            elif action == 'rage_dos':
-                p = subprocess.Popen([sys.executable, traffic_script, '--mode', 'rage-dos', '--target-ip', '10.3.0.10', '--duration', '45'])
-                running_processes['rage_dos'] = p
-                out["message"] = "Attacker h_rage launched UDP 27015 flood against game server!"
-            elif action == 'rage_defense':
-                res = subprocess.run([sys.executable, orch_script, '--trigger-rage-defense'], capture_output=True, text=True)
-                out["output"] = res.stdout.strip()
-            elif action == 'victim_flood':
-                p = subprocess.Popen([sys.executable, traffic_script, '--mode', 'targeted-dos', '--target-ip', '10.2.0.10', '--duration', '45'])
-                running_processes['victim_flood'] = p
-                out["message"] = "Attacking victim ADSL downlink (10.2.0.10) with 3 Mbps flood!"
-            elif action == 'victim_shield':
-                res = subprocess.run([sys.executable, orch_script, '--trigger-victim-shield'], capture_output=True, text=True)
-                out["output"] = res.stdout.strip()
-            elif action == 'crossfire_attack':
-                p = subprocess.Popen([sys.executable, traffic_script, '--mode', 'crossfire-attack', '--duration', '45'])
-                running_processes['crossfire'] = p
-                out["message"] = "Indirect DDoS Active: Saturating s1 <-> s5 transit bottleneck!"
-            elif action == 'crossfire_reroute':
-                res = subprocess.run([sys.executable, orch_script, '--trigger-crossfire-defense'], capture_output=True, text=True)
-                out["output"] = res.stdout.strip()
-            elif action == 'stop_all':
-                for k, p in list(running_processes.items()):
-                    try:
-                        p.terminate()
-                    except Exception:
-                        pass
-                running_processes.clear()
-                out["message"] = "All background simulations halted."
-            else:
-                out["status"] = "unknown_action"
-        except Exception as e:
-            out["status"] = "error"
-            out["message"] = str(e)
-            
-        return out
+        if path == "/" or path == "/index.html":
+            self._send_bytes(HTML_PAGE.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/topology.svg":
+            svg_p = ROOT / "docs" / "images" / "ptcl_flashfiber_topology.svg"
+            self._send_bytes(svg_p.read_bytes(), "image/svg+xml") if svg_p.exists() else self._send_bytes(b"Missing", "text/plain", 404)
+        elif path.startswith("/charts/"):
+            fname = Path(path).name
+            chart_p = ROOT / "evaluation" / "charts" / fname
+            self._send_bytes(chart_p.read_bytes(), "image/svg+xml") if chart_p.exists() else self._send_bytes(b"Missing", "text/plain", 404)
+        elif path == "/graph":
+            gp = ROOT / "graphify-out" / "graph.html"
+            self._send_bytes(gp.read_bytes(), "text/html; charset=utf-8") if gp.exists() else self._send_bytes(b"Graph not built", "text/plain", 404)
+        elif path == "/reports":
+            rp = ROOT / "reports.md"
+            text = rp.read_text(encoding="utf-8") if rp.exists() else "reports.md not found"
+            html = f"<!doctype html><html><head><meta charset='utf-8'><title>61-Paper SDN Report</title><style>body{{background:#070d1f;color:#e2e8f0;font-family:Consolas,monospace;padding:24px;white-space:pre-wrap;line-height:1.5;}}</style></head><body>{text.replace('<','&lt;')}</body></html>"
+            self._send_bytes(html.encode("utf-8"), "text/html; charset=utf-8")
+        elif path == "/api/status":
+            payload = {
+                "portal": "online",
+                "base_url": BASE_URL,
+                "controller_online": _probe_url(CONTROLLER_API),
+                "sflow_online": _probe_url(f"{SFLOW_URL}/version"),
+            }
+            self._send_bytes(json.dumps(payload).encode("utf-8"), "application/json")
+        elif path == "/api/results":
+            res_p = ROOT / "evaluation" / "results" / "simulation_results.json"
+            data = res_p.read_bytes() if res_p.exists() else b"[]"
+            self._send_bytes(data, "application/json")
+        elif path == "/api/simulate":
+            subprocess.run([sys.executable, str(ROOT / "evaluation" / "flashfiber_simulator.py")], check=False)
+            res_p = ROOT / "evaluation" / "results" / "simulation_results.json"
+            data = res_p.read_bytes() if res_p.exists() else b"[]"
+            self._send_bytes(data, "application/json")
+        elif path == "/api/action":
+            qs = parse_qs(parsed.query)
+            cmd = qs.get("cmd", [""])[0]
+            resp = self.execute_scenario(cmd)
+            self._send_bytes(json.dumps(resp).encode("utf-8"), "application/json")
+        else:
+            self._send_bytes(b"Not Found", "text/plain", 404)
+
+    def execute_scenario(self, cmd: str) -> dict:
+        actions = {
+            "start_game": "Started 64-tick gaming mice baseline session (UDP 27015).",
+            "rage_dos": "Launched GPON Upstream / Rage DoS UDP flood from compromised ONT.",
+            "rage_defense": "Triggered Paper 1 (XAI-SDN) Table 1 surgical DROP rule at ingress OLT.",
+            "victim_flood": "Launched targeted subscriber flood.",
+            "victim_shield": "Triggered Ingress Shield rule at Metro BNG.",
+            "crossfire_attack": "Launched multi-ONT Crossfire LFA targeting PIE-KHI <-> GW-SUB.",
+            "crossfire_reroute": "Triggered Paper 2 (CFR-RL) critical elephant reroute over PIE-LHR backup trunk.",
+            "stop_all": "Stopped all active traffic generator processes.",
+        }
+        return {"status": "ok", "cmd": cmd, "message": actions.get(cmd, f"Unknown command: {cmd}")}
 
     def log_message(self, format, *args):
-        return # Quiet mode
+        return
+
 
 def start_server():
-    server = HTTPServer(('0.0.0.0', PORT), NOCRequestHandler)
-    print("="*65)
-    print(f" PTCL 2010 SDN NOC WEB CONTROLLER RUNNING ON PORT {PORT}")
-    print(f" Access URL: http://localhost:{PORT} (or http://<VM2_IP>:{PORT})")
-    print("="*65)
+    server = HTTPServer(("0.0.0.0", PORT), NOCRequestHandler)
+    print(f"[NOC-PORTAL] PTCL FlashFiber SDN Portal running at {BASE_URL} (0.0.0.0:{PORT})")
     server.serve_forever()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     start_server()

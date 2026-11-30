@@ -24,7 +24,29 @@ Faster access links do **not** eliminate congestion or DDoS—they **shift and a
 
 ---
 
-## 2. Closed-Loop 6-Stage SDN Pipeline
+## 2. Modern PTCL FlashFiber (2026) Network Topology & 6-Stage SDN Pipeline
+
+![PTCL FlashFiber 2026 SDN Topology](docs/images/ptcl_flashfiber_topology.svg)
+
+<details>
+<summary><b>ASCII Topology View (Terminal-Friendly Reference)</b></summary>
+
+```text
+                    [ EXTERNAL SDN CONTROL PLANE (VM 1 / Docker Stack) ]
+         [ OpenDaylight :6653/:8181 ]   [ sFlow-RT :6343/:8008 ]   [ XAI-SDN + CFR-RL ]
+                                             |
+                      OpenFlow 1.3 Flow-Mods | sFlow v5 Telemetry
+                                             v
+  Karachi ONTs (10.10.0.0/24)                                         Submarine & CDN (10.30.0.0/24)
+  [h_gamer_k, h_4k_k, h_cloud_k] --+                                  +--> [h_game_s :27015]
+  [h_bot_k1 (1G), h_bot_k2] -------+-> [s1: KHI-OLT] ==(1.244G Up)==> [s3: KHI-BNG] --> [s5: PIE-KHI] ==(Primary 20G, 4ms)==> [s7: GW-SUB] --> [h_cdn_p / h_cdn_a]
+                                        (XAI-SDN Edge)                 (Tables 0-3)      (CFR-RL Pivot)    (Crossfire Target)       ^          +--> [h_decoy (LFA)]
+                                                                                              | (30G, 14ms)                         |
+  Lahore ONTs (10.20.0.0/24)                                                                  v                                     |
+  [h_voip_l, h_4k_l, h_bot_l1] ------> [s2: LHR-OLT] ==(1.244G Up)==> [s4: LHR-BNG] --> [s6: PIE-LHR] ==(CFR-RL Alt 20G, 16ms)======+
+```
+
+</details>
 
 Every component of the system implements the required closed-loop SDN architecture:
 
@@ -152,9 +174,33 @@ Tracked in [`HANDOFF.md`](HANDOFF.md) so any team member or agent can inspect st
 
 ---
 
-## 7. Quick Start & Reproduction Guide
+## 7. Quick Start & Deployment Guide (Portainer / Docker Compose + Manual 2-VM)
 
-### A. Run Local Evaluation & Paper Pipeline (Windows / macOS / Linux)
+### Option A: One-Click Portainer / Docker Compose Deployment (`https://dcnp.basilsaeedbari.com`)
+Deploy the entire multi-container SDN stack (VM 1 Control/Telemetry + VM 2 Mininet/OVS Data Plane + Unified NOC Web Portal) directly on **Portainer** behind your Caddy reverse proxy (`proxy-net`):
+
+1. In **Portainer → Stacks → Add Stack → Repository**:
+   - **Repository URL:** `https://github.com/BasilSaeedBari/DCN_Project_2026_Habib`
+   - **Reference:** `refs/heads/main`
+   - **Compose path:** `docker-compose.yml`
+   - Click **Deploy the stack**.
+2. Caddy Docker Proxy automatically routes **`https://dcnp.basilsaeedbari.com`** to `ptcl_noc_portal:5000` via the external `proxy-net` network.
+
+#### What Runs in the Stack
+| Container | Equivalent Role | Description |
+| :--- | :--- | :--- |
+| **`ptcl_noc_portal`** | Unified Web Portal (`https://dcnp.basilsaeedbari.com`) | Interactive Topology View, Live Before-vs-After Simulator (XAI-SDN + CFR-RL), SHAP Attribution Logs, Mininet Act Controls, `/graph` (Graphify Explorer), `/reports` (61-Paper Report) |
+| **`ptcl_vm1_controller`** | VM 1 SDN Orchestrator | Runs `PTCLFlashFiberOrchestrator` (XAI-SDN + CFR-RL) + health API on `:8182` |
+| **`ptcl_vm1_sflow_rt`** | VM 1 Telemetry Engine | Official `sflow/sflow-rt` collector (`6343/udp`, REST `:8008`) |
+| **`ptcl_vm2_mininet`** | VM 2 Mininet + OVS Data Plane | Privileged Ubuntu + Mininet + Open vSwitch container ready for live CLI topologies |
+| **`ptcl_vm1_opendaylight`** *(optional)* | Full OpenDaylight Karaf Controller | Enable when needed via `docker compose --profile odl up -d` |
+
+To attach directly to the live Mininet CLI inside the deployed Docker stack:
+```bash
+docker exec -it ptcl_vm2_mininet python3 topology/ptcl_flashfiber_topo.py --controller-ip sdn-controller --sflow-ip sflow-rt
+```
+
+### Option B: Run Local Evaluation & Research Pipeline (Windows / macOS / Linux)
 ```bash
 # 1. Re-run the Before vs. After PTCL FlashFiber evaluation (XAI-SDN + CFR-RL)
 python evaluation/flashfiber_simulator.py
@@ -165,7 +211,8 @@ python scripts/analyze_papers.py
 python scripts/generate_reports_and_graph.py
 ```
 
-### B. Deploy on Two-VM Linux Lab (Mininet + OpenDaylight + sFlow-RT + NOC Dashboard)
+### Option C: Manual Two-VM Linux Lab Deployment (100% Preserved & Compatible)
+All manual 2-VM scripts remain untouched and fully functional:
 - **VM 1 (Control & Telemetry):** Run `./scripts/setup_vm1_controller.sh`, start `sFlow-RT` (`./start.sh`) and `OpenDaylight` (`./karaf`, install `odl-restconf`, `odl-l2switch-switch`, `odl-openflowplugin-flow-services-rest`), then launch:
   ```bash
   python3 controller/ptcl_flashfiber_orchestrator.py --odl-ip <VM1_IP> --sflow-ip <VM1_IP>

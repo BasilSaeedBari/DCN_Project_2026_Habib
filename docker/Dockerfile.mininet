@@ -1,0 +1,25 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    TZ=Asia/Karachi
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    mininet \
+    openvswitch-switch \
+    openvswitch-common \
+    iproute2 \
+    iputils-ping \
+    net-tools \
+    curl \
+    python3 \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY topology/ ./topology/
+COPY traffic/ ./traffic/
+COPY scripts/ ./scripts/
+
+# Start OVS daemon on boot and keep VM 2 Mininet container ready for interactive / automated topologies
+CMD ["/bin/bash", "-c", "service openvswitch-switch start || true; echo '[VM2-MININET] OVS & Mininet Data Plane ready. Attach via docker exec or NOC Portal.'; tail -f /dev/null"]

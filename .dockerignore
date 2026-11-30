@@ -1,0 +1,9 @@
+.git
+.gitignore
+Old_Archecture/
+research/papers/*.pdf
+__pycache__/
+*.pyc
+.vscode/
+.gemini/
+*.log

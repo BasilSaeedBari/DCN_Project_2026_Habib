@@ -1,0 +1,109 @@
+version: '3.8'
+
+# PTCL FlashFiber (2026) SDN-Enabled Architecture — Portainer / Docker Compose Stack
+# Exposes Unified NOC Portal, Live Simulator, Topology View, and Graphify Explorer at:
+#   https://dcnp.basilsaeedbari.com
+#
+# Compatible with Caddy Docker Proxy on external `proxy-net`.
+# Does NOT modify or break manual 2-VM (Ubuntu + Mininet + ODL) deployment.
+
+services:
+  # ---------------------------------------------------------------------------
+  # 1. Unified NOC Web Portal & Presentation Hub (Exposed via Caddy)
+  # ---------------------------------------------------------------------------
+  noc-portal:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.noc
+    image: ptcl-flashfiber-noc:latest
+    container_name: ptcl_noc_portal
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Karachi
+      - PORT=5000
+      - BASE_URL=https://dcnp.basilsaeedbari.com
+      - CONTROLLER_API=http://sdn-controller:8182
+      - SFLOW_URL=http://sflow-rt:8008
+    volumes:
+      - dcnp_results:/app/evaluation/results
+    networks:
+      - sdn-lab-net
+      - proxy-net
+    depends_on:
+      - sdn-controller
+      - sflow-rt
+    labels:
+      caddy: dcnp.basilsaeedbari.com
+      caddy.reverse_proxy: "{{upstreams 5000}}"
+
+  # ---------------------------------------------------------------------------
+  # 2. VM 1 Equivalent: SDN Orchestrator (Paper 1: XAI-SDN + Paper 2: CFR-RL)
+  # ---------------------------------------------------------------------------
+  sdn-controller:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.controller
+    image: ptcl-flashfiber-controller:latest
+    container_name: ptcl_vm1_controller
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Karachi
+      - ODL_IP=opendaylight
+      - SFLOW_IP=sflow-rt
+      - DRY_RUN=true
+    networks:
+      - sdn-lab-net
+
+  # ---------------------------------------------------------------------------
+  # 3. VM 1 Telemetry Collector: sFlow-RT Real-Time Engine
+  # ---------------------------------------------------------------------------
+  sflow-rt:
+    image: sflow/sflow-rt:latest
+    container_name: ptcl_vm1_sflow_rt
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Karachi
+    networks:
+      - sdn-lab-net
+
+  # ---------------------------------------------------------------------------
+  # 4. VM 2 Equivalent: Mininet + Open vSwitch OpenFlow 1.3 Data Plane
+  # ---------------------------------------------------------------------------
+  mininet-dataplane:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mininet
+    image: ptcl-flashfiber-mininet:latest
+    container_name: ptcl_vm2_mininet
+    restart: unless-stopped
+    privileged: true
+    environment:
+      - TZ=Asia/Karachi
+      - CONTROLLER_IP=sdn-controller
+      - SFLOW_IP=sflow-rt
+    volumes:
+      - /lib/modules:/lib/modules:ro
+    networks:
+      - sdn-lab-net
+
+  # ---------------------------------------------------------------------------
+  # 5. Optional: Full OpenDaylight Karaf Controller (enable with --profile odl)
+  # ---------------------------------------------------------------------------
+  opendaylight:
+    image: opendaylight/odl:latest
+    container_name: ptcl_vm1_opendaylight
+    profiles: ["odl"]
+    restart: unless-stopped
+    networks:
+      - sdn-lab-net
+
+networks:
+  proxy-net:
+    external: true
+  sdn-lab-net:
+    driver: bridge
+    name: ptcl_sdn_lab_net
+
+volumes:
+  dcnp_results:
+    name: ptcl_dcnp_results

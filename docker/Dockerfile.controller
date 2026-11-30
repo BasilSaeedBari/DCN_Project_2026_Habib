@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TZ=Asia/Karachi
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir requests
+
+COPY controller/ ./controller/
+COPY evaluation/ ./evaluation/
+
+EXPOSE 8182
+
+# Runs the PTCL FlashFiber SDN Orchestrator (XAI-SDN + CFR-RL) + health endpoint
+CMD ["python3", "-c", "import os, time, json, threading; from http.server import HTTPServer, BaseHTTPRequestHandler; from controller.ptcl_flashfiber_orchestrator import PTCLFlashFiberOrchestrator; orch = PTCLFlashFiberOrchestrator(odl_ip=os.environ.get('ODL_IP','opendaylight'), sflow_ip=os.environ.get('SFLOW_IP','sflow-rt'), dry_run=os.environ.get('DRY_RUN','true').lower()=='true');\nclass H(BaseHTTPRequestHandler):\n  def do_GET(self):\n    self.send_response(200); self.send_header('Content-Type','application/json'); self.end_headers()\n    self.wfile.write(json.dumps({'status':'online','role':'VM1-SDN-Orchestrator','papers':['XAI-SDN (arXiv:2609.05701)','CFR-RL (arXiv:2004.11986)'],'odl_ip':orch.odl_ip,'sflow_ip':orch.sflow_ip,'rules_installed':len(orch.installed_rules)}).encode())\n  def log_message(self, *a): pass\nprint('[VM1-CONTROLLER] Listening on :8182 (XAI-SDN + CFR-RL ready)'); HTTPServer(('0.0.0.0', 8182), H).serve_forever()"]
