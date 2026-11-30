@@ -15,6 +15,7 @@ Pipeline Stage 1 & 2: Mininet Topology -> OpenFlow 1.3 Switches (OVS) -> Externa
 
 import argparse
 import os
+import socket
 from mininet.cli import CLI
 from mininet.link import TCLink
 from mininet.log import info, setLogLevel
@@ -34,25 +35,30 @@ def create_ptcl_flashfiber_topology(controller_ip="127.0.0.1", controller_port=6
         switch=OVSSwitch,
         link=TCLink,
         autoSetMacs=True,
-        autoStaticArp=False,
+        autoStaticArp=True,
     )
 
     info("*** Adding External SDN Controller (OpenDaylight / ONOS)\n")
+    try:
+        ctrl_ip = socket.gethostbyname(controller_ip)
+    except Exception:
+        ctrl_ip = controller_ip
     c0 = net.addController(
         name="c0",
         controller=RemoteController,
-        ip=controller_ip,
+        ip=ctrl_ip,
         port=controller_port,
     )
 
     info("*** Adding OpenFlow 1.3 Switches (GPON OLT -> Metro BNG -> PIE Core -> Submarine GW)\n")
-    s_olt_khi = net.addSwitch("s1", dpid="0000000000000001", protocols="OpenFlow13")  # Karachi GPON OLT
-    s_olt_lhr = net.addSwitch("s2", dpid="0000000000000002", protocols="OpenFlow13")  # Lahore GPON OLT
-    s_bng_khi = net.addSwitch("s3", dpid="0000000000000003", protocols="OpenFlow13")  # Karachi Metro BNG/PE
-    s_bng_lhr = net.addSwitch("s4", dpid="0000000000000004", protocols="OpenFlow13")  # Lahore Metro BNG/PE
-    s_pie_khi = net.addSwitch("s5", dpid="0000000000000005", protocols="OpenFlow13")  # PIE Karachi Optical Core
-    s_pie_lhr = net.addSwitch("s6", dpid="0000000000000006", protocols="OpenFlow13")  # PIE Lahore Optical Core
-    s_gw_sub = net.addSwitch("s7", dpid="0000000000000007", protocols="OpenFlow13")   # Submarine & CDN Gateway
+    sw_opts = dict(protocols="OpenFlow13", failMode="standalone")
+    s_olt_khi = net.addSwitch("s1", dpid="0000000000000001", **sw_opts)  # Karachi GPON OLT
+    s_olt_lhr = net.addSwitch("s2", dpid="0000000000000002", **sw_opts)  # Lahore GPON OLT
+    s_bng_khi = net.addSwitch("s3", dpid="0000000000000003", **sw_opts)  # Karachi Metro BNG/PE
+    s_bng_lhr = net.addSwitch("s4", dpid="0000000000000004", **sw_opts)  # Lahore Metro BNG/PE
+    s_pie_khi = net.addSwitch("s5", dpid="0000000000000005", **sw_opts)  # PIE Karachi Optical Core
+    s_pie_lhr = net.addSwitch("s6", dpid="0000000000000006", **sw_opts)  # PIE Lahore Optical Core
+    s_gw_sub = net.addSwitch("s7", dpid="0000000000000007", **sw_opts)   # Submarine & CDN Gateway
 
     info("*** Adding Karachi FlashFiber ONT Subscribers (10.10.0.0/24)\n")
     h_gamer_khi = net.addHost("h_gamer_k", ip="10.10.0.10/24", defaultRoute="via 10.10.0.1")
@@ -114,11 +120,15 @@ def create_ptcl_flashfiber_topology(controller_ip="127.0.0.1", controller_port=6
         sw.start([c0])
 
     if sflow_ip:
-        info(f"*** Enabling sFlow v5 telemetry export on s1..s7 -> {sflow_ip}:6343\n")
+        try:
+            sf_ip = socket.gethostbyname(sflow_ip)
+        except Exception:
+            sf_ip = sflow_ip
+        info(f"*** Enabling sFlow v5 telemetry export on s1..s7 -> {sf_ip}:6343\n")
         for idx in range(1, 8):
             sw = f"s{idx}"
             cmd = (
-                f'ovs-vsctl -- --id=@sflow create sflow target=\\"{sflow_ip}:6343\\" '
+                f'ovs-vsctl -- --id=@sflow create sflow target=\\"{sf_ip}:6343\\" '
                 f"header=128 sampling=64 polling=1 -- set bridge {sw} sflow=@sflow"
             )
             os.system(cmd)

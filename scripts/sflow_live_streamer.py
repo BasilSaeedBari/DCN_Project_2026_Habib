@@ -192,8 +192,17 @@ def main():
                 # Steer 4K elephant onto backup port 3 (PIE-LHR)
                 base_flows.append(("10.10.0.11", "10.30.0.20", 6, 44100, 443, 1460, 1, 3))
 
-            delta_bytes = sum(f[5] * 64 for f in base_flows)
-            delta_pkts = len(base_flows) * 64
+            # Scale octet deltas realistically to match switch link speed_bps so sFlow-RT
+            # mininet-dashboard#topology links visibly brighten (25% normal -> 95% attack -> 45% mitigated)
+            util_ratio = 0.25
+            if mode == "rage_dos" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                util_ratio = 0.96
+            elif mode == "crossfire_attack" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                util_ratio = 0.94
+            elif mode == "crossfire_reroute" and agent_ip in ("10.0.0.5", "10.0.0.6", "10.0.0.7"):
+                util_ratio = 0.58 if agent_ip == "10.0.0.6" else 0.48
+            delta_bytes = int((speed_bps / 8.0) * util_ratio * random.uniform(0.92, 1.05))
+            delta_pkts = max(100, delta_bytes // 1100)
             octets[agent_ip] += delta_bytes
             pkts[agent_ip] += delta_pkts
 
