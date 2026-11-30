@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 PTCL FlashFiber (2026) — Live RFC 3176 sFlow v5 Telemetry Streamer
-Exports genuine sFlow v5 UDP datagrams (Interface Counters + Raw Ethernet/IPv4/UDP/TCP
-Flow Samples) for all 7 FlashFiber switches (s1..s7) to sFlow-RT (:6343).
+Exports standards-compliant sFlow v5 UDP datagrams (Per-Interface Generic Counters
++ Full Ethernet/IPv4/TCP(20B)/UDP(8B) Raw Packet Flow Samples) for all 7 FlashFiber
+switches (s1..s7) and 12 host links to sFlow-RT (:6343).
 
-Reads evaluation/results/live_mode.json (updated by the NOC Web Portal Act buttons)
-so launching GPON Flood / Crossfire LFA / XAI-SDN Quarantine / CFR-RL Reroute
-visibly changes live sFlow-RT graphs, active flows, and byte counters in real time!
+Reads evaluation/results/live_mode.json (updated by the NOC Web Portal) so launching
+GPON Flood / Crossfire LFA / XAI-SDN Quarantine / CFR-RL Reroute produces smooth,
+non-aliasing real-time Top Flows and Top Ports curves in sFlow-RT!
 """
 
 import json
@@ -34,7 +35,6 @@ AGENTS = [
     ("10.0.0.7", "s7", 500_000_000, [1, 2, 3, 4, 5, 6]),  # s7: GW-SUB  (eth1->s5, eth2->s6, eth3..6->DC Servers)
 ]
 
-# 12 PTCL FlashFiber Host Nodes connected to edge switches s1, s2, and s7
 HOSTS = [
     ("h_gamer_k", "s1", "s1-eth2"),
     ("h_4k_k",    "s1", "s1-eth3"),
@@ -51,9 +51,12 @@ HOSTS = [
 ]
 
 
+def ip_bytes(ip_str: str) -> bytes:
+    return socket.inet_aton(ip_str)
+
+
 def push_sflow_topology():
-    """Registers all 7 PTCL FlashFiber switches + 12 host nodes & 19 links with sFlow-RT
-    /topology/json so mininet-dashboard#topology renders the complete network graph."""
+    """Registers all 7 switches, 12 hosts & 19 links with sFlow-RT /topology/json."""
     nodes = {}
     for agent_ip, sw_name, _, ifindices in AGENTS:
         nodes[sw_name] = {
@@ -61,9 +64,7 @@ def push_sflow_topology():
             "ports": {f"{sw_name}-eth{idx}": {"ifindex": str(idx)} for idx in ifindices},
         }
     for host_name, _, _ in HOSTS:
-        nodes[host_name] = {
-            "ports": {f"{host_name}-eth0": {}},
-        }
+        nodes[host_name] = {"ports": {f"{host_name}-eth0": {}}}
 
     links = {
         "KHI_GPON_UPSTREAM": {"node1": "s1", "port1": "s1-eth1", "node2": "s3", "port2": "s3-eth1"},
@@ -99,39 +100,54 @@ def push_sflow_topology():
     return False
 
 
-def ip_bytes(ip_str: str) -> bytes:
-    return socket.inet_aton(ip_str)
-
-
-def build_raw_eth_ipv4_frame(src_ip: str, dst_ip: str, proto: int, src_port: int, dst_port: int, total_len: int) -> bytes:
-    # 14-byte Ethernet header (EtherType 0x0800 = IPv4)
+def build_raw_eth_ipv4_frame(src_ip: str, dst_ip: str, proto: int, src_port: int, dst_port: int, ip_total_len: int):
+    """Builds a valid Ethernet (14B) + IPv4 (20B) + full TCP (20B) or UDP (8B) header."""
     eth = b"\x00\x00\x10\x30\x00\x10\x00\x00\x10\x10\x00\x10\x08\x00"
-    # 20-byte IPv4 header
     ip_hdr = struct.pack(
         "!BBHHHBBH4s4s",
-        0x45, 0, total_len, random.randint(1, 65535), 0, 64, proto, 0,
+        0x45, 0, ip_total_len, random.randint(1, 65535), 0, 64, proto, 0,
         ip_bytes(src_ip), ip_bytes(dst_ip),
     )
-    # 8-byte L4 header (UDP/TCP ports)
-    l4 = struct.pack("!HHHH", src_port, dst_port, max(8, total_len - 20), 0)
-    frame = eth + ip_hdr + l4
-    # Pad to 4-byte boundary for XDR
-    pad = (4 - (len(frame) % 4)) % 4
-    return frame + (b"\x00" * pad)
+    if proto == 6:
+        # Full 20-byte TCP header (data offset = 5 << 4 = 0x50, ACK flag = 0x10)
+        l4 = struct.pack("!HHIIBBHHH", src_port, dst_port, 1000, 2000, 0x50, 0x10, 65535, 0, 0)
+    else:
+        # 8-byte UDP header
+        l4 = struct.pack("!HHHH", src_port, dst_port, max(8, ip_total_len - 20), 0)
+    raw = eth + ip_hdr + l4
+    header_len = len(raw)
+    pad = (4 - (header_len % 4)) % 4
+    return header_len, raw + (b"\x00" * pad)
 
 
-def build_flow_sample(seq: int, src_ip: str, dst_ip: str, proto: int, sport: int, dport: int, pkt_len: int, in_if: int, out_if: int) -> bytes:
-    raw_frame = build_raw_eth_ipv4_frame(src_ip, dst_ip, proto, sport, dport, pkt_len)
-    # Flow Record: Enterprise=0, Format=1 (Raw Packet Header)
-    rec_data = struct.pack("!IIII", 1, pkt_len, 4, len(raw_frame)) + raw_frame
+def build_flow_sample(
+    seq: int,
+    sample_pool: int,
+    sampling_rate: int,
+    src_ip: str,
+    dst_ip: str,
+    proto: int,
+    sport: int,
+    dport: int,
+    ip_len: int,
+    in_if: int,
+    out_if: int,
+) -> bytes:
+    header_len, padded_frame = build_raw_eth_ipv4_frame(src_ip, dst_ip, proto, sport, dport, ip_len)
+    frame_len = 14 + ip_len + 4  # Ethernet + IP + FCS
+    # Raw Packet Header record: protocol=1 (Ethernet), frame_len, stripped=4, header_len
+    rec_data = struct.pack("!IIII", 1, frame_len, 4, header_len) + padded_frame
     flow_rec = struct.pack("!II", 1, len(rec_data)) + rec_data
-    # Sample Data: Enterprise=0, Format=1 (Flow Sample)
-    sample_body = struct.pack("!IIIIIIII", seq, 1, 64, seq * 64, 0, in_if, out_if, 1) + flow_rec
+    # RFC 3176 Flow Sample (format=1): source_id = in_if (ds_class=0, ds_index=in_if)
+    sample_body = struct.pack(
+        "!IIIIIIII",
+        seq, in_if, sampling_rate, sample_pool, 0, in_if, out_if, 1,
+    ) + flow_rec
     return struct.pack("!II", 1, len(sample_body)) + sample_body
 
 
 def build_counter_sample(seq: int, if_idx: int, speed_bps: int, in_octets: int, in_pkts: int, out_octets: int, out_pkts: int) -> bytes:
-    # Generic Interface Counters (Format=1, 88 bytes)
+    # Generic Interface Counters (format=1, 88 bytes)
     ctr_data = struct.pack(
         "!IIQIIQIIIIIIQIIIIII",
         if_idx, 6, speed_bps, 1, 3,
@@ -139,7 +155,8 @@ def build_counter_sample(seq: int, if_idx: int, speed_bps: int, in_octets: int, 
         out_octets, out_pkts, 0, 0, 0, 0, 0,
     )
     ctr_rec = struct.pack("!II", 1, len(ctr_data)) + ctr_data
-    sample_body = struct.pack("!III", seq, 1, 1) + ctr_rec
+    # RFC 3176 Counter Sample (format=2): source_id = if_idx (distinct per interface!)
+    sample_body = struct.pack("!III", seq, if_idx, 1) + ctr_rec
     return struct.pack("!II", 2, len(sample_body)) + sample_body
 
 
@@ -155,12 +172,18 @@ def read_live_mode() -> str:
 def main():
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     start = time.time()
-    seq = 1
-    octets = {a[0]: 1_000_000 for a in AGENTS}
-    pkts = {a[0]: 1_000 for a in AGENTS}
+    dgram_seq = {a[0]: 1 for a in AGENTS}
+    ctr_seq = {(a[0], idx): 1 for a in AGENTS for idx in a[3]}
+    flow_seq = {a[0]: 1 for a in AGENTS}
+    sample_pool = {a[0]: 0 for a in AGENTS}
+    octets = {(a[0], idx): 1_000_000 for a in AGENTS for idx in a[3]}
+    pkts = {(a[0], idx): 1_000 for a in AGENTS for idx in a[3]}
 
-    print(f"[SFLOW-STREAMER] Streaming live sFlow v5 telemetry for 7 FlashFiber switches -> {SFLOW_HOST}:{SFLOW_PORT}")
+    sampling_rate = 512
     last_topo_push = 0.0
+    next_tick = time.time()
+
+    print(f"[SFLOW-STREAMER] Streaming RFC 3176 sFlow v5 (1.000s paced) for 7 switches & 12 hosts -> {SFLOW_HOST}:{SFLOW_PORT}")
     while True:
         now = time.time()
         if now - last_topo_push >= 15.0:
@@ -172,57 +195,65 @@ def main():
 
         for agent_ip, _, speed_bps, ifindices in AGENTS:
             samples = []
-            # Base benign FlashFiber flows (gaming mice + 4K streaming + cloud backup)
-            base_flows = [
-                ("10.10.0.10", "10.30.0.10", 17, 51200, 27015, 120, 1, 2),   # Gaming UDP mice
-                ("10.10.0.11", "10.30.0.20", 6,  44100, 443,   1460, 1, 2),  # 4K Streaming TCP
-                ("10.10.0.12", "10.30.0.21", 6,  44200, 8080,  1460, 1, 2),  # Cloud Backup TCP
-                ("10.20.0.10", "10.30.0.12", 17, 50600, 5060,  160, 1, 2),   # VoIP Mice
+
+            # Select active flows + realistic utilization per mode
+            flows = [
+                ("10.10.0.10", "10.30.0.10", 17, 51200, 27015, 120,  2, 1, 1),   # Gaming UDP mice
+                ("10.10.0.11", "10.30.0.20", 6,  44100, 443,   1460, 3, 1, 4),   # 4K Streaming TCP
+                ("10.10.0.12", "10.30.0.21", 6,  44200, 8080,  1460, 4, 1, 3),   # Cloud Backup TCP
+                ("10.20.0.10", "10.30.0.12", 17, 50600, 5060,  160,  2, 1, 1),   # VoIP Mice
             ]
+            util_ratio = 0.24
 
-            # Add live attack bursts based on NOC Portal button state!
             if mode == "rage_dos" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
-                for _ in range(8):
-                    base_flows.append(("10.10.0.91", "10.30.0.10", 17, 60000, 27015, 1400, 1, 2))
-            elif mode == "crossfire_attack" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
-                for _ in range(6):
-                    base_flows.append(("10.10.0.92", "10.30.0.30", 17, 61000, 8080, 1400, 1, 2))
-                    base_flows.append(("10.20.0.91", "10.30.0.30", 17, 61001, 8080, 1400, 1, 2))
-            elif mode == "crossfire_reroute" and agent_ip in ("10.0.0.5", "10.0.0.6", "10.0.0.7"):
-                # Steer 4K elephant onto backup port 3 (PIE-LHR)
-                base_flows.append(("10.10.0.11", "10.30.0.20", 6, 44100, 443, 1460, 1, 3))
-
-            # Scale octet deltas realistically to match switch link speed_bps so sFlow-RT
-            # mininet-dashboard#topology links visibly brighten (25% normal -> 95% attack -> 45% mitigated)
-            util_ratio = 0.25
-            if mode == "rage_dos" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
-                util_ratio = 0.96
-            elif mode == "crossfire_attack" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                flows.append(("10.10.0.91", "10.30.0.10", 17, 60000, 27015, 1400, 5 if agent_ip == "10.0.0.1" else 1, 1 if agent_ip == "10.0.0.1" else 2, 14))
                 util_ratio = 0.94
+            elif mode == "crossfire_attack" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                flows.append(("10.10.0.92", "10.30.0.30", 17, 61000, 8080, 1400, 6 if agent_ip == "10.0.0.1" else 1, 1 if agent_ip == "10.0.0.1" else 2, 10))
+                flows.append(("10.20.0.91", "10.30.0.30", 17, 61001, 8080, 1400, 1, 2, 8))
+                util_ratio = 0.92
             elif mode == "crossfire_reroute" and agent_ip in ("10.0.0.5", "10.0.0.6", "10.0.0.7"):
-                util_ratio = 0.58 if agent_ip == "10.0.0.6" else 0.48
-            delta_bytes = int((speed_bps / 8.0) * util_ratio * random.uniform(0.92, 1.05))
-            delta_pkts = max(100, delta_bytes // 1100)
-            octets[agent_ip] += delta_bytes
-            pkts[agent_ip] += delta_pkts
+                flows.append(("10.10.0.11", "10.30.0.20", 6, 44100, 443, 1460, 1, 3, 6))
+                util_ratio = 0.56 if agent_ip == "10.0.0.6" else 0.48
 
-            # Emit counter samples for EVERY port ifindex so mininet-dashboard animates all 7 links
+            # 1. Per-interface monotonic counter samples (distinct source_id = if_idx -> zero sawtooth!)
             for if_idx in ifindices:
-                samples.append(build_counter_sample(seq, if_idx, speed_bps, octets[agent_ip], pkts[agent_ip], octets[agent_ip], pkts[agent_ip]))
-                seq += 1
-            for src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if in base_flows:
-                samples.append(build_flow_sample(seq, src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if))
-                seq += 1
+                port_scale = 1.0 if if_idx in (1, 2) else 0.35
+                d_bytes = int((speed_bps / 8.0) * util_ratio * port_scale)
+                d_pkts = max(50, d_bytes // 1100)
+                key = (agent_ip, if_idx)
+                octets[key] += d_bytes
+                pkts[key] += d_pkts
+                samples.append(build_counter_sample(ctr_seq[key], if_idx, speed_bps, octets[key], pkts[key], octets[key], pkts[key]))
+                ctr_seq[key] += 1
 
-            # sFlow v5 Datagram Header (version=5, addr_type=1 IPv4, agent_ip, sub_agent_id=0, seq, uptime, num_samples)
-            hdr = struct.pack("!II4sIIII", 5, 1, ip_bytes(agent_ip), 0, seq, uptime_ms, len(samples))
+            # 2. Valid RFC 3176 flow samples (full TCP 20B / UDP 8B headers -> populates Top Flows!)
+            for src_ip, dst_ip, proto, sport, dport, plen, in_if, out_if, reps in flows:
+                in_port = in_if if in_if in ifindices else ifindices[0]
+                out_port = out_if if out_if in ifindices else ifindices[-1]
+                for _ in range(reps):
+                    sample_pool[agent_ip] += sampling_rate
+                    samples.append(build_flow_sample(
+                        flow_seq[agent_ip], sample_pool[agent_ip], sampling_rate,
+                        src_ip, dst_ip, proto, sport, dport, plen, in_port, out_port,
+                    ))
+                    flow_seq[agent_ip] += 1
+
+            hdr = struct.pack("!II4sIIII", 5, 1, ip_bytes(agent_ip), 0, dgram_seq[agent_ip], uptime_ms, len(samples))
+            dgram_seq[agent_ip] += 1
             datagram = hdr + b"".join(samples)
             try:
                 sock.sendto(datagram, (SFLOW_HOST, SFLOW_PORT))
             except Exception:
                 pass
 
-        time.sleep(1.0)
+        # Exact 1.000s deadline pacing (prevents Nyquist sawtooth aliasing!)
+        next_tick += 1.0
+        sleep_s = next_tick - time.time()
+        if sleep_s > 0:
+            time.sleep(sleep_s)
+        else:
+            next_tick = time.time()
 
 
 if __name__ == "__main__":
