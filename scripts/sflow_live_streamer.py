@@ -25,34 +25,63 @@ MODE_FILE = Path(os.environ.get("LIVE_MODE_FILE", "/app/evaluation/results/live_
 
 # 7 PTCL FlashFiber OpenFlow 1.3 Switches (Agent IPs + port ifindex mapping)
 AGENTS = [
-    ("10.0.0.1", "s1", 125_000_000, [1, 2]),        # s1: KHI-OLT (eth1=ONTs, eth2->s3)
-    ("10.0.0.2", "s2", 125_000_000, [1, 2]),        # s2: LHR-OLT (eth1=ONTs, eth2->s4)
-    ("10.0.0.3", "s3", 250_000_000, [1, 2]),        # s3: KHI-BNG (eth1->s1, eth2->s5)
-    ("10.0.0.4", "s4", 250_000_000, [1, 2]),        # s4: LHR-BNG (eth1->s2, eth2->s6)
-    ("10.0.0.5", "s5", 200_000_000, [1, 2, 3]),     # s5: PIE-KHI (eth1->s3, eth2->s7 Primary, eth3->s6)
-    ("10.0.0.6", "s6", 200_000_000, [1, 2, 3]),     # s6: PIE-LHR (eth1->s4, eth2->s7 Backup, eth3->s5)
-    ("10.0.0.7", "s7", 500_000_000, [1, 2, 3]),     # s7: GW-SUB  (eth1->s5, eth2->s6, eth3=Servers)
+    ("10.0.0.1", "s1", 125_000_000, [1, 2, 3, 4, 5, 6]),  # s1: KHI-OLT (eth1->s3, eth2..6->KHI ONTs)
+    ("10.0.0.2", "s2", 125_000_000, [1, 2, 3, 4]),        # s2: LHR-OLT (eth1->s4, eth2..4->LHR ONTs)
+    ("10.0.0.3", "s3", 250_000_000, [1, 2]),              # s3: KHI-BNG (eth1->s1, eth2->s5)
+    ("10.0.0.4", "s4", 250_000_000, [1, 2]),              # s4: LHR-BNG (eth1->s2, eth2->s6)
+    ("10.0.0.5", "s5", 200_000_000, [1, 2, 3]),           # s5: PIE-KHI (eth1->s3, eth2->s7 Primary, eth3->s6)
+    ("10.0.0.6", "s6", 200_000_000, [1, 2, 3]),           # s6: PIE-LHR (eth1->s4, eth2->s7 Backup, eth3->s5)
+    ("10.0.0.7", "s7", 500_000_000, [1, 2, 3, 4, 5, 6]),  # s7: GW-SUB  (eth1->s5, eth2->s6, eth3..6->DC Servers)
+]
+
+# 12 PTCL FlashFiber Host Nodes connected to edge switches s1, s2, and s7
+HOSTS = [
+    ("h_gamer_k", "s1", "s1-eth2"),
+    ("h_4k_k",    "s1", "s1-eth3"),
+    ("h_cloud_k", "s1", "s1-eth4"),
+    ("h_bot_k1",  "s1", "s1-eth5"),
+    ("h_bot_k2",  "s1", "s1-eth6"),
+    ("h_voip_l",  "s2", "s2-eth2"),
+    ("h_4k_l",    "s2", "s2-eth3"),
+    ("h_bot_l1",  "s2", "s2-eth4"),
+    ("h_game_s",  "s7", "s7-eth3"),
+    ("h_cdn_p",   "s7", "s7-eth4"),
+    ("h_cdn_a",   "s7", "s7-eth5"),
+    ("h_decoy",   "s7", "s7-eth6"),
 ]
 
 
 def push_sflow_topology():
-    """Registers the PTCL FlashFiber 7-switch topology with sFlow-RT /topology/json
-    so mininet-dashboard#topology renders all switches, ports, and live animated links."""
+    """Registers all 7 PTCL FlashFiber switches + 12 host nodes & 19 links with sFlow-RT
+    /topology/json so mininet-dashboard#topology renders the complete network graph."""
     nodes = {}
     for agent_ip, sw_name, _, ifindices in AGENTS:
         nodes[sw_name] = {
             "agent": agent_ip,
             "ports": {f"{sw_name}-eth{idx}": {"ifindex": str(idx)} for idx in ifindices},
         }
+    for host_name, _, _ in HOSTS:
+        nodes[host_name] = {
+            "ports": {f"{host_name}-eth0": {}},
+        }
+
     links = {
-        "KHI_GPON_UPSTREAM": {"node1": "s1", "port1": "s1-eth2", "node2": "s3", "port2": "s3-eth1"},
-        "LHR_GPON_UPSTREAM": {"node1": "s2", "port1": "s2-eth2", "node2": "s4", "port2": "s4-eth1"},
+        "KHI_GPON_UPSTREAM": {"node1": "s1", "port1": "s1-eth1", "node2": "s3", "port2": "s3-eth1"},
+        "LHR_GPON_UPSTREAM": {"node1": "s2", "port1": "s2-eth1", "node2": "s4", "port2": "s4-eth1"},
         "KHI_BNG_TO_PIE":    {"node1": "s3", "port1": "s3-eth2", "node2": "s5", "port2": "s5-eth1"},
         "LHR_BNG_TO_PIE":    {"node1": "s4", "port1": "s4-eth2", "node2": "s6", "port2": "s6-eth1"},
         "PIE_INTERCITY":     {"node1": "s5", "port1": "s5-eth3", "node2": "s6", "port2": "s6-eth3"},
         "SUB_PRIMARY_TRUNK": {"node1": "s5", "port1": "s5-eth2", "node2": "s7", "port2": "s7-eth1"},
         "SUB_BACKUP_TRUNK":  {"node1": "s6", "port1": "s6-eth2", "node2": "s7", "port2": "s7-eth2"},
     }
+    for host_name, sw_name, sw_port in HOSTS:
+        links[f"LINK_{host_name}"] = {
+            "node1": host_name,
+            "port1": f"{host_name}-eth0",
+            "node2": sw_name,
+            "port2": sw_port,
+        }
+
     payload = json.dumps({"nodes": nodes, "links": links}).encode("utf-8")
     req = urllib.request.Request(
         f"{SFLOW_HTTP}/topology/json",
@@ -63,7 +92,7 @@ def push_sflow_topology():
     try:
         with urllib.request.urlopen(req, timeout=3.0) as resp:
             if resp.status in (200, 204):
-                print(f"[SFLOW-TOPO] Registered 7 switches & 7 links to {SFLOW_HTTP}/topology/json")
+                print(f"[SFLOW-TOPO] Registered 7 switches, 12 hosts & 19 links to {SFLOW_HTTP}/topology/json")
                 return True
     except Exception as exc:
         print(f"[SFLOW-TOPO] Waiting for sFlow-RT ({exc})")
