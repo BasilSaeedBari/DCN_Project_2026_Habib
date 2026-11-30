@@ -60,23 +60,23 @@ def create_ptcl_flashfiber_topology(controller_ip="127.0.0.1", controller_port=6
     s_pie_lhr = net.addSwitch("s6", dpid="0000000000000006", **sw_opts)  # PIE Lahore Optical Core
     s_gw_sub = net.addSwitch("s7", dpid="0000000000000007", **sw_opts)   # Submarine & CDN Gateway
 
-    info("*** Adding Karachi FlashFiber ONT Subscribers (10.10.0.0/24)\n")
-    h_gamer_khi = net.addHost("h_gamer_k", ip="10.10.0.10/24", defaultRoute="via 10.10.0.1")
-    h_4k_khi = net.addHost("h_4k_k", ip="10.10.0.11/24", defaultRoute="via 10.10.0.1")
-    h_cloud_khi = net.addHost("h_cloud_k", ip="10.10.0.12/24", defaultRoute="via 10.10.0.1")
-    h_bot_khi1 = net.addHost("h_bot_k1", ip="10.10.0.91/24", defaultRoute="via 10.10.0.1")  # Compromised 1G ONT
-    h_bot_khi2 = net.addHost("h_bot_k2", ip="10.10.0.92/24", defaultRoute="via 10.10.0.1")  # Compromised 250M ONT
+    info("*** Adding Karachi FlashFiber ONT Subscribers (10.10.0.x /8 Flat L2 SDN Fabric)\n")
+    h_gamer_khi = net.addHost("h_gamer_k", ip="10.10.0.10/8")
+    h_4k_khi = net.addHost("h_4k_k", ip="10.10.0.11/8")
+    h_cloud_khi = net.addHost("h_cloud_k", ip="10.10.0.12/8")
+    h_bot_khi1 = net.addHost("h_bot_k1", ip="10.10.0.91/8")  # Compromised 1G ONT
+    h_bot_khi2 = net.addHost("h_bot_k2", ip="10.10.0.92/8")  # Compromised 250M ONT
 
-    info("*** Adding Lahore FlashFiber ONT Subscribers (10.20.0.0/24)\n")
-    h_voip_lhr = net.addHost("h_voip_l", ip="10.20.0.10/24", defaultRoute="via 10.20.0.1")
-    h_4k_lhr = net.addHost("h_4k_l", ip="10.20.0.11/24", defaultRoute="via 10.20.0.1")
-    h_bot_lhr1 = net.addHost("h_bot_l1", ip="10.20.0.91/24", defaultRoute="via 10.20.0.1")
+    info("*** Adding Lahore FlashFiber ONT Subscribers (10.20.0.x /8)\n")
+    h_voip_lhr = net.addHost("h_voip_l", ip="10.20.0.10/8")
+    h_4k_lhr = net.addHost("h_4k_l", ip="10.20.0.11/8")
+    h_bot_lhr1 = net.addHost("h_bot_l1", ip="10.20.0.91/8")
 
-    info("*** Adding Submarine / Regional CDN & Game Servers (10.30.0.0/24)\n")
-    h_game_srv = net.addHost("h_game_s", ip="10.30.0.10/24", defaultRoute="via 10.30.0.1")
-    h_cdn_pri = net.addHost("h_cdn_p", ip="10.30.0.20/24", defaultRoute="via 10.30.0.1")
-    h_cdn_alt = net.addHost("h_cdn_a", ip="10.30.0.21/24", defaultRoute="via 10.30.0.1")
-    h_decoy = net.addHost("h_decoy", ip="10.30.0.30/24", defaultRoute="via 10.30.0.1")  # Crossfire LFA decoy
+    info("*** Adding Submarine / Regional CDN & Game Servers (10.30.0.x /8)\n")
+    h_game_srv = net.addHost("h_game_s", ip="10.30.0.10/8")
+    h_cdn_pri = net.addHost("h_cdn_p", ip="10.30.0.20/8")
+    h_cdn_alt = net.addHost("h_cdn_a", ip="10.30.0.21/8")
+    h_decoy = net.addHost("h_decoy", ip="10.30.0.30/8")  # Crossfire LFA decoy
 
     info("*** Creating FlashFiber FTTH Access Links (50M-1G Scaled 1:10)\n")
     ont_1g = dict(bw=100, delay="2ms", max_queue_size=120, use_htb=True)
@@ -118,6 +118,10 @@ def create_ptcl_flashfiber_topology(controller_ip="127.0.0.1", controller_port=6
     c0.start()
     for sw in (s_olt_khi, s_olt_lhr, s_bng_khi, s_bng_lhr, s_pie_khi, s_pie_lhr, s_gw_sub):
         sw.start([c0])
+
+    # Enable STP on the s5-s6-s7 optical core ring so standalone L2 forwarding has zero broadcast loops
+    for sw_name in ("s5", "s6", "s7"):
+        os.system(f"ovs-vsctl set bridge {sw_name} stp_enable=true")
 
     if sflow_ip:
         try:

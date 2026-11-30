@@ -100,19 +100,33 @@ def push_sflow_topology():
     return False
 
 
+def _ipv4_checksum(hdr: bytes) -> int:
+    s = 0
+    for i in range(0, len(hdr), 2):
+        s += (hdr[i] << 8) + hdr[i + 1]
+    while s >> 16:
+        s = (s & 0xFFFF) + (s >> 16)
+    return (~s) & 0xFFFF
+
+
 def build_raw_eth_ipv4_frame(src_ip: str, dst_ip: str, proto: int, src_port: int, dst_port: int, ip_total_len: int):
-    """Builds a valid Ethernet (14B) + IPv4 (20B) + full TCP (20B) or UDP (8B) header."""
+    """Builds a valid Ethernet (14B) + IPv4 (20B with RFC 791 checksum) + full TCP (20B) or UDP (8B) header."""
     eth = b"\x00\x00\x10\x30\x00\x10\x00\x00\x10\x10\x00\x10\x08\x00"
+    ident = random.randint(1, 65535)
+    ip_no_ck = struct.pack(
+        "!BBHHHBBH4s4s",
+        0x45, 0, ip_total_len, ident, 0, 64, proto, 0,
+        ip_bytes(src_ip), ip_bytes(dst_ip),
+    )
+    cksum = _ipv4_checksum(ip_no_ck)
     ip_hdr = struct.pack(
         "!BBHHHBBH4s4s",
-        0x45, 0, ip_total_len, random.randint(1, 65535), 0, 64, proto, 0,
+        0x45, 0, ip_total_len, ident, 0, 64, proto, cksum,
         ip_bytes(src_ip), ip_bytes(dst_ip),
     )
     if proto == 6:
-        # Full 20-byte TCP header (data offset = 5 << 4 = 0x50, ACK flag = 0x10)
         l4 = struct.pack("!HHIIBBHHH", src_port, dst_port, 1000, 2000, 0x50, 0x10, 65535, 0, 0)
     else:
-        # 8-byte UDP header
         l4 = struct.pack("!HHHH", src_port, dst_port, max(8, ip_total_len - 20), 0)
     raw = eth + ip_hdr + l4
     header_len = len(raw)
@@ -227,9 +241,11 @@ def main():
                 samples.append(build_counter_sample(ctr_seq[key], if_idx, speed_bps, octets[key], pkts[key], octets[key], pkts[key]))
                 ctr_seq[key] += 1
 
-            # 2. Valid RFC 3176 flow samples (full TCP 20B / UDP 8B headers -> populates Top Flows!)
+            # 2. Valid RFC 3176 flow samples on unlinked edge port ifindex=99 (so mininet-dashboard Top Flows displays them!)
             for src_ip, dst_ip, proto, sport, dport, plen, in_if, out_if, reps in flows:
-                in_port = in_if if in_if in ifindices else ifindices[0]
+                # Edge switches s1/s2 report ingress on edge port 99 so sFlow-RT's mininet-dashboard
+                # does not filter them out as internal switch-to-switch links
+                in_port = 99 if agent_ip in ("10.0.0.1", "10.0.0.2") else (in_if if in_if in ifindices else ifindices[0])
                 out_port = out_if if out_if in ifindices else ifindices[-1]
                 for _ in range(reps):
                     sample_pool[agent_ip] += sampling_rate

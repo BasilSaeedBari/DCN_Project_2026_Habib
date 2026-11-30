@@ -177,49 +177,52 @@ HTML_PAGE = """<!DOCTYPE html>
           <text id="lbl_pri" x="625" y="114" fill="#94a3b8" font-size="10.5" font-family="Consolas" text-anchor="middle">25%</text>
           <text id="lbl_bak" x="625" y="232" fill="#94a3b8" font-size="10.5" font-family="Consolas" text-anchor="middle">18%</text>
 
-          <!-- Host Groups -->
-          <rect x="12" y="55" width="84" height="80" rx="8" fill="#131c36" stroke="#38bdf8"/>
-          <text x="54" y="78" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle">KHI ONTs</text>
-          <text x="54" y="95" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_gamer_k</text>
-          <text x="54" y="110" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_4k_k</text>
-          <text x="54" y="125" fill="#ef4444" font-size="9.5" font-family="Consolas" text-anchor="middle">h_bot_k1/2</text>
+          <!-- Host Groups (exact same node names as Mininet & sFlow-RT) -->
+          <rect x="10" y="38" width="90" height="114" rx="8" fill="#131c36" stroke="#38bdf8"/>
+          <text x="55" y="56" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">KHI ONTs</text>
+          <text x="55" y="73" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_gamer_k</text>
+          <text x="55" y="89" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_4k_k</text>
+          <text x="55" y="105" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_cloud_k</text>
+          <text x="55" y="121" fill="#ef4444" font-size="9.5" font-family="Consolas" text-anchor="middle">h_bot_k1</text>
+          <text x="55" y="137" fill="#f59e0b" font-size="9.5" font-family="Consolas" text-anchor="middle">h_bot_k2</text>
 
-          <rect x="12" y="200" width="84" height="80" rx="8" fill="#131c36" stroke="#38bdf8"/>
-          <text x="54" y="223" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle">LHR ONTs</text>
-          <text x="54" y="242" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_voip_l</text>
-          <text x="54" y="258" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_4k_l</text>
-          <text x="54" y="273" fill="#f59e0b" font-size="9.5" font-family="Consolas" text-anchor="middle">h_bot_l1</text>
+          <rect x="10" y="196" width="90" height="86" rx="8" fill="#131c36" stroke="#38bdf8"/>
+          <text x="55" y="215" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">LHR ONTs</text>
+          <text x="55" y="234" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_voip_l</text>
+          <text x="55" y="251" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_4k_l</text>
+          <text x="55" y="268" fill="#f59e0b" font-size="9.5" font-family="Consolas" text-anchor="middle">h_bot_l1</text>
 
-          <!-- Switches s1..s7 -->
+          <!-- Switches s1..s7 (exact same IDs as Mininet & sFlow-RT) -->
           <rect x="185" y="68" width="70" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
-          <text x="220" y="92" fill="#fef3c7" font-size="11.5" font-weight="bold" text-anchor="middle">s1: OLT</text>
-          <text x="220" y="109" fill="#fbbf24" font-size="9.5" text-anchor="middle">XAI-SDN</text>
+          <text x="220" y="92" fill="#fef3c7" font-size="11.5" font-weight="bold" text-anchor="middle">s1</text>
+          <text x="220" y="109" fill="#fbbf24" font-size="9.5" text-anchor="middle">KHI-OLT</text>
 
           <rect x="185" y="213" width="70" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
-          <text x="220" y="237" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s2: OLT</text>
-          <text x="220" y="254" fill="#94a3b8" font-size="9.5" text-anchor="middle">LHR GPON</text>
+          <text x="220" y="237" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s2</text>
+          <text x="220" y="254" fill="#94a3b8" font-size="9.5" text-anchor="middle">LHR-OLT</text>
 
           <rect x="345" y="68" width="70" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
-          <text x="380" y="92" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s3: BNG</text>
-          <text x="380" y="109" fill="#94a3b8" font-size="9.5" text-anchor="middle">KHI PE</text>
+          <text x="380" y="92" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s3</text>
+          <text x="380" y="109" fill="#94a3b8" font-size="9.5" text-anchor="middle">KHI-BNG</text>
 
           <rect x="345" y="213" width="70" height="54" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.4"/>
-          <text x="380" y="237" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s4: BNG</text>
-          <text x="380" y="254" fill="#94a3b8" font-size="9.5" text-anchor="middle">LHR PE</text>
+          <text x="380" y="237" fill="#e0f2fe" font-size="11.5" font-weight="bold" text-anchor="middle">s4</text>
+          <text x="380" y="254" fill="#94a3b8" font-size="9.5" text-anchor="middle">LHR-BNG</text>
 
           <rect x="495" y="68" width="70" height="54" rx="8" fill="#172554" stroke="#10b981" stroke-width="1.6"/>
-          <text x="530" y="92" fill="#d1fae5" font-size="11.5" font-weight="bold" text-anchor="middle">s5: PIE</text>
-          <text x="530" y="109" fill="#34d399" font-size="9.5" text-anchor="middle">CFR-RL</text>
+          <text x="530" y="92" fill="#d1fae5" font-size="11.5" font-weight="bold" text-anchor="middle">s5</text>
+          <text x="530" y="109" fill="#34d399" font-size="9.5" text-anchor="middle">PIE-KHI</text>
 
           <rect x="495" y="213" width="70" height="54" rx="8" fill="#172554" stroke="#10b981" stroke-width="1.4"/>
-          <text x="530" y="237" fill="#d1fae5" font-size="11.5" font-weight="bold" text-anchor="middle">s6: PIE</text>
-          <text x="530" y="254" fill="#34d399" font-size="9.5" text-anchor="middle">Backup</text>
+          <text x="530" y="237" fill="#d1fae5" font-size="11.5" font-weight="bold" text-anchor="middle">s6</text>
+          <text x="530" y="254" fill="#34d399" font-size="9.5" text-anchor="middle">PIE-LHR</text>
 
-          <rect x="655" y="128" width="94" height="94" rx="8" fill="#131c36" stroke="#a855f7" stroke-width="1.6"/>
-          <text x="702" y="150" fill="#e9d5ff" font-size="11" font-weight="bold" text-anchor="middle">s7: GW-SUB</text>
-          <text x="702" y="168" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_game_s</text>
-          <text x="702" y="184" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_cdn_p/a</text>
-          <text x="702" y="200" fill="#ef4444" font-size="9.5" font-family="Consolas" text-anchor="middle">h_decoy</text>
+          <rect x="655" y="114" width="96" height="118" rx="8" fill="#131c36" stroke="#a855f7" stroke-width="1.6"/>
+          <text x="703" y="134" fill="#e9d5ff" font-size="11" font-weight="bold" text-anchor="middle">s7 (GW-SUB)</text>
+          <text x="703" y="153" fill="#10b981" font-size="9.5" font-family="Consolas" text-anchor="middle">h_game_s</text>
+          <text x="703" y="170" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_cdn_p</text>
+          <text x="703" y="187" fill="#cbd5e1" font-size="9.5" font-family="Consolas" text-anchor="middle">h_cdn_a</text>
+          <text x="703" y="204" fill="#ef4444" font-size="9.5" font-family="Consolas" text-anchor="middle">h_decoy</text>
         </svg>
       </div>
 
