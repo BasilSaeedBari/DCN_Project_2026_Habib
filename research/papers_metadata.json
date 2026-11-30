@@ -1,0 +1,1391 @@
+{
+  "generated_at": "2026-11-30T17:38:28Z",
+  "total_papers": 61,
+  "year_range": [
+    2020,
+    2026
+  ],
+  "domains": {
+    "DDoS Detection & Protection": 7,
+    "Traffic Engineering": 7,
+    "QoS Management": 7,
+    "Load Balancing": 6,
+    "Network Monitoring & Telemetry": 7,
+    "Anomaly Detection": 7,
+    "Bandwidth Management": 7,
+    "Access Control & Security": 6,
+    "Intent-Based Networking": 7
+  },
+  "papers": [
+    {
+      "arxiv_id": "2303.06513v1",
+      "base_id": "2303.06513",
+      "title": "Detection of DDoS Attacks in Software Defined Networking Using Machine Learning Models",
+      "authors": [
+        "Ahmad Hamarshe",
+        "Huthaifa I. Ashqar",
+        "Mohammad Hamarsheh"
+      ],
+      "published": "2023-03-11T22:56:36Z",
+      "year": 2023,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.LG",
+        "cs.CR"
+      ],
+      "abstract": "The concept of Software Defined Networking (SDN) represents a modern approach to networking that separates the control plane from the data plane through network abstraction, resulting in a flexible, programmable and dynamic architecture compared to traditional networks. The separation of control and data planes has led to a high degree of network resilience, but has also given rise to new security risks, including the threat of distributed denial-of-service (DDoS) attacks, which pose a new challenge in the SDN environment. In this paper, the effectiveness of using machine learning algorithms to detect distributed denial-of-service (DDoS) attacks in software-defined networking (SDN) environments is investigated. Four algorithms, including Random Forest, Decision Tree, Support Vector Machine, and XGBoost, were tested on the CICDDoS2019 dataset, with the timestamp feature dropped among others. Performance was assessed by measures of accuracy, recall, accuracy, and F1 score, with the Random Forest algorithm having the highest accuracy, at 68.9%. The results indicate that ML-based detection is a more accurate and effective method for identifying DDoS attacks in SDN, despite the computational requirements of non-parametric algorithms.",
+      "abs_url": "https://arxiv.org/abs/2303.06513v1",
+      "pdf_url": "https://arxiv.org/pdf/2303.06513v1.pdf",
+      "local_pdf": "research/papers/01_2023_2303.06513.pdf",
+      "pdf_size_bytes": 1178085
+    },
+    {
+      "arxiv_id": "2609.05701v1",
+      "base_id": "2609.05701",
+      "title": "XAI-SDN: An Explainable Entropy-Guided Machine Learning Framework for Real-Time DDoS Detection in Software Defined Networks",
+      "authors": [
+        "Adeel Ahmad",
+        "Ali Akarma",
+        "Ahmad Ali",
+        "Hammad Muneer",
+        "Toqeer Ali Syed"
+      ],
+      "published": "2026-09-04T20:14:19Z",
+      "year": 2026,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.NI"
+      ],
+      "abstract": "One of the biggest risks faced by Software Defined Networks (SDN) is the Distributed Denial of Service (DDoS) attack in which a compromised controller can make an entire network unusable. To address these challenges, we suggest an entropy-guided machine learning framework, called XAI-SDN, for real-time DDoS detection in SDN environments which is lightweight and explainable. The framework extends the flow features extracted by CICFlowMeter with eight Shannon entropy metrics obtained by an $\\mathcal{O}(1)$ rolling algorithm and uses a Random Forest classifier with SHAP TreeExplainer for providing transparency at the prediction level. On a fixed temporal split, XAI-SDN achieves an accuracy of 99.9987\\%, a macro F1-score of 99.9621\\%, and an AUC-ROC of 1.0000 on the full 3.59 million flows of the CIC-DDoS2019 SYN benchmark. The pipeline sustains 0.0165~ms per flow (60{,}606 flows/s) without the use of SHAP and 0.5122~ms per flow (1{,}953 flows/s) with full support of SHAP under the 99.14\\% prevalence of DDoS traffic, which is a step towards achieving a balance between the detection performance and operational transparency in next-generation SDN security.",
+      "abs_url": "https://arxiv.org/abs/2609.05701v1",
+      "pdf_url": "https://arxiv.org/pdf/2609.05701v1.pdf",
+      "local_pdf": "research/papers/02_2026_2609.05701.pdf",
+      "pdf_size_bytes": 749801
+    },
+    {
+      "arxiv_id": "2003.06834v2",
+      "base_id": "2003.06834",
+      "title": "SOM-based DDoS Defense Mechanism using SDN for the Internet of Things",
+      "authors": [
+        "Yunfei Meng",
+        "Zhiqiu Huang",
+        "Senzhang Wang",
+        "Guohua Shen",
+        "Changbo Ke"
+      ],
+      "published": "2020-03-15T14:13:17Z",
+      "year": 2020,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.NI",
+        "cs.NE"
+      ],
+      "abstract": "To effectively tackle the security threats towards the Internet of things, we propose a SOM-based DDoS defense mechanism using software-defined networking (SDN) in this paper. The main idea of the mechanism is to deploy a SDN-based gateway to protect the device services in the Internet of things. The gateway provides DDoS defense mechanism based on SOM neural network. By means of SOM-based DDoS defense mechanism, the gateway can effectively identify the malicious sensing devices in the IoT, and automatically block those malicious devices after detecting them, so that it can effectively enforce the security and robustness of the system when it is under DDoS attacks. In order to validate the feasibility and effectiveness of the mechanism, we leverage POX controller and Mininet emulator to implement an experimental system, and further implement the aforementioned security enforcement mechanisms with Python. The final experimental results illustrate that the mechanism is truly effective under the different test scenarios.",
+      "abs_url": "https://arxiv.org/abs/2003.06834v2",
+      "pdf_url": "https://arxiv.org/pdf/2003.06834v2.pdf",
+      "local_pdf": "research/papers/03_2020_2003.06834.pdf",
+      "pdf_size_bytes": 2078934
+    },
+    {
+      "arxiv_id": "2511.00460v1",
+      "base_id": "2511.00460",
+      "title": "Proactive DDoS Detection and Mitigation in Decentralized Software-Defined Networking via Port-Level Monitoring and Zero-Training Large Language Models",
+      "authors": [
+        "Mohammed N. Swileh",
+        "Shengli Zhang"
+      ],
+      "published": "2025-11-01T08:57:29Z",
+      "year": 2025,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "abstract": "Centralized Software-Defined Networking (cSDN) offers flexible and programmable control of networks but suffers from scalability and reliability issues due to its reliance on centralized controllers. Decentralized SDN (dSDN) alleviates these concerns by distributing control across multiple local controllers, yet this architecture remains highly vulnerable to Distributed Denial-of-Service (DDoS) attacks. In this paper, we propose a novel detection and mitigation framework tailored for dSDN environments. The framework leverages lightweight port-level statistics combined with prompt engineering and in-context learning, enabling the DeepSeek-v3 Large Language Model (LLM) to classify traffic as benign or malicious without requiring fine-tuning or retraining. Once an anomaly is detected, mitigation is enforced directly at the attacker's port, ensuring that malicious traffic is blocked at their origin while normal traffic remains unaffected. An automatic recovery mechanism restores normal operation after the attack inactivity, ensuring both security and availability. Experimental evaluation under diverse DDoS attack scenarios demonstrates that the proposed approach achieves near-perfect detection, with 99.99% accuracy, 99.97% precision, 100% recall, 99.98% F1-score, and an AUC of 1.0. These results highlight the effectiveness of combining distributed monitoring with zero-training LLM inference, providing a proactive and scalable defense mechanism for securing dSDN infrastructures against DDoS threats.",
+      "abs_url": "https://arxiv.org/abs/2511.00460v1",
+      "pdf_url": "https://arxiv.org/pdf/2511.00460v1.pdf",
+      "local_pdf": "research/papers/04_2025_2511.00460.pdf",
+      "pdf_size_bytes": 2093502
+    },
+    {
+      "arxiv_id": "2605.26307v1",
+      "base_id": "2605.26307",
+      "title": "Intelligent Detection and Mitigation of Carpet-Bombing DDoS Attacks in SDN Using Retrieval-Augmented Generation and Large Language Models",
+      "authors": [
+        "Mohammed N. Swileh",
+        "Shengli Zhang",
+        "Kai Lei"
+      ],
+      "published": "2026-05-25T19:58:45Z",
+      "year": 2026,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.NI"
+      ],
+      "abstract": "Software-Defined Networking (SDN) provides flexible and programmable network management; however, its centralized control architecture remains highly vulnerable to Distributed Denial-of-Service (DDoS) attacks, particularly Carpet-Bombing DDoS attacks that distribute malicious traffic across multiple targets to evade conventional detection mechanisms. In this paper, a Retrieval-Augmented Generation (RAG)-based framework is proposed for real-time detection and mitigation of Carpet-Bombing DDoS attacks in SDN environments. The proposed framework combines interface-level traffic features representation, semantic embedding generation, FAISS-based similarity retrieval, and Large Language Model (LLM)-driven contextual inference to classify traffic behavior without requiring conventional supervised model training or retraining. To evaluate the effectiveness of the proposed framework, extensive experiments were conducted under multiple Carpet-Bombing DDoS attack scenarios with different attack intensities. In addition, two traffic representation strategies, namely structured JSON-based representation and natural language-based representation (NLR), were investigated using multiple state-of-the-art LLMs. The experimental results demonstrate that the proposed framework achieved highly accurate and stable attack detection performance, while the framework configuration utilizing the Gemma-4-31B-IT model achieved the strongest overall detection results. Furthermore, real-time experiments confirmed the capability of the proposed framework to rapidly detect and mitigate Carpet-Bombing DDoS attacks while maintaining stable SDN network operation. The obtained results highlight the effectiveness of integrating RAG mechanisms with LLM for intelligent and adaptive SDN security analysis.",
+      "abs_url": "https://arxiv.org/abs/2605.26307v1",
+      "pdf_url": "https://arxiv.org/pdf/2605.26307v1.pdf",
+      "local_pdf": "research/papers/05_2026_2605.26307.pdf",
+      "pdf_size_bytes": 2809956
+    },
+    {
+      "arxiv_id": "2505.13493v1",
+      "base_id": "2505.13493",
+      "title": "Optimizing DDoS Detection in SDNs Through Machine Learning Models",
+      "authors": [
+        "Md. Ehsanul Haque",
+        "Amran Hossain",
+        "Md. Shafiqul Alam",
+        "Ahsan Habib Siam",
+        "Sayed Md Fazle Rabbi",
+        "Md. Muntasir Rahman"
+      ],
+      "published": "2025-05-14T21:42:03Z",
+      "year": 2025,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "The emergence of Software-Defined Networking (SDN) has changed the network structure by separating the control plane from the data plane. However, this innovation has also increased susceptibility to DDoS attacks. Existing detection techniques are often ineffective due to data imbalance and accuracy issues; thus, a considerable research gap exists regarding DDoS detection methods suitable for SDN contexts. This research attempts to detect DDoS attacks more effectively using machine learning algorithms: RF, SVC, KNN, MLP, and XGB. For this purpose, both balanced and imbalanced datasets have been used to measure the performance of the models in terms of accuracy and AUC. Based on the analysis, we can say that RF and XGB had the perfect score, 1.0000, in the accuracy and AUC, but since XGB ended with the lowest Brier Score which indicates the highest reliability. MLP achieved an accuracy of 99.93%, SVC an accuracy of 97.65% and KNN an accuracy of 97.87%, which was the next best performers after RF and XGB. These results are consistent with the validity of SDNs as a platform for RF and XGB techniques in detecting DDoS attacks and highlights the importance of balanced datasets for improving detection against generative cyber attacks that are continually evolving.",
+      "abs_url": "https://arxiv.org/abs/2505.13493v1",
+      "pdf_url": "https://arxiv.org/pdf/2505.13493v1.pdf",
+      "local_pdf": "research/papers/06_2025_2505.13493.pdf",
+      "pdf_size_bytes": 558748
+    },
+    {
+      "arxiv_id": "2104.07332v1",
+      "base_id": "2104.07332",
+      "title": "SDN-Based Intrusion Detection System for Early Detection and Mitigation of DDoS Attacks",
+      "authors": [
+        "Pedro Manso",
+        "Jose Moura",
+        "Carlos Serrao"
+      ],
+      "published": "2021-04-15T09:40:59Z",
+      "year": 2021,
+      "domain": "DDoS Detection & Protection",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "The current paper addresses relevant network security vulnerabilities introduced by network devices within the emerging paradigm of Internet of Things (IoT) as well as the urgent need to mitigate the negative effects of some types of Distributed Denial of Service (DDoS) attacks that try to explore those security weaknesses. We design and implement a Software-Defined Intrusion Detection System (IDS) that reactively impairs the attacks at its origin, ensuring the normal operation of the network infrastructure. Our proposal includes an IDS that automatically detects several DDoS attacks, and then as an attack is detected, it notifies a Software Defined Networking (SDN) controller. The current proposal also downloads some convenient traffic forwarding decisions from the SDN controller to network devices. The evaluation results suggest that our proposal timely detects several types of cyber-attacks based on DDoS, mitigates their negative impacts on the network performance, and ensures the correct data delivery of normal traffic. Our work sheds light on the programming relevance over an abstracted view of the network infrastructure to timely detect a Botnet exploitation, mitigate malicious traffic at its source, and protect benign traffic.",
+      "abs_url": "https://arxiv.org/abs/2104.07332v1",
+      "pdf_url": "https://arxiv.org/pdf/2104.07332v1.pdf",
+      "local_pdf": "research/papers/07_2021_2104.07332.pdf",
+      "pdf_size_bytes": 1323909
+    },
+    {
+      "arxiv_id": "2004.11986v1",
+      "base_id": "2004.11986",
+      "title": "CFR-RL: Traffic Engineering with Reinforcement Learning in SDN",
+      "authors": [
+        "Junjie Zhang",
+        "Minghao Ye",
+        "Zehua Guo",
+        "Chen-Yu Yen",
+        "H. Jonathan Chao"
+      ],
+      "published": "2020-04-24T20:46:54Z",
+      "year": 2020,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI",
+        "cs.LG"
+      ],
+      "abstract": "Traditional Traffic Engineering (TE) solutions can achieve the optimal or near-optimal performance by rerouting as many flows as possible. However, they do not usually consider the negative impact, such as packet out of order, when frequently rerouting flows in the network. To mitigate the impact of network disturbance, one promising TE solution is forwarding the majority of traffic flows using Equal-Cost Multi-Path (ECMP) and selectively rerouting a few critical flows using Software-Defined Networking (SDN) to balance link utilization of the network. However, critical flow rerouting is not trivial because the solution space for critical flow selection is enormous. Moreover, it is impossible to design a heuristic algorithm for this problem based on fixed and simple rules, since rule-based heuristics are unable to adapt to the changes of the traffic matrix and network dynamics. In this paper, we propose CFR-RL (Critical Flow Rerouting-Reinforcement Learning), a Reinforcement Learning-based scheme that learns a policy to select critical flows for each given traffic matrix automatically. CFR-RL then reroutes these selected critical flows to balance link utilization of the network by formulating and solving a simple Linear Programming (LP) problem. Extensive evaluations show that CFR-RL achieves near-optimal performance by rerouting only 10%-21.3% of total traffic.",
+      "abs_url": "https://arxiv.org/abs/2004.11986v1",
+      "pdf_url": "https://arxiv.org/pdf/2004.11986v1.pdf",
+      "local_pdf": "research/papers/08_2020_2004.11986.pdf",
+      "pdf_size_bytes": 1240988
+    },
+    {
+      "arxiv_id": "2403.15975v1",
+      "base_id": "2403.15975",
+      "title": "Prioritized Multi-Tenant Traffic Engineering for Dynamic QoS Provisioning in Autonomous SDN-OpenFlow Edge Networks",
+      "authors": [
+        "Mohammad Sajid Shahriar",
+        "Faisal Ahmed",
+        "Genshe Chen",
+        "Khanh D. Pham",
+        "Suresh Subramaniam",
+        "Motoharu Matsuura",
+        "Hiroshi Hasegawa",
+        "Shih-Chun Lin"
+      ],
+      "published": "2024-03-24T01:14:35Z",
+      "year": 2024,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "This letter indicates the critical need for prioritized multi-tenant quality-of-service (QoS) management by emerging mobile edge systems, particularly for high-throughput beyond fifth-generation networks. Existing traffic engineering tools utilize complex functions baked into closed, proprietary infrastructures, largely limiting design flexibility, scalability, and adaptiveness. Hence, this study introduces a software-defined networking (SDN)-based dynamic QoS provisioning scheme that prioritizes multi-tenant network traffic while focusing on the base station-edge cloud scenario. The designed scheme first separates control and data planes and enables traffic management automation using SDN programmability. It then implements dynamic QoS management via the SDN-OpenFlow protocol, which ensures ample bandwidth for multiple priority flows and efficiently manages the remaining bandwidth for non-priority traffic. Empirical experiments are conducted with a Mininet network emulator and an OpenDayLight controller. Performance evaluation validates the proposed scheme's effectiveness in meeting multi-tenant QoS criteria, offering a robust solution for traffic prioritization in SDN-based edge networks.",
+      "abs_url": "https://arxiv.org/abs/2403.15975v1",
+      "pdf_url": "https://arxiv.org/pdf/2403.15975v1.pdf",
+      "local_pdf": "research/papers/09_2024_2403.15975.pdf",
+      "pdf_size_bytes": 1501286
+    },
+    {
+      "arxiv_id": "2101.06311v1",
+      "base_id": "2101.06311",
+      "title": "Boosting performance for software defined networks from traffic engineering perspective",
+      "authors": [
+        "Mohammed I. Salman",
+        "Bin Wang"
+      ],
+      "published": "2021-01-15T22:04:05Z",
+      "year": 2021,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Paths selection algorithms and rate adaptation objective functions are usually studied separately. In contrast, this paper evaluates some traffic engineering (TE) systems for software defined networking obtained by combining path selection techniques with average delay and load balancing, the two most popular TE objective functions. Based on TE simulation results, the best TE system suitable for software defined networks is a system where the paths are calculated using an oblivious routing model and its adaptation rate calculated using an average delay objective function. Thus, we propose the RACKE+AD system combining path sets computed using Racke's oblivious routing and traffic splitting objective function using average delay. This model outperforms current state-of-the-art models, maximizes throughput, achieves better network resource utilization, and minimizes delay. The proposed system outperformed SMORE and SWAN by 4.2% and 9.6% respectively, achieving 27% better utilization and delivering 34% more traffic with 50% less latency compared with both systems on a GEANT network.",
+      "abs_url": "https://arxiv.org/abs/2101.06311v1",
+      "pdf_url": "https://arxiv.org/pdf/2101.06311v1.pdf",
+      "local_pdf": "research/papers/10_2021_2101.06311.pdf",
+      "pdf_size_bytes": 722861
+    },
+    {
+      "arxiv_id": "2504.21181v1",
+      "base_id": "2504.21181",
+      "title": "Green Satellite Networks Using Segment Routing and Software-Defined Networking",
+      "authors": [
+        "Jintao Liang",
+        "Pablo G. Madoery",
+        "Chung-Horng Lung",
+        "Halim Yanikomeroglu",
+        "Gunes Karabulut Kurt"
+      ],
+      "published": "2025-04-29T21:23:19Z",
+      "year": 2025,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI",
+        "eess.SP",
+        "eess.SY"
+      ],
+      "abstract": "This paper presents a comprehensive evaluation of network performance in software defined networking (SDN)-based low Earth orbit (LEO) satellite networks, focusing on the Telesat Lightspeed constellation. We propose a green traffic engineering (TE) approach leveraging segment routing IPv6 (SRv6) to enhance energy efficiency. Through simulations, we analyze the impact of SRv6, multi-protocol label switching (MPLS), IPv4, and IPv6 with open shortest path first (OSPF) on key network performance metrics, including peak and average CPU usage, memory consumption, packet delivery rate (PDR), and packet overhead under varying traffic loads. Results show that the proposed green TE approach using SRv6 achieves notable energy efficiency, maintaining lower CPU usage and high PDR compared to traditional protocols. While SRv6 and MPLS introduce slightly higher memory usage and overhead due to their advanced configurations, these trade-offs remain manageable. Our findings highlight SRv6 with green TE as a promising solution for optimizing energy efficiency in LEO satellite networks, contributing to the development of more sustainable and efficient satellite communications.",
+      "abs_url": "https://arxiv.org/abs/2504.21181v1",
+      "pdf_url": "https://arxiv.org/pdf/2504.21181v1.pdf",
+      "local_pdf": "research/papers/11_2025_2504.21181.pdf",
+      "pdf_size_bytes": 13590567
+    },
+    {
+      "arxiv_id": "2004.06368v1",
+      "base_id": "2004.06368",
+      "title": "Managing Industrial Communication Delays with Software-Defined Networking",
+      "authors": [
+        "Rutvij H. Jhaveri",
+        "Rui Tan",
+        "Arvind Easwaran",
+        "Sagar V. Ramani"
+      ],
+      "published": "2020-04-14T09:06:14Z",
+      "year": 2020,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI",
+        "cs.RO"
+      ],
+      "abstract": "Recent technological advances have fostered the development of complex industrial cyber-physical systems which demand real-time communication with delay guarantees. The consequences of delay requirement violation in such systems may become increasingly severe. In this paper, we propose a contract-based fault-resilient methodology which aims at managing the communication delays of real-time flows in industries. With this objective, we present a light-weight mechanism to estimate end-to-end delay in the network in which the clocks of the switches are not synchronized. The mechanism aims at providing high level of accuracy with lower communication overhead. We then propose a contract-based framework using software-defined networking where the components are associated with delay contracts and a resilience manager. The proposed resilience management framework contains: (1) contracts which state guarantees about components behaviors, (2) observers which are responsible to detect contract failure (fault), (3) monitors to detect events such as run-time changes in the delay requirements and link failure, (4) control logic to take suitable decisions based on the type of the fault, (5) resilience manager to decide response strategies containing the best course of action as per the control logic decision. Finally, we present a delay-aware path finding algorithm which is used to route/reroute the real-time flows to provide resiliency in the case of faults and, to adapt to the changes in the network state. Performance of the proposed framework is evaluated with the Ryu SDN controller and Mininet network emulator.",
+      "abs_url": "https://arxiv.org/abs/2004.06368v1",
+      "pdf_url": "https://arxiv.org/pdf/2004.06368v1.pdf",
+      "local_pdf": "research/papers/12_2020_2004.06368.pdf",
+      "pdf_size_bytes": 1314106
+    },
+    {
+      "arxiv_id": "2307.15922v1",
+      "base_id": "2307.15922",
+      "title": "Distributed Traffic Engineering in Hybrid Software Defined Networks: A Multi-agent Reinforcement Learning Framework",
+      "authors": [
+        "Yingya Guo",
+        "Qi Tang",
+        "Yulong Ma",
+        "Han Tian",
+        "Kai Chen"
+      ],
+      "published": "2023-07-29T07:39:55Z",
+      "year": 2023,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Traffic Engineering (TE) is an efficient technique to balance network flows and thus improves the performance of a hybrid Software Defined Network (SDN). Previous TE solutions mainly leverage heuristic algorithms to centrally optimize link weight setting or traffic splitting ratios under the static traffic demand. Note that as the network scale becomes larger and network management gains more complexity, it is notably that the centralized TE methods suffer from a high computation overhead and a long reaction time to optimize routing of flows when the network traffic demand dynamically fluctuates or network failures happen. To enable adaptive and efficient routing in TE, we propose a Multi-agent Reinforcement Learning method CMRL that divides the routing optimization of a large network into multiple small-scale routing decisionmaking problems. To coordinate the multiple agents for achieving a global optimization goal, we construct an interactive environment for training the routing agents that own partial link utilization observations. To optimize credit assignment of multi-agent, we introduce the difference reward assignment mechanism for encouraging agents to take better action. Extensive simulations conducted on the real traffic traces demonstrate the superiority of CMRL in improving TE performance, especially when traffic demands change or network failures happen.",
+      "abs_url": "https://arxiv.org/abs/2307.15922v1",
+      "pdf_url": "https://arxiv.org/pdf/2307.15922v1.pdf",
+      "local_pdf": "research/papers/13_2023_2307.15922.pdf",
+      "pdf_size_bytes": 2389145
+    },
+    {
+      "arxiv_id": "2411.08626v2",
+      "base_id": "2411.08626",
+      "title": "Learning-Guided Fuzzing for Testing Stateful SDN Controllers",
+      "authors": [
+        "Raphaël Ollando",
+        "Seung Yeob Shin",
+        "Lionel C. Briand"
+      ],
+      "published": "2024-11-13T14:10:16Z",
+      "year": 2024,
+      "domain": "Traffic Engineering",
+      "categories": [
+        "cs.SE"
+      ],
+      "abstract": "Controllers for software-defined networks (SDNs) are centralised software components that enable advanced network functionalities, such as dynamic traffic engineering and network virtualisation. However, these functionalities increase the complexity of SDN controllers, making thorough testing crucial. SDN controllers are stateful, interacting with multiple network devices through sequences of control messages. Identifying stateful failures in an SDN controller is challenging due to the infinite possible sequences of control messages, which result in an unbounded number of stateful interactions between the controller and network devices. In this article, we propose SeqFuzzSDN, a learning-guided fuzzing method for testing stateful SDN controllers. SeqFuzzSDN aims to (1) efficiently explore the state space of the SDN controller under test, (2) generate effective and diverse tests (i.e., control message sequences) to uncover failures, and (3) infer accurate failure-inducing models that characterise the message sequences leading to failures. In addition, we compare SeqFuzzSDN with three extensions of state-of-the-art (SOTA) methods for fuzzing SDNs. Our findings show that, compared to the extended SOTA methods, SeqFuzzSDN (1) generates more diverse message sequences that lead to failures within the same time budget, and (2) produces more accurate failure-inducing models, significantly outperforming the other extended SOTA methods in terms of sensitivity.",
+      "abs_url": "https://arxiv.org/abs/2411.08626v2",
+      "pdf_url": "https://arxiv.org/pdf/2411.08626v2.pdf",
+      "local_pdf": "research/papers/14_2024_2411.08626.pdf",
+      "pdf_size_bytes": 1715317
+    },
+    {
+      "arxiv_id": "2509.16485v1",
+      "base_id": "2509.16485",
+      "title": "Spatial Encoding of Flow Spaces for Intelligent SDN Applications",
+      "authors": [
+        "Abdur Rouf",
+        "Murat Yuksel"
+      ],
+      "published": "2025-09-20T00:56:19Z",
+      "year": 2025,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Efficient encoding of network flow spaces while preserving spatial locality is essential for intelligent Software-Defined Networking (SDN) applications, particularly those employing reinforcement learning (RL) methods in a reactive manner. In this work, we introduce a spatially aware Bloom Filter-based approach to encode IP flow pairs, leveraging their inherent geographical locality. Through controlled experiments using IoT traffic data, we demonstrate that Bloom Filters effectively preserve spatial relationships among flows. Our findings show that Bloom Filters degrade gracefully, maintaining predictable spatial correlations critical for RL state representation. We integrate this encoding into a DQN-based eviction strategy for reactive SDN forwarding. Experiments show that Bloom Filter-encoded, spatially aware flow representation enables up to 7% and 8% reduction in normalized miss rate over LRU and LFU, respectively, across 10 hours of traffic, demonstrating potential for low-latency applications. This experiment justifies the usefulness of preserving spatial correlation by encoding the flow space into a manageable size, opening a novel research direction for RL-based SDN applications.",
+      "abs_url": "https://arxiv.org/abs/2509.16485v1",
+      "pdf_url": "https://arxiv.org/pdf/2509.16485v1.pdf",
+      "local_pdf": "research/papers/15_2025_2509.16485.pdf",
+      "pdf_size_bytes": 728503
+    },
+    {
+      "arxiv_id": "2511.05156v1",
+      "base_id": "2511.05156",
+      "title": "SmartSecChain-SDN: A Blockchain-Integrated Intelligent Framework for Secure and Efficient Software-Defined Networks",
+      "authors": [
+        "Azhar Hussain Mozumder",
+        "M. John Basha",
+        "Chayapathi A. R"
+      ],
+      "published": "2025-11-07T11:22:04Z",
+      "year": 2025,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "With more and more existing networks being transformed to Software-Defined Networking (SDN), they need to be more secure and demand smarter ways of traffic control. This work, SmartSecChain-SDN, is a platform that combines machine learning based intrusion detection, blockchain-based storage of logs, and application-awareness-based priority in SDN networks. To detect network intrusions in a real-time, precision and low-false positives setup, the framework utilizes the application of advanced machine learning algorithms, namely Random Forest, XGBoost, CatBoost, and CNN-BiLSTM. SmartSecChain-SDN is based on the Hyperledger Fabric, which is a permissioned blockchain technology, to provide secure, scalable, and privacy-preserving storage and, thus, guarantee that the Intrusion Detection System (IDS) records cannot be altered and can be analyzed comprehensively. The system also has Quality of Service (QoS) rules and traffic shaping based on applications, which enables prioritization of critical services, such as VoIP, video conferencing, and business applications, as well as de-prioritization of non-essential traffic, such as downloads and updates. Mininet can simulate real-time SDN scenarios because it is used to prototype whole architectures. It is also compatible with controllers OpenDaylight and Ryu. It has tested the framework using the InSDN dataset and proved that it can identify different kinds of cyberattacks and handle bandwidth allocation efficiently under circumstances of resource constraints. SmartSecChain-SDN comprehensively addresses SDN system protection, securing and enhancing. The proposed study offers an innovative, extensible way to improve cybersecurity, regulatory compliance, and the administration of next-generation programmable networks.",
+      "abs_url": "https://arxiv.org/abs/2511.05156v1",
+      "pdf_url": "https://arxiv.org/pdf/2511.05156v1.pdf",
+      "local_pdf": "research/papers/16_2025_2511.05156.pdf",
+      "pdf_size_bytes": 981592
+    },
+    {
+      "arxiv_id": "2004.04466v1",
+      "base_id": "2004.04466",
+      "title": "Real-time QoS Routing Scheme in SDN-based Robotic Cyber-Physical Systems",
+      "authors": [
+        "Rutvij H. Jhaveri",
+        "Rui Tan",
+        "Sagar V. Ramani"
+      ],
+      "published": "2020-04-09T10:31:56Z",
+      "year": 2020,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI",
+        "cs.RO"
+      ],
+      "abstract": "Industrial cyber-physical systems (CPS) have gained enormous attention of manufacturers in recent years due to their automation and cost reduction capabilities in the fourth industrial revolution (Industry 4.0). Such an industrial network of connected cyber and physical components may consist of highly expensive components such as robots. In order to provide efficient communication in such a network, it is imperative to improve the Quality-of-Service (QoS). Software Defined Networking (SDN) has become a key technology in realizing QoS concepts in a dynamic fashion by allowing a centralized controller to program each flow with a unified interface. However, state-of-the-art solutions do not effectively use the centralized visibility of SDN to fulfill QoS requirements of such industrial networks. In this paper, we propose an SDN-based routing mechanism which attempts to improve QoS in robotic cyber-physical systems which have hard real-time requirements. We exploit the SDN capabilities to dynamically select paths based on current link parameters in order to improve the QoS in such delay-constrained networks. We verify the efficiency of the proposed approach on a realistic industrial OpenFlow topology. Our experiments reveal that the proposed approach significantly outperforms an existing delay-based routing mechanism in terms of average throughput, end-to-end delay and jitter. The proposed solution would prove to be significant for the industrial applications in robotic cyber-physical systems.",
+      "abs_url": "https://arxiv.org/abs/2004.04466v1",
+      "pdf_url": "https://arxiv.org/pdf/2004.04466v1.pdf",
+      "local_pdf": "research/papers/17_2020_2004.04466.pdf",
+      "pdf_size_bytes": 1014766
+    },
+    {
+      "arxiv_id": "2312.13662v1",
+      "base_id": "2312.13662",
+      "title": "DENIS-SDN: Software-Defined Network Slicing Solution for Dense and Ultra-Dense IoT Networks",
+      "authors": [
+        "Tryfon Theodorou",
+        "Lefteris Mamatas"
+      ],
+      "published": "2023-12-21T08:40:05Z",
+      "year": 2023,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Traditional Wireless Sensor Networks protocols used in Internet of Things Networks (IoTNs) today face challenges in high- and ultra-density network topology conditions. New networking paradigms like Software-Defined Networks (SDN) have emerged as an up-and-coming approach to address IoT application requirements through implementing global protocol strategies and network programmability. This paper proposes a divide-and-conquer solution that aims to improve the PDR in ultra-dense IoT (UDIoT) network environments using network slicing. As such, we develop and evaluate DENIS-SDN, an open-source SDN solution for UDIoT Network environments consisting of a modular SDN controller and an OpenFlow-like data-plane protocol. DENIS-SDN utilizes our Network Density Control mechanism based on operational specification requirements, which address the challenges UDIoT network deployments pose, including interference, congestion, resource management, control, and quality of service (QoS) performance issues. To achieve this, it divides dense IoT networks into either logically sliced sub-networks separating nodes using routing rules or physically sliced sub-networks separating nodes into different radio channels. We provide evaluation results over realistic scenarios demonstrating improved PDR performance up to 4.8% for logically and up to 11.6% for physically sliced network scenarios.",
+      "abs_url": "https://arxiv.org/abs/2312.13662v1",
+      "pdf_url": "https://arxiv.org/pdf/2312.13662v1.pdf",
+      "local_pdf": "research/papers/18_2023_2312.13662.pdf",
+      "pdf_size_bytes": 3812235
+    },
+    {
+      "arxiv_id": "2609.35585v1",
+      "base_id": "2609.35585",
+      "title": "Resource versus Responsiveness: Benchmarking SDN Controller Runtimes for a Moving-Target-Defense Control Plane at Scale",
+      "authors": [
+        "Souhail Chakkour",
+        "Umesh Biswas",
+        "Charan Gudla"
+      ],
+      "published": "2026-09-28T16:38:30Z",
+      "year": 2026,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Network Moving Target Defense (MTD) built on Software-Defined Networking (SDN) continuously rotates host-facing addresses to invalidate an attacker's reconnaissance. Each rotation creates a burst of control-plane mutations, while new connections may simultaneously require reactive flow installation. Yet SDN controller runtime is usually treated as an implementation detail in the MTD literature. We show that it materially affects performance. We port the same Continuity-Preserving Address Mutation (CPAM) logic to three widely used controllers: Ryu (single-threaded cooperative Python), OpenDaylight, and ONOS (both multi-threaded JVM), and evaluate them on an identical 500-host campus fabric using an RFC 8456-aligned methodology with ten runs per controller. All three provide near-zero loss, sub-millisecond jitter, and preserve established sessions, but their control-plane behavior differs sharply. OpenDaylight and ONOS keep reactive latency low and stable, whereas Ryu serializes reactive flow installation behind periodic rotation work, increasing reactive RTT by about 100x and causing a small number of setup-time failures. Ryu uses far less memory, while ONOS achieves OpenDaylight-class reactive latency with the lowest CPU utilization of the three and a smaller live heap than OpenDaylight. These results expose distinct resource-versus-responsiveness operating points and show that controller selection should be treated as a first-class design decision in SDN-based MTD.",
+      "abs_url": "https://arxiv.org/abs/2609.35585v1",
+      "pdf_url": "https://arxiv.org/pdf/2609.35585v1.pdf",
+      "local_pdf": "research/papers/19_2026_2609.35585.pdf",
+      "pdf_size_bytes": 2135623
+    },
+    {
+      "arxiv_id": "2609.14805v1",
+      "base_id": "2609.14805",
+      "title": "Rethinking Software-Defined Networking Link Discovery with Dynamic Randomization",
+      "authors": [
+        "Mingming Chen",
+        "Teryl Taylor",
+        "Frederico Araujo",
+        "Benjamin E. Ujcich",
+        "Thomas La Porta",
+        "Trent Jaeger"
+      ],
+      "published": "2026-09-13T21:34:50Z",
+      "year": 2026,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI",
+        "cs.CR"
+      ],
+      "abstract": "Software-defined networking (SDN) separates the control and data planes, enabling programmable, centralized network management. A core SDN service is topology discovery --- a periodic process that identifies network links. However, our analysis of five open-source SDN controllers and ten discovery protocols shows that all remain vulnerable to at least one form of link-fabrication attack. The common root cause is their reliance on traditional Link Layer Discovery Protocol (LLDP) packets, whose static identifiers expose their discovery purpose and attract adversaries to exploit them. We propose ChameleonDisc, a dynamic link-discovery protocol that simultaneously prevents and detects topology-poisoning attacks by eliminating this root cause. Our key insight is that an SDN controller can infer topology without embedding meaningful information in discovery packets. ChameleonDisc removes targetable static LLDP signatures and employs a moving-target defense that combines decoy, obfuscation, and camouflage techniques instantiated dynamically at runtime to prevent topology poisoning and detect manipulation. We implement ChameleonDisc on OpenDaylight and demonstrate effectiveness against all identifier-based topology-poisoning attacks. On a 252-link topology, median convergence is 1.37--4.53\\,s for legitimate link changes and 4.06\\,s for malicious relay detection, with 13.0 percentage points of additional mean CPU and negligible retained-heap difference. Across topologies up to 816 links, ChameleonDisc provides a tunable security--performance trade-off; expanding discovery intervals reduces CPU and mapping state at the cost of increased attack-detection latency.",
+      "abs_url": "https://arxiv.org/abs/2609.14805v1",
+      "pdf_url": "https://arxiv.org/pdf/2609.14805v1.pdf",
+      "local_pdf": "research/papers/20_2026_2609.14805.pdf",
+      "pdf_size_bytes": 3436572
+    },
+    {
+      "arxiv_id": "2106.07778v1",
+      "base_id": "2106.07778",
+      "title": "fybrrLink: Efficient QoS-aware Routing in SDN enabled Next-Gen Satellite Networks",
+      "authors": [
+        "Prashant Kumar",
+        "Saksham Bhushan",
+        "Debajyoti Halder",
+        "Anand M. Baswade"
+      ],
+      "published": "2021-06-14T22:21:08Z",
+      "year": 2021,
+      "domain": "QoS Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Providing high-speed Internet service using satellite network has attracted researchers from both academia and industry mainly due to the characteristics of Low Earth Orbit (LEO) satellite networks such as global coverage, scalability, and lower transmission delay. With the recent advancements in the Software-Defined Network (SDN), implementation of SDN in Non-Terrestrial Networks (NTN) can help to achieve the set goals for 5G and beyond networks. Since satellite networks have a distinct architecture, some of the traditional protocols no longer remain useful. Therefore, to satisfy the diverse Quality of Service (QoS) requirements for a variety of applications, we propose a novel and centralized QoS-aware routing algorithm, called fybrrLink in which the global view of the network in SDN is utilized. We implement a modified Bresenham's algorithm and Dijkstra's algorithm to find the optimal path in a significantly reduced computation time. Also, taking advantage of the deterministic satellite constellation, we propose a flow rule transfer algorithm and a topology monitoring algorithm. Further, fybrrLink is evaluated with multiple NS3 simulations, and results confirm its supremacy over other state-of-the-art algorithms.",
+      "abs_url": "https://arxiv.org/abs/2106.07778v1",
+      "pdf_url": "https://arxiv.org/pdf/2106.07778v1.pdf",
+      "local_pdf": "research/papers/21_2021_2106.07778.pdf",
+      "pdf_size_bytes": 1810212
+    },
+    {
+      "arxiv_id": "2308.02149v1",
+      "base_id": "2308.02149",
+      "title": "Artificial intelligence based load balancing in SDN: A comprehensive survey",
+      "authors": [
+        "Ahmed Hazim Alhilali",
+        "Ahmadreza Montazerolghaem"
+      ],
+      "published": "2023-08-04T06:13:34Z",
+      "year": 2023,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "In the future, it is anticipated that software-defined networking (SDN) will become the preferred platform for deploying diverse networks. Compared to traditional networks, SDN separates the control and data planes for efficient domain-wide traffic routing and management. The controllers in the control plane are responsible for programming data plane forwarding devices, while the top layer, the application plane, enforces policies and programs the network. The different levels of the SDN use interfaces for communication. However, SDN faces challenges with traffic distribution, such as load imbalance, which can negatively affect the network performance. Consequently, developers have developed various SDN load-balancing solutions to enhance SDN effectiveness. In addition, researchers are considering the potential of implementing some artificial intelligence (AI) approaches into SDN to improve network resource usage and overall performance due to the fast growth of the AI field. This survey focuses on the following: Firstly, analyzing the SDN architecture and investigating the problem of load balancing in SDN. Secondly, categorizing AI-based load balancing methods and thoroughly assessing these mechanisms from various perspectives, such as the algorithm/technique employed, the tackled problem, and their strengths and weaknesses. Thirdly, summarizing the metrics utilized to measure the effectiveness of these techniques. Finally, identifying the trends and challenges of AI-based load balancing for future research.",
+      "abs_url": "https://arxiv.org/abs/2308.02149v1",
+      "pdf_url": "https://arxiv.org/pdf/2308.02149v1.pdf",
+      "local_pdf": "research/papers/22_2023_2308.02149.pdf",
+      "pdf_size_bytes": 3028783
+    },
+    {
+      "arxiv_id": "2410.16846v1",
+      "base_id": "2410.16846",
+      "title": "Safe Load Balancing in Software-Defined-Networking",
+      "authors": [
+        "Lam Dinh",
+        "Pham Tran Anh Quang",
+        "Jérémie Leguay"
+      ],
+      "published": "2024-10-22T09:34:22Z",
+      "year": 2024,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.NI",
+        "cs.LG"
+      ],
+      "abstract": "High performance, reliability and safety are crucial properties of any Software-Defined-Networking (SDN) system. Although the use of Deep Reinforcement Learning (DRL) algorithms has been widely studied to improve performance, their practical applications are still limited as they fail to ensure safe operations in exploration and decision-making. To fill this gap, we explore the design of a Control Barrier Function (CBF) on top of Deep Reinforcement Learning (DRL) algorithms for load-balancing. We show that our DRL-CBF approach is capable of meeting safety requirements during training and testing while achieving near-optimal performance in testing. We provide results using two simulators: a flow-based simulator, which is used for proof-of-concept and benchmarking, and a packet-based simulator that implements real protocols and scheduling. Thanks to the flow-based simulator, we compared the performance against the optimal policy, solving a Non Linear Programming (NLP) problem with the SCIP solver. Furthermore, we showed that pre-trained models in the flow-based simulator, which is faster, can be transferred to the packet simulator, which is slower but more accurate, with some fine-tuning. Overall, the results suggest that near-optimal Quality-of-Service (QoS) performance in terms of end-to-end delay can be achieved while safety requirements related to link capacity constraints are guaranteed. In the packet-based simulator, we also show that our DRL-CBF algorithms outperform non-RL baseline algorithms. When the models are fine-tuned over a few episodes, we achieved smoother QoS and safety in training, and similar performance in testing compared to the case where models have been trained from scratch.",
+      "abs_url": "https://arxiv.org/abs/2410.16846v1",
+      "pdf_url": "https://arxiv.org/pdf/2410.16846v1.pdf",
+      "local_pdf": "research/papers/23_2024_2410.16846.pdf",
+      "pdf_size_bytes": 29599773
+    },
+    {
+      "arxiv_id": "2307.05552v1",
+      "base_id": "2307.05552",
+      "title": "Hybrid load balancing method with failover capability in server cluster using SDN",
+      "authors": [
+        "Ok-Chol Ri",
+        "Yong-Jin Kim",
+        "You-Jin Jong"
+      ],
+      "published": "2023-07-09T10:20:00Z",
+      "year": 2023,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.CR",
+        "cs.AR",
+        "cs.DC",
+        "cs.PF"
+      ],
+      "abstract": "Traditional load balancers used in server clusters have problems such as lack of flexibility, high cost, etc. To overcome these problems, research has been conducted to apply a load balancer using software-defined network (SDN) to the server cluster. Under this trend, in this paper, we proposed a hybrid load balancing method with failover capability in the server cluster using SDN. The main goal of this paper is to improve the performance and failover capability of load balancing. First, we improved the performance of the dynamic weighted random selection (DWRS) algorithm by adopting the binary search to find the target server. Next, we proposed a dynamic method with failover capability by combining the improved DWRS algorithm with a fast-failover (FF) group table. In addition, a hybrid method combining the static method using the SELECT group table and the dynamic method with failover capability is proposed to improve the performance. Finally, the failover capability and performance of the proposed method are evaluated in an experimental environment.",
+      "abs_url": "https://arxiv.org/abs/2307.05552v1",
+      "pdf_url": "https://arxiv.org/pdf/2307.05552v1.pdf",
+      "local_pdf": "research/papers/25_2023_2307.05552.pdf",
+      "pdf_size_bytes": 948596
+    },
+    {
+      "arxiv_id": "2501.12829v1",
+      "base_id": "2501.12829",
+      "title": "A transformer-based deep q learning approach for dynamic load balancing in software-defined networks",
+      "authors": [
+        "Evans Tetteh Owusu",
+        "Kwame Agyemang-Prempeh Agyekum",
+        "Marinah Benneh",
+        "Pius Ayorna",
+        "Justice Owusu Agyemang",
+        "George Nii Martey Colley",
+        "James Dzisi Gazde"
+      ],
+      "published": "2025-01-22T12:16:30Z",
+      "year": 2025,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.NI",
+        "cs.AI",
+        "cs.ET",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "abstract": "This study proposes a novel approach for dynamic load balancing in Software-Defined Networks (SDNs) using a Transformer-based Deep Q-Network (DQN). Traditional load balancing mechanisms, such as Round Robin (RR) and Weighted Round Robin (WRR), are static and often struggle to adapt to fluctuating traffic conditions, leading to inefficiencies in network performance. In contrast, SDNs offer centralized control and flexibility, providing an ideal platform for implementing machine learning-driven optimization strategies. The core of this research combines a Temporal Fusion Transformer (TFT) for accurate traffic prediction with a DQN model to perform real-time dynamic load balancing. The TFT model predicts future traffic loads, which the DQN uses as input, allowing it to make intelligent routing decisions that optimize throughput, minimize latency, and reduce packet loss. The proposed model was tested against RR and WRR in simulated environments with varying data rates, and the results demonstrate significant improvements in network performance. For the 500MB data rate, the DQN model achieved an average throughput of 0.275 compared to 0.202 and 0.205 for RR and WRR, respectively. Additionally, the DQN recorded lower average latency and packet loss. In the 1000MB simulation, the DQN model outperformed the traditional methods in throughput, latency, and packet loss, reinforcing its effectiveness in managing network loads dynamically. This research presents an important step towards enhancing network performance through the integration of machine learning models within SDNs, potentially paving the way for more adaptive, intelligent network management systems.",
+      "abs_url": "https://arxiv.org/abs/2501.12829v1",
+      "pdf_url": "https://arxiv.org/pdf/2501.12829v1.pdf",
+      "local_pdf": "research/papers/26_2025_2501.12829.pdf",
+      "pdf_size_bytes": 1883200
+    },
+    {
+      "arxiv_id": "2012.06989v1",
+      "base_id": "2012.06989",
+      "title": "Network Traffic Control for Multi-homed End-hosts via SDN",
+      "authors": [
+        "Anees Al-Najjar",
+        "Furqan Hameed Khan",
+        "Marius Portmann"
+      ],
+      "published": "2020-12-13T07:25:37Z",
+      "year": 2020,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.NI",
+        "cs.PF"
+      ],
+      "abstract": "Software Defined Networking (SDN) is an emerging technology of efficiently controlling and managing computer networks, such as in data centres, Wide Area Networks (WANs), as well as in ubiquitous communication. In this paper, we explore the idea of embedding the SDN components, represented by SDN controller and virtual switch, in end-hosts to improve network performance. In particular, we consider load balancing across multiple network interfaces on end-hosts with different link capacity scenarios. We have explored and implemented different SDN-based load balancing approaches based on OpenFlow software switches, and have demonstrated the feasibility and the potential of this approach. The proposed system has been evaluated with multipath transmission control protocol (MPTCP). Our results demonstrated the potential of applying the SDN concepts on multi-homed devices resulting in an increase in achieved throughput of 55\\% compared to the legacy single network approach and 10\\% compared to the MPTCP.",
+      "abs_url": "https://arxiv.org/abs/2012.06989v1",
+      "pdf_url": "https://arxiv.org/pdf/2012.06989v1.pdf",
+      "local_pdf": "research/papers/27_2020_2012.06989.pdf",
+      "pdf_size_bytes": 2167247
+    },
+    {
+      "arxiv_id": "2504.17046v1",
+      "base_id": "2504.17046",
+      "title": "Enhanced load balancing technique for SDN controllers: A multi-threshold approach with migration of switches",
+      "authors": [
+        "Mohammad Kazemiesfeh",
+        "Somaye Imanpour",
+        "Ahmadreza Montazerolghaem"
+      ],
+      "published": "2025-04-23T18:47:31Z",
+      "year": 2025,
+      "domain": "Load Balancing",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Deploying multiple controllers in the control panel of software-defined networks increases scalability, availability, and performance, but it also brings challenges, such as controller overload. To address this, load-balancing techniques are employed in software-defined networks. Controller load balancing can be categorized into two main approaches: (1) single-level thresholds and (2) multi-level thresholds. However, previous studies have predominantly relied on single-level thresholds, which result in an imprecise classification of controllers or have assumed uniform controller capacities in multi-level threshold methods. This study explores controller load balancing with a focus on utilizing multi-level thresholds to accurately assess controller status. Switch migration operations are utilized to achieve load balancing, considering factors such as the degree of load imbalance of the target controller and migration efficiency. This includes evaluating the post-migration status of the target controller and the distance between the migrating switch and the target controller to select the appropriate target controller and migrating switch. The proposed scheme reduces controller response time, migration costs, communication overhead, and throughput rate. Results demonstrate that our scheme outperforms others regarding response time and overall performance.",
+      "abs_url": "https://arxiv.org/abs/2504.17046v1",
+      "pdf_url": "https://arxiv.org/pdf/2504.17046v1.pdf",
+      "local_pdf": "research/papers/28_2025_2504.17046.pdf",
+      "pdf_size_bytes": 1232218
+    },
+    {
+      "arxiv_id": "2102.00460v1",
+      "base_id": "2102.00460",
+      "title": "A SDN/OpenFlow Framework for Dynamic Resource Allocation based on Bandwidth Allocation Model",
+      "authors": [
+        "Eliseu Silva Torres",
+        "Rafael F. Reale",
+        "Leobino N. Sampaio",
+        "Joberto S. B. Martins"
+      ],
+      "published": "2021-01-31T14:25:40Z",
+      "year": 2021,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "The communication network context in actual systems like 5G, cloud and IoT (Internet of Things), presents an ever-increasing number of users, applications, and services that are highly distributed with distinct and heterogeneous communications requirements. Resource allocation in this context requires dynamic, efficient, and customized solutions and Bandwidth Allocation Models (BAMs) are an alternative to support this new trend. This paper proposes the BAMSDN (Bandwidth Allocation Model through Software-Defined Networking) framework that dynamically allocates resources (bandwidth) for a MPLS (MultiProtocol Label Switching) network using a SDN (Software-Defined Networking)/OpenFlow strategy with BAM. The framework adopts an innovative implementation approach for BAM systems by controlling the MPLS network using SDN with OpenFlow. Experimental results suggest that using SDN/OpenFlow with BAM for bandwidth allocation does have effective advantages for MPLS networks requiring flexible resource sharing among applications and facilitates the migration path to a SDN/OpenFlow network.",
+      "abs_url": "https://arxiv.org/abs/2102.00460v1",
+      "pdf_url": "https://arxiv.org/pdf/2102.00460v1.pdf",
+      "local_pdf": "research/papers/29_2021_2102.00460.pdf",
+      "pdf_size_bytes": 1062248
+    },
+    {
+      "arxiv_id": "2608.25373v1",
+      "base_id": "2608.25373",
+      "title": "Designing Core Layer in Campus Network Using Software-Defined Networking",
+      "authors": [
+        "Iwan Setiawan",
+        "Azis Wisnu Widhi Nugraha",
+        "Sauqi Asrorul Zaza"
+      ],
+      "published": "2026-08-26T04:47:20Z",
+      "year": 2026,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "As one of the layers in campus network, core layer or backbone network should provide interconnectivity and routing between internal and external networks, including other campus networks or the Internet. With that requirement, designing this layer to be highly available to interconnect and route traffic is a high priority. By using software-defined networking (SDN) paradigm, we attempt to design core layer in campus network employing best practices of network topology and routing protocol at the layer with a use case of core layer in a university campus network. We use RouteFlow as the SDN platform supporting a traditional routing protocol, i.e. Open Shortest Path First (OSPF), over OpenFlow (OF) network infrastructure. The experimental testbed/environment consists of two virtual machines (VMs). The first VM is used as the SDN/OF data plane with Open vSwitch in Mininet network emulator, and the second one representing SDN control plane comprising RouteFlow with POX controller. We evaluated the design by testing the interconnectivity using ping for the OF switches in the topology and hosts that are connected to the switches. We also tracked the route of the packets by monitoring traffic passed through all network interfaces of the switches using tcpdump. This case was evaluated since we need to make sure that packets were routed with the shortest path from source to destination using OSPF that was implemented in the virtual network at the top of the SDN platform.",
+      "abs_url": "https://arxiv.org/abs/2608.25373v1",
+      "pdf_url": "https://arxiv.org/pdf/2608.25373v1.pdf",
+      "local_pdf": "research/papers/30_2026_2608.25373.pdf",
+      "pdf_size_bytes": 354638
+    },
+    {
+      "arxiv_id": "2005.07765v1",
+      "base_id": "2005.07765",
+      "title": "SDN Enabled and OpenFlow Compatible Network Performance Monitoring System",
+      "authors": [
+        "S. H. Warraich",
+        "Z. Aziz",
+        "H. Khurshid",
+        "R. Hameed",
+        "A. Saboor",
+        "M. Awais"
+      ],
+      "published": "2020-05-15T19:52:32Z",
+      "year": 2020,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Network performance monitoring holds a pivotal role in improving the overall network performance. It is essential to monitor the traffic statistics at Internet eXchange Points (IXPs) to optimize the traffic flows. The existing monitoring system either lacks usability or programmability. We present a Software Defined Networking (SDN) enabled and OpenFlow (OF) compatible network performance monitoring system (SDX-Manager) to improve the usability or programmability of IXP simultaneously. The proposed system integrates traditional IXP-Manager with the SDN controller and Grafana to better visualize the traffic. It provides a dashboard to the network administrator for defining rules over IXP, such as port blocking and traffic redirection. Furthermore, it facilitates the administrative tasks that include adding, modifying, and deleting the users and IXP objects (Ports, Switches). The proposed SDX-Manager is deployed and tested in a virtual and physical environment using OF enabled Allied Telesis Switch. Results indicate that SDX-Manager has improved network analysis using different statistics such as packets in/out per second, bits in/out per second, scrape duration, and query count.",
+      "abs_url": "https://arxiv.org/abs/2005.07765v1",
+      "pdf_url": "https://arxiv.org/pdf/2005.07765v1.pdf",
+      "local_pdf": "research/papers/31_2020_2005.07765.pdf",
+      "pdf_size_bytes": 2173447
+    },
+    {
+      "arxiv_id": "2101.00847v1",
+      "base_id": "2101.00847",
+      "title": "Machine Learning based Malicious Payload Identification in Software-Defined Networking",
+      "authors": [
+        "Qiumei Cheng",
+        "Chunming WU",
+        "Haifeng Zhou",
+        "Dezhang Kong",
+        "Dong Zhang",
+        "Junchi Xing",
+        "Wei Ruan"
+      ],
+      "published": "2021-01-04T09:36:42Z",
+      "year": 2021,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Deep packet inspection (DPI) has been extensively investigated in software-defined networking (SDN) as complicated attacks may intractably inject malicious payloads in the packets. Existing proprietary pattern-based or port-based third-party DPI tools can suffer from limitations in efficiently processing a large volume of data traffic. In this paper, a novel OpenFlow-enabled deep packet inspection (OFDPI) approach is proposed based on the SDN paradigm to provide adaptive and efficient packet inspection. First, OFDPI prescribes an early detection at the flow-level granularity by checking the IP addresses of each new flow via OpenFlow protocols. Then, OFDPI allows for deep packet inspection at the packet-level granularity: (i) for unencrypted packets, OFDPI extracts the features of accessible payloads, including tri-gram frequency based on Term Frequency and Inverted Document Frequency (TF-IDF) and linguistic features. These features are concatenated into a sparse matrix representation and are then applied to train a binary classifier with logistic regression rather than matching with specific pattern combinations. In order to balance the detection accuracy and performance bottleneck of the SDN controller, OFDPI introduces an adaptive packet sampling window based on the linear prediction; and (ii) for encrypted packets, OFDPI extracts notable features of packets and then trains a binary classifier with a decision tree, instead of decrypting the encrypted traffic to weaken user privacy. A prototype of OFDPI is implemented on the Ryu SDN controller and the Mininet platform. The performance and the overhead of the proposed sulotion are assessed using the real-world datasets through experiments. The numerical results indicate that OFDPI can provide a significant improvement in detection accuracy with acceptable overheads.",
+      "abs_url": "https://arxiv.org/abs/2101.00847v1",
+      "pdf_url": "https://arxiv.org/pdf/2101.00847v1.pdf",
+      "local_pdf": "research/papers/32_2021_2101.00847.pdf",
+      "pdf_size_bytes": 1773738
+    },
+    {
+      "arxiv_id": "2001.10165v1",
+      "base_id": "2001.10165",
+      "title": "A Survey on Software Defined Networking: Architecture for Next Generation Network",
+      "authors": [
+        "Sanjeev Singh",
+        "Rakesh Kumar Jha"
+      ],
+      "published": "2020-01-28T04:28:31Z",
+      "year": 2020,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "The evolution of software defined networking (SDN) has played a significant role in the development of next-generation networks (NGN). SDN as a programmable network having service provisioning on the fly has induced a keen interest both in academic world and industry. In this article, a comprehensive survey is presented on SDN advancement over conventional network. The paper covers historical evolution in relation to SDN, functional architecture of the SDN and its related technologies, and OpenFlow standards/protocols, including the basic concept of interfacing of OpenFlow with network elements (NEs) such as optical switches. In addition a selective architecture survey has been conducted. Our proposed architecture on software defined heterogeneous network, points towards new technology enabling the opening of new vistas in the domain of network technology, which will facilitate in handling of huge internet traffic and helps infrastructure and service providers to customize their resources dynamically. Besides, current research projects and various activities as being carried out to standardize SDN as NGN by different standard development organizations (SODs) have been duly elaborated to judge how this technology moves towards standardization.",
+      "abs_url": "https://arxiv.org/abs/2001.10165v1",
+      "pdf_url": "https://arxiv.org/pdf/2001.10165v1.pdf",
+      "local_pdf": "research/papers/33_2020_2001.10165.pdf",
+      "pdf_size_bytes": 3853250
+    },
+    {
+      "arxiv_id": "2307.11879v1",
+      "base_id": "2307.11879",
+      "title": "Software defined networking flow admission and routing under minimal security constraints",
+      "authors": [
+        "Jorge López",
+        "Charalampos Chatzinakis",
+        "Marc Cartigny",
+        "Claude Poletti"
+      ],
+      "published": "2023-07-21T19:36:05Z",
+      "year": 2023,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.NI",
+        "cs.CR"
+      ],
+      "abstract": "In recent years, computer networks and telecommunications in general have been shifting paradigms to adopt software-centric approaches. Software Defined Networking (SDN) is one of such paradigms that centralizes control and intelligent applications can be defined on top of this architecture. The latter enables the definition of the network behavior by means of software. In this work, we propose an approach for Flow Admission and Routing under Minimal Security Constraints (FARSec) in Software Defined Networks, where network flows must use links which are at least as secure as their required security level. We prove that FARSec can find feasible paths that respect the minimum level of security for each flow. If the latter is not possible FARSec rejects the flow in order not to compromise its security. We show that the computational complexity of the proposed approach is polynomial. Experimental results with semi-random generated graphs confirm the efficiency and correctness of the proposed approach. Finally, we implement the proposed solution using OpenFlow and ONOS -- an SDN open-source controller. We validate its functionality using an emulated network with various security levels.",
+      "abs_url": "https://arxiv.org/abs/2307.11879v1",
+      "pdf_url": "https://arxiv.org/pdf/2307.11879v1.pdf",
+      "local_pdf": "research/papers/34_2023_2307.11879.pdf",
+      "pdf_size_bytes": 487708
+    },
+    {
+      "arxiv_id": "2301.03790v1",
+      "base_id": "2301.03790",
+      "title": "A Practical Runtime Security Policy Transformation Framework for Software Defined Networks",
+      "authors": [
+        "Yunfei Meng",
+        "Changbo Ke",
+        "Zhiqiu Huang",
+        "Guohua Shen",
+        "Chunming Liu",
+        "Xiaojie Feng"
+      ],
+      "published": "2023-01-10T05:24:47Z",
+      "year": 2023,
+      "domain": "Network Monitoring & Telemetry",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "Software-defined networking (SDN) has been widely utilized to enforce the security of traditional networks, thereby promoting the process of transforming traditional networks into SDN networks. However, SDN-based security enforcement mechanisms rely heavily on the security policies containing the underlying information of data plane. With increasing the scale of underlying network, the current security policy management mechanism will confront more and more challenges. The security policy transformation for SDN networks is to research how to transform the high-level security policy without containing the underlying information of data plane into the practical flow entries used by the OpenFlow switches automatically, thereby implementing the automation of security policy management. Based on this insight, a practical runtime security policy transformation framework is proposed in this paper. First of all, we specify the security policies used by SDN networks as a system model of security policy (SPM). From the theoretical level, we establish the system model for SDN network and propose a formal method to transform SPM into the system model of flow entries automatically. From the practical level, we propose a runtime security policy transformation framework to solve the problem of how to find a connected path for each relationship of SPM in the data plane, as well as how to generate the practical flow entries according to the system model of flow entries. In order to validate the feasibility and effectiveness of the framework, we set up an experimental system and implement the framework with POX controller and Mininet emulator.",
+      "abs_url": "https://arxiv.org/abs/2301.03790v1",
+      "pdf_url": "https://arxiv.org/pdf/2301.03790v1.pdf",
+      "local_pdf": "research/papers/35_2023_2301.03790.pdf",
+      "pdf_size_bytes": 933177
+    },
+    {
+      "arxiv_id": "2608.02627v1",
+      "base_id": "2608.02627",
+      "title": "Micro-Segmentation Anomaly Detection in Zero-Trust Software-Defined Network Fabrics",
+      "authors": [
+        "Ashly Joseph"
+      ],
+      "published": "2026-07-24T22:16:36Z",
+      "year": 2026,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.CR",
+        "cs.CV",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "Zero Trust Architecture (ZTA) principles need rigorous network segmentation and ongoing verification to reduce implicit trust and lateral threat propagation. This paper investigates anomaly detection in software-defined networking (SDN) systems by micro-segmentation, using deep learning models to detect harmful actions that evade traditional coarse-grained monitoring. Two models are developed: a Vision Transformer (ViT) and a 1D Convolutional Neural Network (1D-CNN), which are used to both raw and micro-segmented network flow data. Experimental findings from a simulated zero-trust SDN dataset indicate that micro-segmentation substantially improves detection accuracy. The models trained on segmented input demonstrate enhanced accuracy and F1-scores (F1 = 0.95) compared to those utilizing unsegmented raw data (F1 = 0.90). The ViT-based detector marginally surpasses the 1D-CNN, particularly in recognizing nuanced lateral movement patterns that are unnoticed in unprocessed data. These findings highlight the significance of including micro-segmentation inside zero-trust networks to enhance intrusion detection efficacy. Future efforts will broaden this methodology to include extensive real-world network datasets and dynamic online segmentation techniques.",
+      "abs_url": "https://arxiv.org/abs/2608.02627v1",
+      "pdf_url": "https://arxiv.org/pdf/2608.02627v1.pdf",
+      "local_pdf": "research/papers/36_2026_2608.02627.pdf",
+      "pdf_size_bytes": 857382
+    },
+    {
+      "arxiv_id": "2604.20934v1",
+      "base_id": "2604.20934",
+      "title": "SDNGuardStack: An Explainable Ensemble Learning Framework for High-Accuracy Intrusion Detection in Software-Defined Networks",
+      "authors": [
+        "Ashikuzzaman",
+        "Md. Saifuzzaman Abhi",
+        "Mahabubur Rahman",
+        "Md. Manjur Ahmed",
+        "Md. Mehedi Hasan",
+        "Md. Ahsan Arif"
+      ],
+      "published": "2026-04-22T11:52:43Z",
+      "year": 2026,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "Software-Defined Networking (SDN) is another technology that has been developing in the last few years as a relevant technique to improve network programmability and administration. Nonetheless, its centralized design presents a major security issue, which requires effective intrusion detection systems. The SDN-specific machine learning-based intrusion detection system described in this paper is innovative because it is trained and tested on the InSDN dataset which models attack scenarios and realistic traffic patterns in SDN. Our approach incorporates a comprehensive preprocessing pipeline, feature selection via Mutual Information, and a novel ensemble learning model, SDNGuardStack, which combines multiple base learners to enhance detection accuracy and efficiency. In addition, we include explainable AI methods, including SHAP to add transparency to model predictions, which helps security analysts respond to incidents. The experiments prove that SDNGuard-Stack has an accuracy rate of 99.98% and a Cohen Kappa of 0.9998, surpassing other models, and at the same time being interpretable and practically executable. It is interesting to see such features like Flow ID, Bwd Header Len, and Src Port as the most important factors in the model predictions. The work is a step towards closing the gap between performance intrusion detection and realistic deployment in SDN, which will lead to the creation of secure and resilient network infrastructures.",
+      "abs_url": "https://arxiv.org/abs/2604.20934v1",
+      "pdf_url": "https://arxiv.org/pdf/2604.20934v1.pdf",
+      "local_pdf": "research/papers/37_2026_2604.20934.pdf",
+      "pdf_size_bytes": 631914
+    },
+    {
+      "arxiv_id": "2208.02094v1",
+      "base_id": "2208.02094",
+      "title": "A Novel Approach To Network Intrusion Detection System Using Deep Learning For Sdn: Futuristic Approach",
+      "authors": [
+        "Mhmood Radhi Hadi",
+        "Adnan Saher Mohammed"
+      ],
+      "published": "2022-08-03T14:23:16Z",
+      "year": 2022,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "Software-Defined Networking (SDN) is the next generation to change the architecture of traditional networks. SDN is one of the promising solutions to change the architecture of internet networks. Attacks become more common due to the centralized nature of SDN architecture. It is vital to provide security for the SDN. In this study, we propose a Network Intrusion Detection System-Deep Learning module (NIDS-DL) approach in the context of SDN. Our suggested method combines Network Intrusion Detection Systems (NIDS) with many types of deep learning algorithms. Our approach employs 12 features extracted from 41 features in the NSL-KDD dataset using a feature selection method. We employed classifiers (CNN, DNN, RNN, LSTM, and GRU). When we compare classifier scores, our technique produced accuracy results of (98.63%, 98.53%, 98.13%, 98.04%, and 97.78%) respectively. The novelty of our new approach (NIDS-DL) uses 5 deep learning classifiers and made pre-processing dataset to harvests the best results. Our proposed approach was successful in binary classification and detecting attacks, implying that our approach (NIDS-DL) might be used with great efficiency in the future.",
+      "abs_url": "https://arxiv.org/abs/2208.02094v1",
+      "pdf_url": "https://arxiv.org/pdf/2208.02094v1.pdf",
+      "local_pdf": "research/papers/38_2022_2208.02094.pdf",
+      "pdf_size_bytes": 713884
+    },
+    {
+      "arxiv_id": "2604.14957v1",
+      "base_id": "2604.14957",
+      "title": "MLDAS: Machine Learning Dynamic Algorithm Selection for Software-Defined Networking Security",
+      "authors": [
+        "Pablo Benlloch",
+        "Oscar Romero",
+        "Antonio Leon",
+        "Jaime Lloret"
+      ],
+      "published": "2026-04-16T12:53:58Z",
+      "year": 2026,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.NI",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abstract": "Network security is a critical concern in the digital landscape of today, with users demanding secure browsing experiences and protection of their personal data. This study explores the dynamic integration of Machine Learning (ML) algorithms with Software-Defined Networking (SDN) controllers to enhance network security through adaptive decision mechanisms. The proposed approach enables the system to dynamically choose the most suitable ML algorithm based on the characteristics of the observed network traffic. This work examines the role of Intrusion Detection Systems (IDS) as a fundamental component of secure communication networks and discusses the limitations of SDN-based attack detection mechanisms. The proposed framework uses adaptive model selection to maintain reliable intrusion detection under varying network conditions. The study highlights the importance of analyzing traffic-type-based metrics to define effective classification rules and enhance the performance of ML models. Additionally, it addresses the risks of overfitting and underfitting, underscoring the critical role of hyperparameter tuning in optimizing model accuracy and generalization. The central contribution of this work is an automated mechanism that adaptively selects the most suitable ML algorithm according to real-time network conditions, prioritizing detection robustness and operational feasibility within SDN environments.",
+      "abs_url": "https://arxiv.org/abs/2604.14957v1",
+      "pdf_url": "https://arxiv.org/pdf/2604.14957v1.pdf",
+      "local_pdf": "research/papers/39_2026_2604.14957.pdf",
+      "pdf_size_bytes": 851365
+    },
+    {
+      "arxiv_id": "2411.05888v1",
+      "base_id": "2411.05888",
+      "title": "Sdn Intrusion Detection Using Machine Learning Method",
+      "authors": [
+        "Muhammad Zawad Mahmud",
+        "Shahran Rahman Alve",
+        "Samiha Islam",
+        "Mohammad Monirujjaman Khan"
+      ],
+      "published": "2024-11-08T12:19:50Z",
+      "year": 2024,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.CR",
+        "cs.LG",
+        "cs.NI"
+      ],
+      "abstract": "Software-defined network (SDN) is a new approach that allows network control to become directly programmable, and the underlying infrastructure can be abstracted from applications and network services. Control plane). When it comes to security, the centralization that this demands is ripe for a variety of cyber threats that are not typically seen in other network architectures. The authors in this research developed a novel machine-learning method to capture infections in networks. We applied the classifier to the UNSW-NB 15 intrusion detection benchmark and trained a model with this data. Random Forest and Decision Tree are classifiers used to assess with Gradient Boosting and AdaBoost. Out of these best-performing models was Gradient Boosting with an accuracy, recall, and F1 score of 99.87%,100%, and 99.85%, respectively, which makes it reliable in the detection of intrusions for SDN networks. The second best-performing classifier was also a Random Forest with 99.38% of accuracy, followed by Ada Boost and Decision Tree. The research shows that the reason that Gradient Boosting is so effective in this task is that it combines weak learners and creates a strong ensemble model that can predict if traffic belongs to a normal or malicious one with high accuracy. This paper indicates that the GBDT-IDS model is able to improve network security significantly and has better features in terms of both real-time detection accuracy and low false positive rates. In future work, we will integrate this model into live SDN space to observe its application and scalability. This research serves as an initial base on which one can make further strides forward to enhance security in SDN using ML techniques and have more secure, resilient networks.",
+      "abs_url": "https://arxiv.org/abs/2411.05888v1",
+      "pdf_url": "https://arxiv.org/pdf/2411.05888v1.pdf",
+      "local_pdf": "research/papers/40_2024_2411.05888.pdf",
+      "pdf_size_bytes": 1437780
+    },
+    {
+      "arxiv_id": "2604.06266v1",
+      "base_id": "2604.06266",
+      "title": "Attribution-Driven Explainable Intrusion Detection with Encoder-Based Large Language Models",
+      "authors": [
+        "Umesh Biswas",
+        "Shafqat Hasan",
+        "Syed Mohammed Farhan",
+        "Nisha Pillai",
+        "Charan Gudla"
+      ],
+      "published": "2026-04-07T03:21:14Z",
+      "year": 2026,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.CR",
+        "cs.AI"
+      ],
+      "abstract": "Software-Defined Networking (SDN) improves network flexibility but also increases the need for reliable and interpretable intrusion detection. Large Language Models (LLMs) have recently been explored for cybersecurity tasks due to their strong representation learning capabilities; however, their lack of transparency limits their practical adoption in security-critical environments. Understanding how LLMs make decisions is therefore essential. This paper presents an attribution-driven analysis of encoder-based LLMs for network intrusion detection using flow-level traffic features. Attribution analysis demonstrates that model decisions are driven by meaningful traffic behavior patterns, improving transparency and trust in transformer-based SDN intrusion detection. These patterns align with established intrusion detection principles, indicating that LLMs learn attack behavior from traffic dynamics. This work demonstrates the value of attribution methods for validating and trusting LLM-based security analysis.",
+      "abs_url": "https://arxiv.org/abs/2604.06266v1",
+      "pdf_url": "https://arxiv.org/pdf/2604.06266v1.pdf",
+      "local_pdf": "research/papers/41_2026_2604.06266.pdf",
+      "pdf_size_bytes": 913421
+    },
+    {
+      "arxiv_id": "2408.17356v1",
+      "base_id": "2408.17356",
+      "title": "C-RADAR: A Centralized Deep Learning System for Intrusion Detection in Software Defined Networks",
+      "authors": [
+        "Osama Mustafa",
+        "Khizer Ali",
+        "Talha Naqash"
+      ],
+      "published": "2024-08-30T15:39:37Z",
+      "year": 2024,
+      "domain": "Anomaly Detection",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "abstract": "The popularity of Software Defined Networks (SDNs) has grown in recent years, mainly because of their ability to simplify network management and improve network flexibility. However, this also makes them vulnerable to various types of cyber attacks. SDNs work on a centralized control plane which makes them more prone to network attacks. Research has demonstrated that deep learning (DL) methods can be successful in identifying intrusions in conventional networks, but their application in SDNs is still an open research area. In this research, we propose the use of DL techniques for intrusion detection in SDNs. We measure the effectiveness of our method by experimentation on a dataset of network traffic and comparing it to existing techniques. Our results show that the DL-based approach outperforms traditional methods in terms of detection accuracy and computational efficiency. The deep learning architecture that has been used in this research is a Long Short Term Memory Network and Self-Attention based architecture i.e. LSTM-Attn which achieves an Fl-score of 0.9721. Furthermore, this technique can be trained to detect new attack patterns and improve the overall security of SDNs.",
+      "abs_url": "https://arxiv.org/abs/2408.17356v1",
+      "pdf_url": "https://arxiv.org/pdf/2408.17356v1.pdf",
+      "local_pdf": "research/papers/42_2024_2408.17356.pdf",
+      "pdf_size_bytes": 492586
+    },
+    {
+      "arxiv_id": "2001.05257v1",
+      "base_id": "2001.05257",
+      "title": "A Software-Defined Networking approach for congestion control in Opportunistic Networking",
+      "authors": [
+        "Mari Carmen de Toro",
+        "Carlos Borrego"
+      ],
+      "published": "2020-01-15T12:03:47Z",
+      "year": 2020,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "The short-term adoption of opportunistic networks (OppNet) depends on improving the current performance of this type of network. Software-Defined Networks (SDN) architecture is used by Internet applications with high resource demand. SDN technology improves network performance by programmatically managing the network configuration by using a control layer. In this paper, we propose that OppNet nodes use a control layer to get an overview of the whole network and use this knowledge to apply policies to get a better performance of the network. As a use case for our experimentation, we have focused on improving congestion control in OppNet with a control layer that dynamically regulates the replication degree used by forwarding algorithms. We have compared the performance of our proposal with two different configurations of the OppNet, over two community scenarios based on real mobility traces. The results of the test prove that our SDN-like approach overruns the other two approaches in terms of delivery ratio and latency time performance.",
+      "abs_url": "https://arxiv.org/abs/2001.05257v1",
+      "pdf_url": "https://arxiv.org/pdf/2001.05257v1.pdf",
+      "local_pdf": "research/papers/43_2020_2001.05257.pdf",
+      "pdf_size_bytes": 652822
+    },
+    {
+      "arxiv_id": "2310.17129v1",
+      "base_id": "2310.17129",
+      "title": "ECN based Congestion Control for a Software Defined Network",
+      "authors": [
+        "Mohana Prasad Sathya Moorthy",
+        "Manoj Kumar Sure",
+        "Krishna M. Sivalingam"
+      ],
+      "published": "2023-10-26T04:09:05Z",
+      "year": 2023,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "This paper deals with congestion control in a software defined network (SDN) setting. Presently, explicit router schemes, such as Explicit Congestion Notification (ECN), work in conjunction with the TCP protocol to handle congestion in a distributed manner. With the emergence of SDN and centralized control, it is possible to leverage the global view of the network state to make better congestion control decisions. In this work, we explore the advantages of bringing in global information into distributed congestion control. We propose a framework where the controller with its global view of the network actively participates in the congestion control decisions of the end TCP hosts, by setting the ECN bits of IP packets appropriately. Our framework can be deployed very easily without any change to the end node TCPs or the SDN switches. We also show 30x improvement over the TCP Cubic variant and 1.7x improvement over TCP/RED in terms of flow completion times for one implementation of this framework, using the Mininet emulator.",
+      "abs_url": "https://arxiv.org/abs/2310.17129v1",
+      "pdf_url": "https://arxiv.org/pdf/2310.17129v1.pdf",
+      "local_pdf": "research/papers/44_2023_2310.17129.pdf",
+      "pdf_size_bytes": 373329
+    },
+    {
+      "arxiv_id": "2209.04729v1",
+      "base_id": "2209.04729",
+      "title": "The Switch from Conventional to SDN: The Case for Transport-Agnostic Congestion Control",
+      "authors": [
+        "Ahmed M. Abdelmoniem",
+        "Brahim Bensaou"
+      ],
+      "published": "2022-09-10T19:16:23Z",
+      "year": 2022,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "To meet the timing requirements of interactive applications, the no-frills congestion-agnostic transport protocols like UDP are increasingly deployed side-by-side in the same network with congestion-responsive TCP. In cloud platforms, even though the computation and storage is totally virtualized, they lack a true virtualization mechanism for the network (i.e., the underlying data centers networks). The impact of such lack of isolation services, may result into frequent outages (for some applications) when such diverse traffics contend for the small buffers in the commodity switches used in data centers. In this paper, we explore the design space of a simple, practical and transport-agnostic scheme to enable a scalable and flexible end-to-end congestion control in data centers. Then, we present the the shortcomings of coupling the monitoring and control of congestion in the conventional system and discuss how a Software-Defined Network (SDN) would provide an appealing alternative to circumvent the problems of the conventional system. The two systems implements a software-based congestion control mechanisms that perform monitoring, control decisions and traffic control enforcement functions. Both systems are designed with a major assumption that the applications (or transport protocols) are non-cooperative with the system, ultimately making it deployable in existing data centers without any service disruption or hardware upgrade. Both systems are implemented and evaluated via simulation in NS2 as well as real-life small-scale test-bed deployment and experiments.",
+      "abs_url": "https://arxiv.org/abs/2209.04729v1",
+      "pdf_url": "https://arxiv.org/pdf/2209.04729v1.pdf",
+      "local_pdf": "research/papers/45_2022_2209.04729.pdf",
+      "pdf_size_bytes": 1808912
+    },
+    {
+      "arxiv_id": "2104.00475v1",
+      "base_id": "2104.00475",
+      "title": "Edge-Assisted Congestion Control Mechanism for 5G Network Using Software-Defined Networking",
+      "authors": [
+        "Meysam Nasimi",
+        "Mohammad Asif Habibi",
+        "Bin Han",
+        "Hans D. Schotten"
+      ],
+      "published": "2021-04-01T14:04:43Z",
+      "year": 2021,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "In order to cope with the explosive growth of data traffic which is associated with a wide plethora of emerging applications and services that are expected to be used by both ordinary users and vertical industries, the congestion control mechanism is considered to be vital. In this paper, we proposed a congestion control mechanism that could function within the framework of Multi-Access Edge Computing (MEC). The proposed mechanism is aiming to make real-time decisions for selectively buffering traffic while taking network condition and Quality of Service (QoS) into consideration. In order to support a MEC-assisted scheme, the MEC server is expected to locally store delay-tolerant data traffics until the delay conditions expire. This enables the network to have better control over the radio resource provisioning of higher priority data. To achieve this, we introduced a dedicated function known as Congestion Control Engine (CCE), which can capture Radio Access Network (RAN) condition through Radio Network Information Service (RNIS) function, and use this knowledge to make the real-time decision for selectively offloading traffic so that it can perform more intelligently. Analytical evaluation results of our proposed mechanism confirm that it can alleviate network congestion more efficiently.",
+      "abs_url": "https://arxiv.org/abs/2104.00475v1",
+      "pdf_url": "https://arxiv.org/pdf/2104.00475v1.pdf",
+      "local_pdf": "research/papers/46_2021_2104.00475.pdf",
+      "pdf_size_bytes": 523106
+    },
+    {
+      "arxiv_id": "2008.02522v1",
+      "base_id": "2008.02522",
+      "title": "Attaining High Bandwidth In Cloud Computing Through SDN-enabled Multi-tree Multicast",
+      "authors": [
+        "Sayantan Guha",
+        "Adel Alshamrani"
+      ],
+      "published": "2020-08-06T08:45:26Z",
+      "year": 2020,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Achieving high bandwidth utilization in cloud computing is essential for better network performance. However, it is difficult to attain high bandwidth utilization in cloud computing due to the complex and distributed natures of cloud computing resources. Recently, a growing demand for multicast transmission is perceived in cloud computing, due to the explosive growth of multi-point communication applications, such as video conferencing, online gaming, etc. Nonetheless, the inherent complexity in multicast routing in cloud computing, existing multicast plans failed to produce effective and efficient protocol schemes, which limits the application of multicast communication on the Internet. In this paper, a technique is proposed in how the newly developed network architecture, Software Defined Network (SDN), can promote the design of the multicast protocol and improve the performance of the multicast transmission in the cloud computing. The approach is to use the SDN-cloud Computing-enabled multicast communication scheme with ultra-high bandwidth utilization. The bandwidth utilization is enhanced by measuring various routing trees for each multicast transmission session and distributing the traffic load over all available routes in the cloud computing resources. The SDN is utilized to tackle with various design hurdles in the cloud computing, including both the current ones with the conventional multicast pattern and the newly emerged ones with multi-tree multicast. The prototype implementation and experiments demonstrate the performance enhancement of the proposed approach in the cloud computing in compared to conventional single-tree multicast designs.",
+      "abs_url": "https://arxiv.org/abs/2008.02522v1",
+      "pdf_url": "https://arxiv.org/pdf/2008.02522v1.pdf",
+      "local_pdf": "research/papers/47_2020_2008.02522.pdf",
+      "pdf_size_bytes": 558814
+    },
+    {
+      "arxiv_id": "2002.00456v1",
+      "base_id": "2002.00456",
+      "title": "Permissioned Blockchain-Based Security for SDN in IoT Cloud Networks",
+      "authors": [
+        "Safi Faizullah",
+        "Muhammad Asad Khan",
+        "Ali Alzahrani",
+        "Imdadullah Khan"
+      ],
+      "published": "2020-02-02T18:48:31Z",
+      "year": 2020,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "The advancement in cloud networks has enabled connectivity of both traditional networked elements and new devices from all walks of life, thereby forming the Internet of Things (IoT). In an IoT setting, improving and scaling network components as well as reducing cost is essential to sustain exponential growth. In this domain, software-defined networking (SDN) is revolutionizing the network infrastructure with a new paradigm. SDN splits the control/routing logic from the data transfer/forwarding. This splitting causes many issues in SDN, such as vulnerabilities of DDoS attacks. Many solutions (including blockchain based) have been proposed to overcome these problems. In this work, we offer a blockchain-based solution that is provided in redundant SDN (load-balanced) to service millions of IoT devices. Blockchain is considered as tamper-proof and impossible to corrupt due to the replication of the ledger and consensus for verification and addition to the ledger. Therefore, it is a perfect fit for SDN in IoT Networks. Blockchain technology provides everyone with a working proof of decentralized trust. The experimental results show gain and efficiency with respect to the accuracy, update process, and bandwidth utilization.",
+      "abs_url": "https://arxiv.org/abs/2002.00456v1",
+      "pdf_url": "https://arxiv.org/pdf/2002.00456v1.pdf",
+      "local_pdf": "research/papers/48_2020_2002.00456.pdf",
+      "pdf_size_bytes": 433226
+    },
+    {
+      "arxiv_id": "2208.00383v1",
+      "base_id": "2208.00383",
+      "title": "DRL-M4MR: An Intelligent Multicast Routing Approach Based on DQN Deep Reinforcement Learning in SDN",
+      "authors": [
+        "Chenwei Zhao",
+        "Miao Ye",
+        "Xingsi Xue",
+        "Jianhui Lv",
+        "Qiuxiang Jiang",
+        "Yong Wang"
+      ],
+      "published": "2022-07-31T07:33:54Z",
+      "year": 2022,
+      "domain": "Bandwidth Management",
+      "categories": [
+        "cs.NI",
+        "cs.AI"
+      ],
+      "abstract": "Traditional multicast routing methods have some problems in constructing a multicast tree, such as limited access to network state information, poor adaptability to dynamic and complex changes in the network, and inflexible data forwarding. To address these defects, the optimal multicast routing problem in software-defined networking (SDN) is tailored as a multi-objective optimization problem, and an intelligent multicast routing algorithm DRL-M4MR based on the deep Q network (DQN) deep reinforcement learning (DRL) method is designed to construct a multicast tree in SDN. First, the multicast tree state matrix, link bandwidth matrix, link delay matrix, and link packet loss rate matrix are designed as the state space of the DRL agent by combining the global view and control of the SDN. Second, the action space of the agent is all the links in the network, and the action selection strategy is designed to add the links to the current multicast tree under four cases. Third, single-step and final reward function forms are designed to guide the intelligence to make decisions to construct the optimal multicast tree. The experimental results show that, compared with existing algorithms, the multicast tree construct by DRL-M4MR can obtain better bandwidth, delay, and packet loss rate performance after training, and it can make more intelligent multicast routing decisions in a dynamic network environment.",
+      "abs_url": "https://arxiv.org/abs/2208.00383v1",
+      "pdf_url": "https://arxiv.org/pdf/2208.00383v1.pdf",
+      "local_pdf": "research/papers/49_2022_2208.00383.pdf",
+      "pdf_size_bytes": 1669495
+    },
+    {
+      "arxiv_id": "2411.15020v1",
+      "base_id": "2411.15020",
+      "title": "ZT-SDN: An ML-powered Zero-Trust Architecture for Software-Defined Networks",
+      "authors": [
+        "Charalampos Katsis",
+        "Elisa Bertino"
+      ],
+      "published": "2024-11-22T15:49:27Z",
+      "year": 2024,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.CR"
+      ],
+      "abstract": "Zero Trust (ZT) is a security paradigm aiming to curtail an attacker's lateral movements within a network by implementing least-privilege and per-request access control policies. However, its widespread adoption is hindered by the difficulty of generating proper rules due to the lack of detailed knowledge of communication requirements and the characteristic behaviors of communicating entities under benign conditions. Consequently, manual rule generation becomes cumbersome and error-prone. To address these problems, we propose ZT-SDN, an automated framework for learning and enforcing network access control in Software-Defined Networks. ZT-SDN collects data from the underlying network and models the network \"transactions\" performed by communicating entities as graphs. The nodes represent entities, while the directed edges represent transactions identified by different protocol stacks observed. It uses novel unsupervised learning approaches to extract transaction patterns directly from the network data, such as the allowed protocol stacks and port numbers and data transmission behavior. Finally, ZT-SDN uses an innovative approach to generate correct access control rules and infer strong associations between them, allowing proactive rule deployment in forwarding devices. We show the framework's efficacy in detecting abnormal network accesses and abuses of permitted flows in changing network conditions with real network datasets. Additionally, we showcase ZT-SDN's scalability and the network's performance when applied in an SDN environment.",
+      "abs_url": "https://arxiv.org/abs/2411.15020v1",
+      "pdf_url": "https://arxiv.org/pdf/2411.15020v1.pdf",
+      "local_pdf": "research/papers/50_2024_2411.15020.pdf",
+      "pdf_size_bytes": 6498737
+    },
+    {
+      "arxiv_id": "2201.00589v2",
+      "base_id": "2201.00589",
+      "title": "Secure Time-Sensitive Software-Defined Networking in Vehicles",
+      "authors": [
+        "Timo Häckel",
+        "Philipp Meyer",
+        "Franz Korf",
+        "Thomas C. Schmidt"
+      ],
+      "published": "2022-01-03T11:27:28Z",
+      "year": 2022,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Current designs of future In-Vehicle Networks (IVN) prepare for switched Ethernet backbones, which can host advanced LAN technologies such as IEEE Time-Sensitive Networking (TSN) and Software-Defined Networking (SDN). In this paper, we present an integrated Time-Sensitive Software-Defined Networking (TSSDN) architecture that simultaneously enables control of synchronous and asynchronous real-time and best-effort communication for all IVN traffic classes. Despite the central SDN controller, we can validate that control can operate without a delay penalty for TSN traffic, provided protocols are properly mapped. We demonstrate how TSSDN adaptably and reliably enhances network security for in-vehicle communication. A systematic investigation of the possible control flow integrations with switched Ether-networks reveals that these strategies allow for shaping the attack surface of a software-defined IVN. We discuss embeddings of control flow identifiers on different layers, covering the range from a fully exposed mapping to deep encapsulation. We experimentally evaluate these strategies in a production vehicle, which we map to a modern Ethernet topology. Our findings indicate that visibility of automotive control flows on lower network layers enables isolation and access control throughout the network infrastructure. Such a TSSDN backbone can establish and survey trust zones within the IVN and reduce the attack surface of connected cars in various attack scenarios.",
+      "abs_url": "https://arxiv.org/abs/2201.00589v2",
+      "pdf_url": "https://arxiv.org/pdf/2201.00589v2.pdf",
+      "local_pdf": "research/papers/51_2022_2201.00589.pdf",
+      "pdf_size_bytes": 21234196
+    },
+    {
+      "arxiv_id": "2609.09817v1",
+      "base_id": "2609.09817",
+      "title": "Lightweight Zero Trust via Automotive SDN",
+      "authors": [
+        "Friedrich Wiemer",
+        "Florian Wagner"
+      ],
+      "published": "2026-09-09T07:20:26Z",
+      "year": 2026,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "Zonal in-vehicle networks ship Ethernet, MACsec, and TSN, but treat the network itself as trusted: once configured at the factory, there is no standardized runtime way to easily revoke access, rotate keys, or contain a compromised ECU. Zero Trust Architecture targets exactly that gap, yet existing automotive ZTA proposals bolt on dedicated infrastructure that duplicates the SDN management plane already required to enable SDVs. Thus, ZTA is not yet adopted in the automotive domain, and the question remains: can we do better? We answer this in two steps. Step 1 analyses what Open Alliance TC17~v1.0 MACsec/MKA with pre-shared CAKs already provides in terms of NIST SP~800-207 ZTA tenets. Step 2 adds CORECONF/YANG management as proposed in Open Alliance TC19, maps the SDN Controller and Agents one-to-one onto NIST's PE, PA, and PEP. We then instantiate this with two YANG-based mechanisms: a network-access-control flow and a key-management scheme. The result fully covers five and two partially of the seven tenets with no ZTA-specific infrastructure added.",
+      "abs_url": "https://arxiv.org/abs/2609.09817v1",
+      "pdf_url": "https://arxiv.org/pdf/2609.09817v1.pdf",
+      "local_pdf": "research/papers/52_2026_2609.09817.pdf",
+      "pdf_size_bytes": 494193
+    },
+    {
+      "arxiv_id": "2111.00707v1",
+      "base_id": "2111.00707",
+      "title": "B-DAC: A Decentralized Access Control Framework on Northbound Interface for Securing SDN Using Blockchain",
+      "authors": [
+        "Phan The Duy",
+        "Hien Do Hoang",
+        "Do Thi Thu Hien",
+        "Anh Gia-Tuan Nguyen",
+        "Van-Hau Pham"
+      ],
+      "published": "2021-11-01T04:59:19Z",
+      "year": 2021,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "Software-Defined Network (SDN) is a new arising terminology of network architecture with outstanding features of orchestration by decoupling the control plane and the data plane in each network element. Even though it brings several benefits, SDN is vulnerable to a diversity of attacks. Abusing the single point of failure in the SDN controller component, hackers can shut down all network operations. More specifics, a malicious OpenFlow application can access to SDN controller to carry out harmful actions without any limitation owing to the lack of the access control mechanism as a standard in the Northbound. The sensitive information about the whole network such as network topology, flow information, and statistics can be gathered and leaked out. Even worse, the entire network can be taken over by the compromised controller. Hence, it is vital to build a scheme of access control for SDN's Northbound. Furthermore, it must also protect the data integrity and availability during data exchange between application and controller. To address such limitations, we introduce B-DAC, a blockchain-based framework for decentralized authentication and fine-grained access control for the Northbound interface to assist administrators in managing and protecting critical resources. With strict policy enforcement, B-DAC can perform decentralized access control for each request to keep network applications under surveillance for preventing over-privileged activities or security policy conflicts. To demonstrate the feasibility of our approach, we also implement a prototype of this framework to evaluate the security impact, effectiveness, and performance through typical use cases.",
+      "abs_url": "https://arxiv.org/abs/2111.00707v1",
+      "pdf_url": "https://arxiv.org/pdf/2111.00707v1.pdf",
+      "local_pdf": "research/papers/53_2021_2111.00707.pdf",
+      "pdf_size_bytes": 2987116
+    },
+    {
+      "arxiv_id": "2211.15735v1",
+      "base_id": "2211.15735",
+      "title": "Implementing Software Defined Load Balancer and Firewall",
+      "authors": [
+        "Shreya Rajkumar"
+      ],
+      "published": "2022-11-28T19:33:14Z",
+      "year": 2022,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Software-defined networking (SDN) is an architecture that aims to make networks fast and flexible. SDN's goal is to improve network control by enabling service providers as well as enterprises to respond quickly to changing business needs. In SDN, the administrator can shape traffic from a centralized control console without having to modify any of the individual switches belonging to the network. The SDN controller which is centralized directs the switches to deliver network services wherever they are needed, irrespective of the specific connections between a server and devices. This methodology is a shift from traditional network architecture, in which individual network devices make traffic decisions based on their configured routing tables. In this paper, I built and tested an SDN load balancer and firewall module using the Floodlight controller.",
+      "abs_url": "https://arxiv.org/abs/2211.15735v1",
+      "pdf_url": "https://arxiv.org/pdf/2211.15735v1.pdf",
+      "local_pdf": "research/papers/54_2022_2211.15735.pdf",
+      "pdf_size_bytes": 1149507
+    },
+    {
+      "arxiv_id": "2008.06149v2",
+      "base_id": "2008.06149",
+      "title": "Model Checking Software-Defined Networks with Flow Entries that Time Out (version with appendix)",
+      "authors": [
+        "Vasileios Klimis",
+        "George Parisis",
+        "Bernhard Reus"
+      ],
+      "published": "2020-08-14T00:56:43Z",
+      "year": 2020,
+      "domain": "Access Control & Security",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Software-defined networking (SDN) enables advanced operation and management of network deployments through (virtually) centralised, programmable controllers, which deploy network functionality by installing rules in the flow tables of network switches. Although this is a powerful abstraction, buggy controller functionality could lead to severe service disruption and security loopholes, motivating the need for (semi-)automated tools to find, or even verify absence of, bugs. Model checking SDNs has been proposed in the literature, but none of the existing approaches can support dynamic network deployments, where flow entries expire due to timeouts. This is necessary for automatically refreshing (and eliminating stale) state in the network (termed as soft-state in the network protocol design nomenclature), which is important for scaling up applications or recovering from failures. In this paper, we extend our model (MoCS) to deal with timeouts of flow table entries, thus supporting soft state in the network. Optimisations are proposed that are tailored to this extension. We evaluate the performance of the proposed model in UPPAAL using a load balancer and firewall in network topologies of varying size.",
+      "abs_url": "https://arxiv.org/abs/2008.06149v2",
+      "pdf_url": "https://arxiv.org/pdf/2008.06149v2.pdf",
+      "local_pdf": "research/papers/55_2020_2008.06149.pdf",
+      "pdf_size_bytes": 847756
+    },
+    {
+      "arxiv_id": "2507.14398v1",
+      "base_id": "2507.14398",
+      "title": "NetIntent: Leveraging Large Language Models for End-to-End Intent-Based SDN Automation",
+      "authors": [
+        "Md. Kamrul Hossain",
+        "Walid Aljoby"
+      ],
+      "published": "2025-07-18T23:01:40Z",
+      "year": 2025,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Intent-Based Networking (IBN) often leverages the programmability of Software-Defined Networking (SDN) to simplify network management. However, significant challenges remain in automating the entire pipeline, from user-specified high-level intents to device-specific low-level configurations. Existing solutions often rely on rigid, rule-based translators and fixed APIs, limiting extensibility and adaptability. By contrast, recent advances in large language models (LLMs) offer a promising pathway that leverages natural language understanding and flexible reasoning. However, it is unclear to what extent LLMs can perform IBN tasks. To address this, we introduce IBNBench, a first-of-its-kind benchmarking suite comprising four novel datasets: Intent2Flow-ODL, Intent2Flow-ONOS, FlowConflict-ODL, and FlowConflict-ONOS. These datasets are specifically designed for evaluating LLMs performance in intent translation and conflict detection tasks within the industry-grade SDN controllers ODL and ONOS. Our results provide the first comprehensive comparison of 33 open-source LLMs on IBNBench and related datasets, revealing a wide range of performance outcomes. However, while these results demonstrate the potential of LLMs for isolated IBN tasks, integrating LLMs into a fully autonomous IBN pipeline remains unexplored. Thus, our second contribution is NetIntent, a unified and adaptable framework that leverages LLMs to automate the full IBN lifecycle, including translation, activation, and assurance within SDN systems. NetIntent orchestrates both LLM and non-LLM agents, supporting dynamic re-prompting and contextual feedback to robustly execute user-defined intents with minimal human intervention. Our implementation of NetIntent across both ODL and ONOS SDN controllers achieves a consistent and adaptive end-to-end IBN realization.",
+      "abs_url": "https://arxiv.org/abs/2507.14398v1",
+      "pdf_url": "https://arxiv.org/pdf/2507.14398v1.pdf",
+      "local_pdf": "research/papers/57_2025_2507.14398.pdf",
+      "pdf_size_bytes": 666980
+    },
+    {
+      "arxiv_id": "2304.09711v1",
+      "base_id": "2304.09711",
+      "title": "Grooming Connectivity Intents in IP-Optical Networks Using Directed Acyclic Graphs",
+      "authors": [
+        "Filippos Christou",
+        "Andreas Kirstädter"
+      ],
+      "published": "2023-04-19T14:58:43Z",
+      "year": 2023,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "During the last few years, there have been concentrated efforts toward intent-driven networking. While relying upon Software-Defined Networking (SDN), Intent-Based Networking (IBN) pushes the frontiers of efficient networking by decoupling the intentions of a network operator (i.e., what is desired to be done) from the implementation (i.e., how is it achieved). The advantages of such a paradigm have long been argued and include, but are not limited to, the reduction of human errors, reduced expertise requirements among operator personnel, and faster business plan adaptation. In previous work, we have shown how incorporating IBN in multi-domain networks can have a significantly positive impact as it can enable decentralized operation, accountability, and confidentiality. The pillar of our previous contribution is the compilation of intents using system-generated intent trees. In this work, we extend the architecture to enable grooming among the user intents. Therefore, separate intents can now end up using the same network resources. While this makes the intent system reasonably more complex, it indisputably improves resource allocation. To represent the intent relationships of the newly enhanced architecture, we use Directed Acyclic Graphs (DAGs). Furthermore, we appropriately adapt an advanced established technique from the literature to solve the Routing, Modulation, and Spectrum Assignment (RMSA) problem for the intent compilation. We demonstrate a realistic scenario in which we evaluate our architecture and the intent compilation strategy. Our current approach successfully consolidates the advantages of having an intent-driven architecture and, at the same time, flexibly choosing among advanced resource allocation techniques.",
+      "abs_url": "https://arxiv.org/abs/2304.09711v1",
+      "pdf_url": "https://arxiv.org/pdf/2304.09711v1.pdf",
+      "local_pdf": "research/papers/58_2023_2304.09711.pdf",
+      "pdf_size_bytes": 556317
+    },
+    {
+      "arxiv_id": "2304.09916v1",
+      "base_id": "2304.09916",
+      "title": "An Intent-based Framework for Vehicular Edge Computing",
+      "authors": [
+        "TianZhang He",
+        "Adel N. Toosi",
+        "Negin Akbari",
+        "Muhammed Tawfiqul Islam",
+        "Muhammad Aamir Cheema"
+      ],
+      "published": "2023-04-19T18:39:22Z",
+      "year": 2023,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI",
+        "cs.DC"
+      ],
+      "abstract": "The rapid development of emerging vehicular edge computing (VEC) brings new opportunities and challenges for dynamic resource management. The increasing number of edge data centers, roadside units (RSUs), and network devices, however, makes resource management a complex task in VEC. On the other hand, the exponential growth of service applications and end-users makes corresponding QoS hard to maintain. Intent-Based Networking (IBN), based on Software-Defined Networking, was introduced to provide the ability to automatically handle and manage the networking requirements of different applications. Motivated by the IBN concept, in this paper, we propose a novel approach to jointly orchestrate networking and computing resources based on user requirements. The proposed solution constantly monitors user requirements and dynamically re-configures the system to satisfy desired states of the application. We compared our proposed solution with the state-of-the-art networking embedding algorithms using real-world taxi GPS traces. Results show that our proposed method is significantly faster (up to 95%) and can improve resource utilization (up to 76%) and the acceptance ratio of computing and networking requests with various priorities (up to 71%). We also present a small-scale prototype of the proposed intent management framework to validate our solution.",
+      "abs_url": "https://arxiv.org/abs/2304.09916v1",
+      "pdf_url": "https://arxiv.org/pdf/2304.09916v1.pdf",
+      "local_pdf": "research/papers/59_2023_2304.09916.pdf",
+      "pdf_size_bytes": 1433093
+    },
+    {
+      "arxiv_id": "2408.16940v2",
+      "base_id": "2408.16940",
+      "title": "Manipulating OpenFlow Link Discovery Packet Forwarding for Topology Poisoning",
+      "authors": [
+        "Mingming Chen",
+        "Thomas La Porta",
+        "Teryl Taylor",
+        "Frederico Araujo",
+        "Trent Jaeger"
+      ],
+      "published": "2024-08-29T23:30:36Z",
+      "year": 2024,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.CR",
+        "cs.NI"
+      ],
+      "abstract": "Software-defined networking (SDN) is a centralized, dynamic, and programmable network management technology that enables flexible traffic control and scalability. SDN facilitates network administration through a centralized view of the underlying physical topology; tampering with this topology view can result in catastrophic damage to network management and security. To underscore this issue, we introduce Marionette, a new topology poisoning technique that manipulates OpenFlow link discovery packet forwarding to alter topology information. Our approach exposes an overlooked yet widespread attack vector, distinguishing itself from traditional link fabrication attacks that tamper, spoof, or relay discovery packets at the data plane. Unlike localized attacks observed in existing methods, our technique introduces a globalized topology poisoning attack that leverages control privileges. Marionette implements a reinforcement learning algorithm to compute a poisoned topology target, and injects flow entries to achieve a long-lived stealthy attack. Our evaluation shows that Marionette successfully attacks five open-source controllers and nine OpenFlow-based discovery protocols. Marionette overcomes the state-of-the-art topology poisoning defenses, showcasing a new class of topology poisoning that initiates on the control plane. This security vulnerability was ethically disclosed to OpenDaylight, and CVE-2024-37018 has been assigned.",
+      "abs_url": "https://arxiv.org/abs/2408.16940v2",
+      "pdf_url": "https://arxiv.org/pdf/2408.16940v2.pdf",
+      "local_pdf": "research/papers/60_2024_2408.16940.pdf",
+      "pdf_size_bytes": 5680073
+    },
+    {
+      "arxiv_id": "2008.05509v1",
+      "base_id": "2008.05509",
+      "title": "Refining Network Intents for Self-Driving Networks",
+      "authors": [
+        "Arthur Selle Jacobs",
+        "Ricardo José Pfitscher",
+        "Ronaldo Alves Ferreira",
+        "Lisandro Zambenedetti Granville"
+      ],
+      "published": "2020-08-12T18:13:43Z",
+      "year": 2020,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Recent advances in artificial intelligence (AI) offer an opportunity for the adoption of self-driving networks. However, network operators or home-network users still do not have the right tools to exploit these new advancements in AI, since they have to rely on low-level languages to specify network policies. Intent-based networking (IBN) allows operators to specify high-level policies that dictate how the network should behave without worrying how they are translated into configuration commands in the network devices. However, the existing research proposals for IBN fail to exploit the knowledge and feedback from the network operator to validate or improve the translation of intents. In this paper, we introduce a novel intent-refinement process that uses machine learning and feedback from the operator to translate the operator's utterances into network configurations. Our refinement process uses a sequence-to-sequence learning model to extract intents from natural language and the feedback from the operator to improve learning. The key insight of our process is an intermediate representation that resembles natural language that is suitable to collect feedback from the operator but is structured enough to facilitate precise translations. Our prototype interacts with a network operator using natural language and translates the operator input to the intermediate representation before translating to SDN rules. Our experimental results show that our process achieves a correlation coefficient squared (i.e., R-squared) of 0.99 for a dataset with 5000 entries and the operator feedback significantly improves the accuracy of our model.",
+      "abs_url": "https://arxiv.org/abs/2008.05509v1",
+      "pdf_url": "https://arxiv.org/pdf/2008.05509v1.pdf",
+      "local_pdf": "research/papers/61_2020_2008.05509.pdf",
+      "pdf_size_bytes": 1075241
+    },
+    {
+      "arxiv_id": "2108.04560v3",
+      "base_id": "2108.04560",
+      "title": "Intent-driven autonomous network and service management in future cellular networks: A structured literature review",
+      "authors": [
+        "Kashif Mehmood",
+        "Katina Kralevska",
+        "David Palma"
+      ],
+      "published": "2021-08-10T10:13:56Z",
+      "year": 2021,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI"
+      ],
+      "abstract": "Intent-driven networks are an essential stepping stone in the evolution of network and service management towards a truly autonomous paradigm. User centric intents provide an abstracted means of impacting the design, provisioning, deployment and assurance of network infrastructure and services with the help of service level agreements and minimum network capability exposure. The concept of Intent Based Networking (IBN) poses several challenges in terms of the contextual definition of intents, role of different stakeholders, and a generalized architecture. In this review, we provide a comprehensive analysis of the state-of-the-art in IBN including the intent description models, intent lifecycle management, significance of IBN and a generalized architectural framework along with challenges and prospects for IBN in future cellular networks. An analytical study is performed on the data collected from relevant studies primarily focusing on the inter-working of IBN with softwarized networking based on NFV/SDN infrastructures. Critical functions required in the IBN management and service model design are explored with different abstract modeling techniques and a converged architectural framework is proposed. The key findings include: (1) benefits and role of IBN in autonomous networking, (2) improvements needed to integrate intents as fundamental policies for service modeling and network management, (3) need for appropriate representation models for intents in domain agnostic abstract manner, and (4) need to include learning as a fundamental function in autonomous networks. These observations provide the basis for in-depth investigation and standardization efforts for IBN as a fundamental network management paradigm in beyond 5G cellular networks.",
+      "abs_url": "https://arxiv.org/abs/2108.04560v3",
+      "pdf_url": "https://arxiv.org/pdf/2108.04560v3.pdf",
+      "local_pdf": "research/papers/62_2021_2108.04560.pdf",
+      "pdf_size_bytes": 2545516
+    },
+    {
+      "arxiv_id": "2505.24269v2",
+      "base_id": "2505.24269",
+      "title": "INSIGHT: A Survey of In-Network Systems for Intelligent, High-Efficiency AI and Topology Optimization",
+      "authors": [
+        "Aleksandr Algazinov",
+        "Joydeep Chandra",
+        "Matt Laing"
+      ],
+      "published": "2025-05-30T06:47:55Z",
+      "year": 2025,
+      "domain": "Intent-Based Networking",
+      "categories": [
+        "cs.NI",
+        "cs.AI"
+      ],
+      "abstract": "In-network computation represents a transformative approach to addressing the escalating demands of Artificial Intelligence (AI) workloads on network infrastructure. By leveraging the processing capabilities of network devices such as switches, routers, and Network Interface Cards (NICs), this paradigm enables AI computations to be performed directly within the network fabric, significantly reducing latency, enhancing throughput, and optimizing resource utilization. This paper provides a comprehensive analysis of optimizing in-network computation for AI, exploring the evolution of programmable network architectures, such as Software-Defined Networking (SDN) and Programmable Data Planes (PDPs), and their convergence with AI. It examines methodologies for mapping AI models onto resource-constrained network devices, addressing challenges like limited memory and computational capabilities through efficient algorithm design and model compression techniques. The paper also highlights advancements in distributed learning, particularly in-network aggregation, and the potential of federated learning to enhance privacy and scalability. Frameworks like Planter and Quark are discussed for simplifying development, alongside key applications such as intelligent network monitoring, intrusion detection, traffic management, and Edge AI. Future research directions, including runtime programmability, standardized benchmarks, and new applications paradigms, are proposed to advance this rapidly evolving field. This survey underscores the potential of in-network AI to create intelligent, efficient, and responsive networks capable of meeting the demands of next-generation AI applications.",
+      "abs_url": "https://arxiv.org/abs/2505.24269v2",
+      "pdf_url": "https://arxiv.org/pdf/2505.24269v2.pdf",
+      "local_pdf": "research/papers/63_2025_2505.24269.pdf",
+      "pdf_size_bytes": 549753
+    }
+  ]
+}

@@ -18,3 +18,7 @@ Desktop.ini
 # Antigravity & Agent workspace cache
 .gemini/
 *.log
+
+# Large downloaded research PDFs (reproducible via scripts/fetch_papers.py)
+research/papers/*.pdf
+
