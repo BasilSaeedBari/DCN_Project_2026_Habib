@@ -55,10 +55,13 @@ services:
       - sdn-lab-net
 
   # ---------------------------------------------------------------------------
-  # 3. VM 1 Telemetry Collector: sFlow-RT Real-Time Engine
+  # 3. VM 1 Telemetry Collector: sFlow-RT Real-Time Engine (with apps pre-installed)
   # ---------------------------------------------------------------------------
   sflow-rt:
-    image: sflow/sflow-rt:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.sflow
+    image: ptcl-flashfiber-sflow-rt:latest
     container_name: ptcl_vm1_sflow_rt
     restart: unless-stopped
     environment:
@@ -81,10 +84,14 @@ services:
       - TZ=Asia/Karachi
       - CONTROLLER_IP=sdn-controller
       - SFLOW_IP=sflow-rt
+      - LIVE_MODE_FILE=/app/evaluation/results/live_mode.json
     volumes:
       - /lib/modules:/lib/modules:ro
+      - dcnp_results:/app/evaluation/results
     networks:
       - sdn-lab-net
+    depends_on:
+      - sflow-rt
 
   # ---------------------------------------------------------------------------
   # 5. Optional: Full OpenDaylight Karaf Controller (enable with --profile odl)

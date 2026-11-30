@@ -1,0 +1,6 @@
+FROM sflow/sflow-rt:latest
+
+# Pre-install official sFlow-RT visualization & flow-browsing apps
+RUN /sflow-rt/get-app.sh sflow-rt browse-flows && \
+    /sflow-rt/get-app.sh sflow-rt browse-metrics && \
+    /sflow-rt/get-app.sh sflow-rt mininet-dashboard

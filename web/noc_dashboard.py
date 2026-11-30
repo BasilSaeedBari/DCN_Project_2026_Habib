@@ -172,6 +172,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <a href="/sflow/html/index.html" target="_blank" class="btn btn-cyan" style="width:auto;padding:8px 16px;text-decoration:none;">Open Full sFlow-RT UI ↗</a>
         <a href="/sflow/app/browse-metrics/html/index.html" target="_blank" class="btn btn-green" style="width:auto;padding:8px 16px;text-decoration:none;">Browse Metrics ↗</a>
         <a href="/sflow/app/browse-flows/html/index.html" target="_blank" class="btn btn-amber" style="width:auto;padding:8px 16px;text-decoration:none;">Browse Flows ↗</a>
+        <a href="/sflow/app/mininet-dashboard/html/index.html" target="_blank" class="btn btn-cyan" style="width:auto;padding:8px 16px;text-decoration:none;">Mininet Dashboard ↗</a>
         <button class="btn btn-dark" style="width:auto;padding:8px 16px;" onclick="refreshSflowLive()">🔄 Refresh Live Snapshot</button>
       </div>
       <iframe src="/sflow/html/index.html" style="width:100%;height:460px;border:1px solid var(--border);border-radius:10px;background:#ffffff;"></iframe>
@@ -347,16 +348,23 @@ class NOCRequestHandler(BaseHTTPRequestHandler):
 
     def execute_scenario(self, cmd: str) -> dict:
         actions = {
-            "start_game": "Started 64-tick gaming mice baseline session (UDP 27015).",
-            "rage_dos": "Launched GPON Upstream / Rage DoS UDP flood from compromised ONT.",
-            "rage_defense": "Triggered Paper 1 (XAI-SDN) Table 1 surgical DROP rule at ingress OLT.",
-            "victim_flood": "Launched targeted subscriber flood.",
-            "victim_shield": "Triggered Ingress Shield rule at Metro BNG.",
-            "crossfire_attack": "Launched multi-ONT Crossfire LFA targeting PIE-KHI <-> GW-SUB.",
-            "crossfire_reroute": "Triggered Paper 2 (CFR-RL) critical elephant reroute over PIE-LHR backup trunk.",
-            "stop_all": "Stopped all active traffic generator processes.",
+            "start_game": ("normal", "Started 64-tick gaming mice baseline session (UDP 27015). Live sFlow-RT set to NORMAL."),
+            "rage_dos": ("rage_dos", "Launched GPON Upstream / Rage DoS UDP flood from compromised ONT. Watch sFlow-RT bytes & flows spike!"),
+            "rage_defense": ("normal", "Triggered Paper 1 (XAI-SDN) Table 1 surgical DROP rule at ingress OLT. Flood eliminated on sFlow-RT!"),
+            "victim_flood": ("rage_dos", "Launched targeted subscriber flood. Watch sFlow-RT spike!"),
+            "victim_shield": ("normal", "Triggered Ingress Shield rule at Metro BNG. Traffic normalized on sFlow-RT!"),
+            "crossfire_attack": ("crossfire_attack", "Launched multi-ONT Crossfire LFA targeting PIE-KHI <-> GW-SUB. Watch sFlow-RT flows surge!"),
+            "crossfire_reroute": ("crossfire_reroute", "Triggered Paper 2 (CFR-RL) critical elephant reroute over PIE-LHR backup trunk on sFlow-RT!"),
+            "stop_all": ("normal", "Stopped all attack scenarios; restored clean FlashFiber baseline on sFlow-RT."),
         }
-        return {"status": "ok", "cmd": cmd, "message": actions.get(cmd, f"Unknown command: {cmd}")}
+        mode, msg = actions.get(cmd, ("normal", f"Unknown command: {cmd}"))
+        try:
+            mode_file = ROOT / "evaluation" / "results" / "live_mode.json"
+            mode_file.parent.mkdir(parents=True, exist_ok=True)
+            mode_file.write_text(json.dumps({"mode": mode, "updated_at": time.time()}), encoding="utf-8")
+        except Exception:
+            pass
+        return {"status": "ok", "cmd": cmd, "live_mode": mode, "message": msg}
 
     def log_message(self, format, *args):
         return

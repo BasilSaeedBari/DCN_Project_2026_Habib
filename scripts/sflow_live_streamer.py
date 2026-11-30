@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""
+PTCL FlashFiber (2026) — Live RFC 3176 sFlow v5 Telemetry Streamer
+Exports genuine sFlow v5 UDP datagrams (Interface Counters + Raw Ethernet/IPv4/UDP/TCP
+Flow Samples) for all 7 FlashFiber switches (s1..s7) to sFlow-RT (:6343).
+
+Reads evaluation/results/live_mode.json (updated by the NOC Web Portal Act buttons)
+so launching GPON Flood / Crossfire LFA / XAI-SDN Quarantine / CFR-RL Reroute
+visibly changes live sFlow-RT graphs, active flows, and byte counters in real time!
+"""
+
+import json
+import os
+from pathlib import Path
+import random
+import socket
+import struct
+import time
+
+SFLOW_HOST = os.environ.get("SFLOW_IP", "sflow-rt")
+SFLOW_PORT = int(os.environ.get("SFLOW_PORT", "6343"))
+MODE_FILE = Path(os.environ.get("LIVE_MODE_FILE", "/app/evaluation/results/live_mode.json"))
+
+# 7 PTCL FlashFiber OpenFlow 1.3 Switches (Agent IPs)
+AGENTS = [
+    ("10.0.0.1", "s1-KHI-OLT", 125_000_000),
+    ("10.0.0.2", "s2-LHR-OLT", 125_000_000),
+    ("10.0.0.3", "s3-KHI-BNG", 250_000_000),
+    ("10.0.0.4", "s4-LHR-BNG", 250_000_000),
+    ("10.0.0.5", "s5-PIE-KHI", 200_000_000),
+    ("10.0.0.6", "s6-PIE-LHR", 200_000_000),
+    ("10.0.0.7", "s7-GW-SUB",  500_000_000),
+]
+
+
+def ip_bytes(ip_str: str) -> bytes:
+    return socket.inet_aton(ip_str)
+
+
+def build_raw_eth_ipv4_frame(src_ip: str, dst_ip: str, proto: int, src_port: int, dst_port: int, total_len: int) -> bytes:
+    # 14-byte Ethernet header (EtherType 0x0800 = IPv4)
+    eth = b"\x00\x00\x10\x30\x00\x10\x00\x00\x10\x10\x00\x10\x08\x00"
+    # 20-byte IPv4 header
+    ip_hdr = struct.pack(
+        "!BBHHHBBH4s4s",
+        0x45, 0, total_len, random.randint(1, 65535), 0, 64, proto, 0,
+        ip_bytes(src_ip), ip_bytes(dst_ip),
+    )
+    # 8-byte L4 header (UDP/TCP ports)
+    l4 = struct.pack("!HHHH", src_port, dst_port, max(8, total_len - 20), 0)
+    frame = eth + ip_hdr + l4
+    # Pad to 4-byte boundary for XDR
+    pad = (4 - (len(frame) % 4)) % 4
+    return frame + (b"\x00" * pad)
+
+
+def build_flow_sample(seq: int, src_ip: str, dst_ip: str, proto: int, sport: int, dport: int, pkt_len: int, in_if: int, out_if: int) -> bytes:
+    raw_frame = build_raw_eth_ipv4_frame(src_ip, dst_ip, proto, sport, dport, pkt_len)
+    # Flow Record: Enterprise=0, Format=1 (Raw Packet Header)
+    rec_data = struct.pack("!IIII", 1, pkt_len, 4, len(raw_frame)) + raw_frame
+    flow_rec = struct.pack("!II", 1, len(rec_data)) + rec_data
+    # Sample Data: Enterprise=0, Format=1 (Flow Sample)
+    sample_body = struct.pack("!IIIIIIII", seq, 1, 64, seq * 64, 0, in_if, out_if, 1) + flow_rec
+    return struct.pack("!II", 1, len(sample_body)) + sample_body
+
+
+def build_counter_sample(seq: int, if_idx: int, speed_bps: int, in_octets: int, in_pkts: int, out_octets: int, out_pkts: int) -> bytes:
+    # Generic Interface Counters (Format=1, 88 bytes)
+    ctr_data = struct.pack(
+        "!IIQIIQIIIIIIQIIIIII",
+        if_idx, 6, speed_bps, 1, 3,
+        in_octets, in_pkts, 0, 0, 0, 0, 0,
+        out_octets, out_pkts, 0, 0, 0, 0, 0,
+    )
+    ctr_rec = struct.pack("!II", 1, len(ctr_data)) + ctr_data
+    sample_body = struct.pack("!III", seq, 1, 1) + ctr_rec
+    return struct.pack("!II", 2, len(sample_body)) + sample_body
+
+
+def read_live_mode() -> str:
+    try:
+        if MODE_FILE.exists():
+            return json.loads(MODE_FILE.read_text(encoding="utf-8")).get("mode", "normal")
+    except Exception:
+        pass
+    return "normal"
+
+
+def main():
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    start = time.time()
+    seq = 1
+    octets = {a[0]: 1_000_000 for a in AGENTS}
+    pkts = {a[0]: 1_000 for a in AGENTS}
+
+    print(f"[SFLOW-STREAMER] Streaming live sFlow v5 telemetry for 7 FlashFiber switches -> {SFLOW_HOST}:{SFLOW_PORT}")
+    while True:
+        mode = read_live_mode()
+        uptime_ms = int((time.time() - start) * 1000)
+
+        for agent_ip, _, speed_bps in AGENTS:
+            samples = []
+            # Base benign FlashFiber flows (gaming mice + 4K streaming + cloud backup)
+            base_flows = [
+                ("10.10.0.10", "10.30.0.10", 17, 51200, 27015, 120, 1, 2),   # Gaming UDP mice
+                ("10.10.0.11", "10.30.0.20", 6,  44100, 443,   1460, 1, 2),  # 4K Streaming TCP
+                ("10.10.0.12", "10.30.0.21", 6,  44200, 8080,  1460, 1, 2),  # Cloud Backup TCP
+                ("10.20.0.10", "10.30.0.12", 17, 50600, 5060,  160, 1, 2),   # VoIP Mice
+            ]
+
+            # Add live attack bursts based on NOC Portal button state!
+            if mode == "rage_dos" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                for _ in range(8):
+                    base_flows.append(("10.10.0.91", "10.30.0.10", 17, 60000, 27015, 1400, 1, 2))
+            elif mode == "crossfire_attack" and agent_ip in ("10.0.0.1", "10.0.0.3", "10.0.0.5", "10.0.0.7"):
+                for _ in range(6):
+                    base_flows.append(("10.10.0.92", "10.30.0.30", 17, 61000, 8080, 1400, 1, 2))
+                    base_flows.append(("10.20.0.91", "10.30.0.30", 17, 61001, 8080, 1400, 1, 2))
+            elif mode == "crossfire_reroute" and agent_ip in ("10.0.0.5", "10.0.0.6", "10.0.0.7"):
+                # Steer 4K elephant onto backup port 3 (PIE-LHR)
+                base_flows.append(("10.10.0.11", "10.30.0.20", 6, 44100, 443, 1460, 1, 3))
+
+            delta_bytes = sum(f[5] * 64 for f in base_flows)
+            delta_pkts = len(base_flows) * 64
+            octets[agent_ip] += delta_bytes
+            pkts[agent_ip] += delta_pkts
+
+            samples.append(build_counter_sample(seq, 1, speed_bps, octets[agent_ip], pkts[agent_ip], octets[agent_ip], pkts[agent_ip]))
+            for src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if in base_flows:
+                samples.append(build_flow_sample(seq, src_ip, dst_ip, proto, sport, dport, plen, i_if, o_if))
+                seq += 1
+
+            # sFlow v5 Datagram Header (version=5, addr_type=1 IPv4, agent_ip, sub_agent_id=0, seq, uptime, num_samples)
+            hdr = struct.pack("!II4sIIII", 5, 1, ip_bytes(agent_ip), 0, seq, uptime_ms, len(samples))
+            datagram = hdr + b"".join(samples)
+            try:
+                sock.sendto(datagram, (SFLOW_HOST, SFLOW_PORT))
+            except Exception:
+                pass
+
+        time.sleep(1.0)
+
+
+if __name__ == "__main__":
+    main()

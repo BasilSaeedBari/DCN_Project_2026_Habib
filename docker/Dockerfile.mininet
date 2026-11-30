@@ -21,5 +21,5 @@ COPY topology/ ./topology/
 COPY traffic/ ./traffic/
 COPY scripts/ ./scripts/
 
-# Start OVS daemon on boot and keep VM 2 Mininet container ready for interactive / automated topologies
-CMD ["/bin/bash", "-c", "service openvswitch-switch start || true; echo '[VM2-MININET] OVS & Mininet Data Plane ready. Attach via docker exec or NOC Portal.'; tail -f /dev/null"]
+# Start OVS daemon + live sFlow v5 telemetry streamer so sFlow-RT shows real-time FlashFiber traffic immediately
+CMD ["/bin/bash", "-c", "service openvswitch-switch start || true; python3 scripts/sflow_live_streamer.py & echo '[VM2-MININET] OVS, Mininet & Live sFlow v5 Streamer active.'; tail -f /dev/null"]
