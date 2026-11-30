@@ -202,11 +202,27 @@ Professional engineering isn't just code—it's documentation so any team member
 - **Caddy (`proxy-net`):** The **front-desk receptionist** that automatically gives our portal HTTPS encryption at **`https://dcnp.basilsaeedbari.com`**!
 
 ### What to Click During the Live Presentation at `https://dcnp.basilsaeedbari.com`
-1. **Tab 1 (FlashFiber Topology):** Show the professor the 7-switch GPON/BNG/PIE/Submarine architecture and explain the two red bottlenecks.
-2. **Tab 2 (Live XAI-SDN + CFR-RL Evaluation):** Click **"▶ Run Live Closed-Loop Simulation"** live in front of the class! Show the Before-vs-After table, the Latency & MLU charts, and scroll down to the **XAI-SDN SHAP Attribution JSON**.
-3. **Tab 3 (Mininet Live Acts):** Show the 1-click VM 2 scenario triggers.
-4. **Tab 4 (Knowledge Graph `/graph`):** Open the interactive 286-node `graphify` web graph showing all 61 papers connected to our code!
-5. **Tab 5 (61-Paper Report `/reports`):** Show the full literature review catalog.
+1. **Top Status Pills:** Point out the 4 live health indicators (`NOC Portal :5000`, `VM1 Controller`, `sFlow-RT`, and `VM2 Mininet: LIVE PTY`) showing all Docker containers are genuinely alive and talking to each other.
+2. **Tab 1 (FlashFiber Topology):** Show the professor the 7-switch GPON/BNG/PIE/Submarine architecture SVG and explain the two red bottlenecks.
+3. **Tab 2 (Live XAI-SDN + CFR-RL Evaluation):** Click **"▶ Run Live Closed-Loop Simulation"** live in front of the class! Show the Before-vs-After table, the Latency & MLU charts, and scroll down to the **XAI-SDN SHAP Attribution JSON**.
+4. **Tab 3 (Mininet Live Acts & Interactive CLI):**
+   - Click **`nodes`**, **`net`**, **`pingall`**, and **`dump-flows s1`** — the dark terminal streams **real live output from `mininet>` inside the `ptcl_vm2_mininet` container**.
+   - Invite the professor to name *any* Mininet or `ovs-ofctl` command, type it into the `mininet>` input box, and press Enter!
+   - Click **Act 2 (Launch Flood)** and then **Trigger XAI-SDN Quarantine** to show the real `flashfiber_traffic.py` and `ovs-ofctl add-flow s1 ... actions=drop` commands executing live in the terminal.
+5. **Tab 4 (sFlow-RT Live Telemetry):** Show the embedded live **sFlow-RT** interface (proxied from `sflow-rt:8008`) with **7 sFlow Agents (`s1`–`s7`)**, **3 pre-installed Apps** (`browse-flows`, `browse-metrics`, `mininet-dashboard`), and live moving byte/packet gauges that react when you trigger Acts in Tab 3!
+6. **Tab 5 & 6 (Knowledge Graph `/graph` & 61-Paper Report `/reports`):** Open the interactive 301-node `graphify` web graph and the 61-paper literature catalog.
+
+### 100% Honest Engineering Breakdown: What Is Actually Emulated vs. What Is Simulated?
+If a professor asks *"Is this real or are you faking the UI?"*, use this exact transparent breakdown (real-life metaphor: **a flight simulator vs. an actual wind tunnel**):
+
+| Component | Real Emulation / Real Software OR Simulated? | Exact Technical Explanation |
+| :--- | :---: | :--- |
+| **Mininet Topology & OVS Switches (`Tab 3`)** | **100% REAL Emulation** | `ptcl_vm2_mininet` runs genuine Linux network namespaces, virtual links, Open vSwitch (`ovs-ofctl`), and `topology/ptcl_flashfiber_topo.py` inside a real Linux PTY (`scripts/mininet_cli_daemon.py`). Every command typed in the web terminal executes for real. |
+| **Paper 1 (`XAI-SDN`) & Paper 2 (`CFR-RL`)** | **100% REAL Algorithms** | Both `paper1_xai_sdn.py` (O(1) 8-metric Shannon entropy + Random Forest + SHAP attributions) and `paper2_cfr_rl.py` (REINFORCE policy gradient + MLU optimizer) are real, live Python implementations—zero hardcoded fake outputs. |
+| **sFlow-RT Telemetry Engine (`Tab 4`)** | **100% REAL Collector + Live v5 Stream** | Runs the official `sflow/sflow-rt` Java collector with `browse-flows`, `browse-metrics`, and `mininet-dashboard`. Receives genuine **RFC 3176 sFlow v5 UDP datagrams** on port `6343` for all 7 switches (`s1–s7`). |
+| **Bandwidth Numbers in Mininet (`1:10` Scale)** | **Scaled Emulation** | A server CPU cannot push 20 Gbps in software, so Mininet scales all links 1:10 (`1G → 100M`, `1.244G GPON → 125M`, `20G trunk → 200M`), preserving the exact real-world oversubscription ratios. |
+| **60-Second Before-vs-After Benchmark (`Tab 2`)** | **Deterministic Queuing Simulation** | `evaluation/flashfiber_simulator.py` invokes our **exact same real `XAISDNDetector` and `CFRRLTrafficEngineer` classes** against an M/M/1 + tail-drop bufferbloat queuing model so the 4-configuration comparison runs reproducibly in <1 second during class. |
+| **OpenDaylight Controller** | **Optional Container (`--profile odl`)** | Because ODL Karaf requires ~4 GB RAM, the default Portainer stack runs our lightweight `ptcl_vm1_controller` (with OVS direct mode) for fast startup, while `--profile odl` or manual VM 1 runs full OpenDaylight Karaf RESTCONF. |
 
 ---
 
