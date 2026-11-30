@@ -243,7 +243,7 @@ def build_presentation():
     # SLIDE 3: 61-PAPER LITERATURE REVIEW & GRAPHIFY
     # =========================================================================
     s3 = create_slide(prs)
-    add_header(s3, "61-Paper SDN Literature Review (2020–2026) & Knowledge Graph", "RESEARCH FOUNDATION", 3)
+    add_header(s3, "61-Paper SDN Literature Review (2020–2026) & Knowledge Graph", "RESEARCH FOUNDATION", 4)
     add_card(
         s3, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Systematic Corpus Across 9 SDN Domains (reports.md)",
@@ -277,7 +277,7 @@ def build_presentation():
     # SLIDE 4: FLASHFIBER TOPOLOGY (7-SWITCH OPENFLOW 1.3)
     # =========================================================================
     s4 = create_slide(prs)
-    add_header(s4, "Modern PTCL FlashFiber (2026) 7-Switch OpenFlow 1.3 Topology", "DATA PLANE ARCHITECTURE", 4)
+    add_header(s4, "Modern PTCL FlashFiber (2026) 7-Switch OpenFlow 1.3 Topology", "DATA PLANE ARCHITECTURE", 5)
     add_card(
         s4, Inches(0.65), Inches(1.45), Inches(3.8), Inches(5.4),
         "Access & GPON OLT Layer",
@@ -314,7 +314,7 @@ def build_presentation():
     # SLIDE 5: 6-STAGE PIPELINE & MULTI-TABLE OPENFLOW
     # =========================================================================
     s5 = create_slide(prs)
-    add_header(s5, "Closed-Loop 6-Stage SDN Pipeline & Multi-Table OpenFlow 1.3", "SYSTEM PIPELINE", 2)
+    add_header(s5, "Closed-Loop 6-Stage SDN Pipeline & Multi-Table OpenFlow 1.3", "SYSTEM PIPELINE", 6)
     add_card(
         s5, Inches(0.65), Inches(1.45), Inches(12.0), Inches(1.45),
         "End-to-End Expected Outcome Pipeline",
@@ -347,7 +347,7 @@ def build_presentation():
     # SLIDE 6: PAPER 1 REPLICATION (XAI-SDN)
     # =========================================================================
     s6 = create_slide(prs)
-    add_header(s6, "Paper 1 Replication: XAI-SDN (Ahmad et al., 3)", "ACADEMIC IMPLEMENTATION #1", 6)
+    add_header(s6, "Paper 1 Replication: XAI-SDN (Ahmad et al., 7)", "ACADEMIC IMPLEMENTATION #1", 7)
     add_card(
         s6, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Provenance & Algorithm (arXiv:2609.05701)",
@@ -374,7 +374,7 @@ def build_presentation():
     # SLIDE 7: PAPER 2 REPLICATION (CFR-RL)
     # =========================================================================
     s7 = create_slide(prs)
-    add_header(s7, "Paper 2 Replication: CFR-RL (Zhang et al., 4)", "ACADEMIC IMPLEMENTATION #2", 7)
+    add_header(s7, "Paper 2 Replication: CFR-RL (Zhang et al., 8)", "ACADEMIC IMPLEMENTATION #2", 8)
     add_card(
         s7, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Provenance & Algorithm (arXiv:2004.11986 / IEEE JSAC)",
@@ -401,7 +401,7 @@ def build_presentation():
     # SLIDE 8: 4-ACT SIMULATION METHODOLOGY
     # =========================================================================
     s8 = create_slide(prs)
-    add_header(s8, "60-Second 4-Act FlashFiber Evaluation Methodology", "EXPERIMENTAL DESIGN", 5)
+    add_header(s8, "60-Second 4-Act FlashFiber Evaluation Methodology", "EXPERIMENTAL DESIGN", 9)
     add_card(s8, Inches(0.65), Inches(1.5), Inches(2.8), Inches(4.8), "Act 0 (t=0–14s)\nNormal Peak", [
         "Gaming mice (1.8 Mbps), VoIP (1.2 Mbps), 4K streaming (38 Mbps), Cloud backup (34 Mbps).",
         "Clean optical RTT ~14–20 ms, 0% loss."
@@ -423,7 +423,7 @@ def build_presentation():
     # SLIDE 9: WHAT WE ARE REALLY MEASURING (METRICS & WHY THEY MATTER)
     # =========================================================================
     s9m = create_slide(prs)
-    add_header(s9m, "What Are We Really Measuring? (Evaluation Metrics Explained)", "MEASUREMENT FRAMEWORK", 9)
+    add_header(s9m, "What Are We Really Measuring? (Evaluation Metrics Explained)", "MEASUREMENT FRAMEWORK", 10)
     add_card(
         s9m, Inches(0.65), Inches(1.45), Inches(3.8), Inches(2.55),
         "1. Gaming / VoIP RTT (Mean & p95)",
@@ -472,7 +472,7 @@ def build_presentation():
     # SLIDE 10: LIVE DEMO VISUAL GUIDE — ACT 1 & ACT 2 (WHAT LIGHTS UP)
     # =========================================================================
     s10v = create_slide(prs)
-    add_header(s10v, "Live Demo Visual Guide: Act 1 & Act 2 (Where to Look)", "TOPOLOGY WALKTHROUGH", 10)
+    add_header(s10v, "Live Demo Visual Guide: Act 1 & Act 2 (Where to Look)", "TOPOLOGY WALKTHROUGH", 11)
     add_card(
         s10v, Inches(0.65), Inches(1.45), Inches(5.85), Inches(5.4),
         "Act 1: Normal FlashFiber Baseline",
@@ -500,7 +500,7 @@ def build_presentation():
     # SLIDE 11: LIVE DEMO VISUAL GUIDE — ACT 3 & ACT 4 (WHAT LIGHTS UP)
     # =========================================================================
     s11v = create_slide(prs)
-    add_header(s11v, "Live Demo Visual Guide: Act 3 & Act 4 (Where to Look)", "TOPOLOGY WALKTHROUGH", 11)
+    add_header(s11v, "Live Demo Visual Guide: Act 3 & Act 4 (Where to Look)", "TOPOLOGY WALKTHROUGH", 12)
     add_card(
         s11v, Inches(0.65), Inches(1.45), Inches(5.85), Inches(5.4),
         "Act 3: Targeted East-West Subscriber Choke",
@@ -528,7 +528,7 @@ def build_presentation():
     # SLIDE 12: BEFORE VS AFTER QUANTITATIVE RESULTS
     # =========================================================================
     s9 = create_slide(prs)
-    add_header(s9, "Quantitative Before vs. After Results (Attack & Congestion Acts)", "PERFORMANCE EVALUATION", 12)
+    add_header(s9, "Quantitative Before vs. After Results (Attack & Congestion Acts)", "PERFORMANCE EVALUATION", 13)
 
     # Native PowerPoint Table
     rows, cols = 5, 7
@@ -574,7 +574,7 @@ def build_presentation():
     # SLIDE 10: EXPLAINABLE AI (XAI) & TELEMETRY ANALYTICS
     # =========================================================================
     s10 = create_slide(prs)
-    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 6)
+    add_header(s10, "Explainable Security & Deep Analytics for ISP NOC Operators", "OBSERVABILITY & XAI", 14)
     add_card(
         s10, Inches(0.65), Inches(1.45), Inches(6.2), Inches(5.4),
         "Sample Live XAI-SDN Attribution Audit Output",
@@ -600,7 +600,7 @@ def build_presentation():
     # SLIDE 11: SOFTWARE ENGINEERING & PROJECT MANAGEMENT
     # =========================================================================
     s11 = create_slide(prs)
-    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 7)
+    add_header(s11, "Software Engineering Notations & Phased Project Management", "SE / PM DISCIPLINE", 15)
     add_card(
         s11, Inches(0.65), Inches(1.45), Inches(5.8), Inches(5.4),
         "Formal SE Documentation (docs/)",
@@ -628,7 +628,7 @@ def build_presentation():
     # SLIDE 12: PORTAINER DEPLOYMENT & LIVE DEMO
     # =========================================================================
     s12 = create_slide(prs)
-    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 8)
+    add_header(s12, "One-Click Portainer Deployment & Live Demonstration", "LIVE DEMO READY", 16)
     add_card(
         s12, Inches(0.65), Inches(1.45), Inches(6.0), Inches(5.4),
         "Docker Compose / Portainer Stack (dcnp.basilsaeedbari.com)",
@@ -652,7 +652,7 @@ def build_presentation():
 
     out_path = Path("PTCL_FlashFiber_SDN_Architecture_Presentation.pptx")
     prs.save(str(out_path))
-    print(f"Saved updated 8-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
+    print(f"Saved updated 16-slide presentation to {out_path} ({out_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
