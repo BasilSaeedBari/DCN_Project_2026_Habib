@@ -312,12 +312,21 @@ HTML_PAGE = """<!DOCTYPE html>
   <div id="tab-sflow" class="section">
     <div class="card">
       <h2>📡 sFlow-RT Real-Time Telemetry &amp; Flow Explorer</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
         <a href="/sflow/html/index.html" target="_blank" class="btn btn-cyan" style="text-decoration:none;">Full sFlow-RT UI ↗</a>
-        <a href="/sflow/app/browse-metrics/html/index.html" target="_blank" class="btn btn-green" style="text-decoration:none;">Browse Metrics ↗</a>
-        <a href="/sflow/app/browse-flows/html/index.html" target="_blank" class="btn btn-amber" style="text-decoration:none;">Browse Flows ↗</a>
+        <a href="/sflow/app/browse-metrics/html/index.html?metric=mn_bytes" target="_blank" class="btn btn-green" style="text-decoration:none;">Browse Metrics (mn_bytes) ↗</a>
         <a href="/sflow/app/mininet-dashboard/html/index.html#topology" target="_blank" class="btn btn-purple" style="text-decoration:none;">Mininet Dashboard Topology ↗</a>
         <button class="btn btn-dark" onclick="refreshSflowLive(this)">🔄 Refresh Snapshot</button>
+      </div>
+      <div style="background:#070d1f;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;">
+        <div style="font-size:12px;color:var(--amber);font-weight:700;margin-bottom:8px;text-transform:uppercase;">⚡ 1-Click Pre-Made Browse-Flows Presets (No Dropdown Setup Needed)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="/sflow/app/browse-flows/html/index.html?keys=ipsource,ipdestination,ipprotocol,udpdestinationport,tcpdestinationport&amp;value=bytes" target="_blank" class="btn btn-cyan" style="text-decoration:none;font-size:12px;padding:7px 12px;">1. All Active Flows (Src → Dst + Port) ↗</a>
+          <a href="/sflow/app/browse-flows/html/index.html?keys=ipsource,ipdestination,udpdestinationport&amp;value=bytes&amp;filter=udpdestinationport=27015" target="_blank" class="btn btn-red" style="text-decoration:none;font-size:12px;padding:7px 12px;">2. Act 2: GPON Flood &amp; Gaming (UDP 27015) ↗</a>
+          <a href="/sflow/app/browse-flows/html/index.html?keys=ipsource,ipdestination,udpdestinationport&amp;value=bytes&amp;filter=ipdestination=10.30.0.30" target="_blank" class="btn btn-amber" style="text-decoration:none;font-size:12px;padding:7px 12px;">3. Act 4: Crossfire LFA (Decoy 10.30.0.30) ↗</a>
+          <a href="/sflow/app/browse-flows/html/index.html?keys=ipsource,ipdestination,tcpdestinationport&amp;value=bytes&amp;filter=ipprotocol=6" target="_blank" class="btn btn-green" style="text-decoration:none;font-size:12px;padding:7px 12px;">4. 4K &amp; Cloud Elephants (TCP) ↗</a>
+          <a href="/sflow/app/browse-flows/html/index.html?keys=ipsource,ipdestination&amp;value=frames" target="_blank" class="btn btn-dark" style="text-decoration:none;font-size:12px;padding:7px 12px;">5. Packet Rate (Top Talkers by Frames/s) ↗</a>
+        </div>
       </div>
       <iframe src="/sflow/app/mininet-dashboard/html/index.html#topology" style="width:100%;height:460px;border:1px solid var(--border);border-radius:10px;background:#ffffff;"></iframe>
     </div>
